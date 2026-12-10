@@ -143,23 +143,33 @@
   const PREVIEW_MEDIA = {
     overview: {
       src: './assets/images/house-tour-overview.png',
-      alt: 'The House Tour Cluster Overview and Live Inspector captured in Masked Privacy Mode',
-      caption: 'Cluster Overview & Live Inspector — multi-node compute gauges, active container telemetry, and update pulses.'
+      alt: 'The House Tour Cluster Overview captured in Masked Privacy Mode',
+      caption: 'Cluster Overview — multi-node compute gauges, live host telemetry, and slide-over node inspection.'
     },
     flows: {
       src: './assets/images/house-tour-flows.png',
       alt: 'The House Tour Interactive Stack and Data Flows graph in Masked Privacy Mode',
       caption: 'Interactive Stack & Data Flows — React Flow topology nodes bound to live container stats and VPN egress links.'
     },
+    tailmesh: {
+      src: './assets/images/house-tour-tailmesh.png',
+      alt: 'The House Tour Tailmesh WireGuard Topology and ACL graph in Masked Privacy Mode',
+      caption: 'Tailmesh Topology & ACLs — zone-grouped WireGuard peer graph, Direct vs. DERP relay links, and RTT probing.'
+    },
+    audit: {
+      src: './assets/images/house-tour-audit.png',
+      alt: 'The House Tour Read-Only Security Posture and Drift Audit in Masked Privacy Mode',
+      caption: 'Security Posture & Audit — sanitized Demo Sandbox showing 4-layer perimeter checks and zero-mutation verification.'
+    },
     apps: {
       src: './assets/images/house-tour-apps.png',
-      alt: 'The House Tour Apps and Inner Telemetry dashboard in Masked Privacy Mode',
-      caption: 'Apps & Inner Telemetry — categorized service launchpad with five-state health indicators and container update badges.'
+      alt: 'The House Tour Apps and Zero-Trust Telemetry dashboard in Masked Privacy Mode',
+      caption: 'Apps & Zero-Trust Telemetry — categorized service launchpad with Docker health fallback behind strict Tailscale ACLs.'
     },
     servers: {
       src: './assets/images/house-tour-servers.png',
       alt: 'The House Tour Servers, Disks and NFSv4 Mount Health panel in Masked Privacy Mode',
-      caption: 'Servers, Disks & NFS Health — multi-node hardware telemetry, storage mount monitoring, and host console launchers.'
+      caption: 'Servers, Disks & NFS Health — multi-node hardware telemetry, normalized host paths, and NFSv4 mount monitoring.'
     }
   };
 
