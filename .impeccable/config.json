@@ -1,0 +1,15 @@
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-10T18:03:27.010Z",
+        "reason": "user confirmed keeping original design with incumbent Inter font"
+      }
+    ]
+  }
+}

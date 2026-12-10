@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T18:05:00Z",
+  "title": "Design System: Graphite Engineering Portfolio & Web Resume",
+  "extensions": {
+    "colorMeta": {
+      "accent-cyan": {
+        "role": "primary",
+        "displayName": "Signal Cyan",
+        "canonical": "#38bdf8",
+        "tonalRamp": ["#062235", "#0b3b5a", "#0369a1", "#0284c7", "#38bdf8", "#7dd3fc", "#bae6fd", "#e0f2fe"]
+      },
+      "emerald-verified": {
+        "role": "secondary",
+        "displayName": "Verified Emerald",
+        "canonical": "#34d399",
+        "tonalRamp": ["#052e1e", "#064e3b", "#047857", "#059669", "#34d399", "#6ee7b7", "#a7f3d0", "#d1fae5"]
+      },
+      "graphite-canvas": {
+        "role": "neutral",
+        "displayName": "Graphite Canvas",
+        "canonical": "#090a0d",
+        "tonalRamp": ["#090a0d", "#0c0e13", "#101217", "#12151c", "#181c26", "#98a2b5", "#b6bfcf", "#f4f6fb"]
+      },
+      "light-canvas": {
+        "role": "neutral",
+        "displayName": "Crisp Light Canvas",
+        "canonical": "#f8fafc",
+        "tonalRamp": ["#0f172a", "#334155", "#475569", "#94a3b8", "#cbd5e1", "#f1f5f9", "#f8fafc", "#ffffff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Hero Display", "purpose": "Primary hero positioning statement only." },
+      "headline": { "displayName": "Section Title", "purpose": "Top-level section headings without eyebrow kickers." },
+      "title": { "displayName": "Card & Role Title", "purpose": "Timeline roles, project titles, and modal headers." },
+      "body": { "displayName": "Body Copy", "purpose": "Architecture summaries, bullets, and descriptions." },
+      "label": { "displayName": "Technical Mono", "purpose": "Dates, tabular metrics, CLI blocks, badges, and skill chips." }
+    },
+    "shadows": [
+      { "name": "elevation-sm", "value": "0 4px 16px rgba(0, 0, 0, 0.28)", "purpose": "Subtle lift for brand mark, active preview tab, and hovered primary CTA." },
+      { "name": "elevation-lg", "value": "0 22px 54px rgba(0, 0, 0, 0.56)", "purpose": "Depth separation for console, spotlight showcase, dialogs, and toast." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Tactile press scale, modal entry, and subtle card elevation." }
+    ],
+    "breakpoints": [
+      { "name": "tablet-collapse", "value": "1020px" },
+      { "name": "mobile-stack", "value": "700px" },
+      { "name": "compact-320", "value": "480px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast primary action button for opening Web Resume or launching live demos.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Open Web Resume</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 41px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600; background: #f4f6fb; color: #090a0d; border: 1px solid transparent; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease; } .ds-btn-primary:hover { opacity: 0.92; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bordered action button for Copy Email, repo links, and case study triggers.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Copy Email</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; height: 41px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600; background: #12151c; color: #f4f6fb; border: 1px solid rgba(255,255,255,0.17); cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease; } .ds-btn-secondary:hover { background: #181c26; border-color: rgba(56,189,248,0.38); } .ds-btn-secondary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Interactive Skill Chip",
+      "kind": "chip",
+      "refersTo": "chip-default",
+      "description": "Monospace technology tag that launches Command Palette search on click.",
+      "html": "<button class=\"ds-chip\" type=\"button\">Apache Kafka</button>",
+      "css": ".ds-chip { font-family: monospace; font-size: 12px; padding: 4px 9px; border-radius: 6px; background: #0c0e13; border: 1px solid rgba(255,255,255,0.095); color: #b6bfcf; cursor: pointer; transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease; } .ds-chip:hover { border-color: rgba(56,189,248,0.38); color: #7dd3fc; background: rgba(56,189,248,0.13); }"
+    },
+    {
+      "name": "Header Web Resume Trigger",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Persistent top-bar action opening the privacy-safe printable Web Resume sheet.",
+      "html": "<button class=\"ds-resume-trigger\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"></path><path d=\"M14 2v6h6\"></path></svg><span>Web Resume</span></button>",
+      "css": ".ds-resume-trigger { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; background: rgba(56,189,248,0.13); border: 1px solid rgba(56,189,248,0.38); border-radius: 8px; color: #7dd3fc; font-size: 12.5px; font-weight: 500; cursor: pointer; } .ds-resume-trigger:hover { border-color: #38bdf8; color: #f4f6fb; }"
+    },
+    {
+      "name": "Impact Metrics Rail",
+      "kind": "custom",
+      "refersTo": "card-surface",
+      "description": "Unified hairline-divided 4-column career metric bar beneath the Hero.",
+      "html": "<div class=\"ds-metrics-rail\"><a class=\"ds-metric-cell\" href=\"#experience\"><span class=\"ds-metric-val\">300K+</span><span class=\"ds-metric-lbl\">Identities Governed</span></a><a class=\"ds-metric-cell\" href=\"#experience\"><span class=\"ds-metric-val\">99.9%</span><span class=\"ds-metric-lbl\">Payment Uptime</span></a></div>",
+      "css": ".ds-metrics-rail { display: grid; grid-template-columns: repeat(2, 1fr); background: #12151c; border: 1px solid rgba(255,255,255,0.17); border-radius: 14px; overflow: hidden; } .ds-metric-cell { padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid rgba(255,255,255,0.095); text-decoration: none; } .ds-metric-cell:last-child { border-right: none; } .ds-metric-cell:hover { background: #181c26; } .ds-metric-val { font-family: monospace; font-size: 1.5rem; font-weight: 700; color: #f4f6fb; } .ds-metric-lbl { font-size: 13px; color: #b6bfcf; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Verifiable Engineering Ledger",
+    "overview": "This system combines Graphite Dark surfaces with a Crisp Light counterpart and an ATS-clean printable white-paper Web Resume mode. Every design choice prioritizes recruiter and hiring-manager scan speed (Experience, measurable throughput, and credentials immediately below the hero) while keeping architectural case studies, live screenshots, and interactive topology one interaction away.",
+    "keyCharacteristics": [
+      "Dark-first Graphite surface hierarchy (#090a0d canvas stepping to #101217, #12151c, and #181c26) paired with a high-contrast Crisp Light palette (#f8fafc canvas, #ffffff cards).",
+      "Strictly solid accent typography and structural hairline borders instead of decorative blurred glows, tiled grids, or gradient text.",
+      "Self-hosted variable Inter and JetBrains Mono fonts (assets/fonts/) with tabular numerals (tabular-nums) for all metrics, counts, and periods."
+    ],
+    "rules": [
+      { "name": "The Solid Emphasis Rule", "body": "Headings and metrics use solid high-contrast ink or solid accent colors (#38bdf8 / #0369a1) — never background-clip: text gradients or blurred colored halos.", "section": "colors" },
+      { "name": "The Minimum Twelve Rule", "body": "No UI label, chip, badge, or caption renders below 12px (0.75rem).", "section": "typography" },
+      { "name": "The Hairline Hierarchy Rule", "body": "Related blocks group inside shared bordered containers divided by internal 1px rules instead of repeating isolated floating cards everywhere.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep all text tokens at >= 4.5:1 contrast against their actual composited card and tinted backgrounds.",
+      "Do serve Inter and JetBrains Mono strictly from local assets/fonts/ with zero external stylesheet tracking.",
+      "Do ensure ⌘K Command Palette toggles instantaneously with zero transition delay.",
+      "Do preserve strict zero-PII content in both the web DOM and @media print resume sheet."
+    ],
+    "donts": [
+      "Don't add eyebrow kickers above section h2 headings, numbered 01-04 scaffolding labels, blurred neon box-shadows, or gradient-clipped display text.",
+      "Don't override HTML [hidden] attributes with unguarded CSS display: flex or display: grid rules without matching [hidden] { display: none; } selectors.",
+      "Don't reintroduce third-party trackers, external font requests, or hosted .pdf files."
+    ]
+  }
+}
