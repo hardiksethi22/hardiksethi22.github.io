@@ -2,6 +2,14 @@
 
 (() => {
   const EMAIL = 'hardiksethi893@gmail.com';
+  const PROJECT_ORDER = [
+    'the-house-tour',
+    'mcp-label',
+    'tagtrail',
+    'storage-compass',
+    'ai-photo-selector',
+    'sethihomelab'
+  ];
 
   // Verified architecture case study metadata (zero PII)
   const PROJECTS = {
@@ -12,6 +20,7 @@
         { text: 'Live Interactive Demo', tone: 'emerald' },
         { text: 'Multi-Arch Docker', tone: 'neutral' }
       ],
+      cli: 'docker pull ghcr.io/hardiksethi22/the-house-tour:latest',
       problem:
         'Self-hosted clusters fragment telemetry across Beszel, Dozzle, Portainer, Uptime Kuma, Tailscale, and SSH sessions — making health verification, security auditing, and safe sharing painful.',
       architecture:
@@ -37,6 +46,7 @@
         { text: 'Published on npm', tone: 'amber' },
         { text: 'pnpm Monorepo', tone: 'neutral' }
       ],
+      cli: 'npx @mcp-label/cli scan',
       problem:
         'Model Context Protocol (MCP) servers give AI clients access to filesystems, shells, browsers, and API tokens — yet developers lack a clear summary of what permissions a server demands before installing it.',
       architecture:
@@ -140,33 +150,41 @@
     }
   };
 
+  const PREVIEW_ORDER = ['overview', 'flows', 'tailmesh', 'audit', 'apps', 'servers'];
+
   const PREVIEW_MEDIA = {
     overview: {
+      label: 'Cluster Overview',
       src: './assets/images/house-tour-overview.png',
       alt: 'The House Tour Cluster Overview captured in Masked Privacy Mode',
       caption: 'Cluster Overview — multi-node compute gauges, live host telemetry, and slide-over node inspection.'
     },
     flows: {
+      label: 'Interactive Stack & Data Flows',
       src: './assets/images/house-tour-flows.png',
       alt: 'The House Tour Interactive Stack and Data Flows graph in Masked Privacy Mode',
       caption: 'Interactive Stack & Data Flows — React Flow topology nodes bound to live container stats and VPN egress links.'
     },
     tailmesh: {
+      label: 'Tailmesh Topology & ACLs',
       src: './assets/images/house-tour-tailmesh.png',
       alt: 'The House Tour Tailmesh WireGuard Topology and ACL graph in Masked Privacy Mode',
       caption: 'Tailmesh Topology & ACLs — zone-grouped WireGuard peer graph, Direct vs. DERP relay links, and RTT probing.'
     },
     audit: {
+      label: 'Security Posture & Audit',
       src: './assets/images/house-tour-audit.png',
       alt: 'The House Tour Read-Only Security Posture and Drift Audit in Masked Privacy Mode',
       caption: 'Security Posture & Audit — sanitized Demo Sandbox showing 4-layer perimeter checks and zero-mutation verification.'
     },
     apps: {
+      label: 'Apps & Zero-Trust Telemetry',
       src: './assets/images/house-tour-apps.png',
       alt: 'The House Tour Apps and Zero-Trust Telemetry dashboard in Masked Privacy Mode',
       caption: 'Apps & Zero-Trust Telemetry — categorized service launchpad with Docker health fallback behind strict Tailscale ACLs.'
     },
     servers: {
+      label: 'Servers, Disks & NFS Health',
       src: './assets/images/house-tour-servers.png',
       alt: 'The House Tour Servers, Disks and NFSv4 Mount Health panel in Masked Privacy Mode',
       caption: 'Servers, Disks & NFS Health — multi-node hardware telemetry, normalized host paths, and NFSv4 mount monitoring.'
@@ -221,6 +239,48 @@
     }
   };
 
+  const SPEC_TEXT = [
+    'role:       "Senior Software Engineer @ Target Corp"',
+    'backend:    ["Java 17", "Spring Boot", "Kafka", "Temporal"]',
+    'domains:    ["Enterprise IAM", "ISO 20022", "MCP Security"]',
+    'systems:    ["TypeScript", "React 19", "Swift 6", "K8s"]',
+    'homelab:    "Tailscale Mesh + NFSv4 + Observability"',
+    'opensource: ["the-house-tour", "@mcp-label/cli", "vega-app"]'
+  ].join('\n');
+
+  const RESUME_SUMMARY_TEXT = [
+    'HARDIK SETHI — Senior Software Engineer',
+    'Email: hardiksethi893@gmail.com | GitHub: github.com/hardiksethi22 | LinkedIn: linkedin.com/in/hardiksethi22',
+    'Portfolio: https://hardiksethi22.github.io/',
+    '',
+    'SUMMARY',
+    'Senior Software Engineer with 8+ years building high-throughput Java & Spring Boot microservices, enterprise IAM platforms, ISO 20022 real-time payment switches, AI/MCP security tooling, native macOS Swift apps, and zero-trust homelab infrastructure.',
+    '',
+    'EXPERIENCE',
+    'Senior Software Engineer — Target Corporation (Jul 2022 – Present)',
+    '- Architected enterprise IAM provisioning engine serving 300K+ identities across 8+ downstream systems (~100 ops/sec peak) while owning code reviews and mentoring.',
+    '- Built Java & Spring Boot rogue access detection (100K+ events/day) and SAFER daily SoD/SA audit reporting.',
+    '- Designed resilient Temporal + Kafka lifecycle workflows with deterministic retries and automated Chromebook provisioning (~50 users/day).',
+    '- Created internal MCP Hub catalog and playground for discovering, testing, and onboarding Model Context Protocol servers.',
+    '',
+    'Software Engineer II — ACI Worldwide (Jul 2018 – Jul 2022)',
+    '- Engineered Java & Groovy ISO 20022 real-time payment gateways/switches across Zelle & TCH (USA/CA), NPP/Westpac (AU), STET (EU), PayNet (MY), and Nedbank.',
+    '- Owned production triage and RCA for Bank of Montreal sustaining 99.9% uptime; winner of Think-a-ton & Best Team at Ideas in Action.',
+    '',
+    'Web Developer (Volunteer) — Cancer Aid Society (2016 – 2018)',
+    '- Built and maintained two public NGO websites and supported community awareness workshops.',
+    '',
+    'SELECTED SYSTEMS & OPEN SOURCE',
+    '- The House Tour (MIT): React 19 + Express 5 + React Flow + xterm.js homelab command center (live demo available).',
+    '- MCP Label (@mcp-label/cli, MIT/npm): TypeScript pnpm monorepo auditing MCP server permissions against OWASP & enterprise rules.',
+    '- TagTrail & Storage Compass (Swift 6/SwiftPM): Local-first macOS apps using MapKit, Keychain, SQLite WAL, read-only scanning, 80+ tests.',
+    '- Upstream OSS: vega-org/vega-app PR #619 (React Native/TV seekbar toggle), jelhub/scimgateway PRs #153 & #155.',
+    '',
+    'EDUCATION & CERTIFICATIONS',
+    '- B.Tech in Information Technology — VIT University (8.55 CGPA)',
+    '- Oracle Certified Associate (Java SE 8) | Certified Scrum Master (CSM) | DevOps Engineer Certification'
+  ].join('\n');
+
   // Toast helper
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -250,8 +310,10 @@
         tmp.remove();
       }
       showToast(successMsg || `Copied: ${value}`);
+      return true;
     } catch {
       showToast(`Copy manually: ${value}`);
+      return false;
     }
   }
 
@@ -275,9 +337,26 @@
     themeToggleBtn.addEventListener('click', toggleTheme);
   }
 
+  // Reading scroll progress bar
+  const scrollProgressEl = document.getElementById('scroll-progress');
+  function updateScrollProgress() {
+    if (!scrollProgressEl) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    scrollProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
   // Mobile menu
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileNav = document.getElementById('mobile-nav');
+  function closeMobileNav() {
+    if (!mobileNav || !mobileMenuBtn) return;
+    mobileNav.hidden = true;
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
   if (mobileMenuBtn && mobileNav) {
     mobileMenuBtn.addEventListener('click', () => {
       const nextOpen = mobileNav.hidden;
@@ -285,11 +364,8 @@
       mobileMenuBtn.setAttribute('aria-expanded', String(nextOpen));
     });
 
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNav.hidden = true;
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      });
+    mobileNav.querySelectorAll('a, button').forEach((item) => {
+      item.addEventListener('click', closeMobileNav);
     });
   }
 
@@ -310,15 +386,30 @@
           link.classList.toggle('active', link.dataset.section === visible.target.id);
         });
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.4] }
+      { rootMargin: '-22% 0px -58% 0px', threshold: [0.1, 0.35] }
     );
     observedSections.forEach((sec) => observer.observe(sec));
   }
 
-  // Copy email & CLI commands
+  // Copy email, spec & CLI commands
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-    btn.addEventListener('click', () => copyText(EMAIL, `Copied email: ${EMAIL}`));
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(EMAIL, `Copied email: ${EMAIL}`);
+      const label = btn.querySelector('.copy-email-label');
+      if (ok && label) {
+        const original = label.textContent;
+        label.textContent = 'Copied ✓';
+        setTimeout(() => {
+          label.textContent = original;
+        }, 1800);
+      }
+    });
   });
+
+  const copySpecBtn = document.getElementById('copy-spec-btn');
+  if (copySpecBtn) {
+    copySpecBtn.addEventListener('click', () => copyText(SPEC_TEXT, 'Copied profile spec to clipboard'));
+  }
 
   document.querySelectorAll('[data-copy-text]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -346,39 +437,163 @@
     });
   });
 
-  // Spotlight preview switcher
+  // Shared modal/overlay focus management
+  let lastFocusedEl = null;
+  const projectModal = document.getElementById('project-modal');
+  const lightboxModal = document.getElementById('lightbox-modal');
+  const resumeModal = document.getElementById('resume-modal');
+  const cmdBackdrop = document.getElementById('cmd-palette');
+
+  function getActiveOverlay() {
+    if (cmdBackdrop && !cmdBackdrop.hidden) return cmdBackdrop;
+    if (lightboxModal && !lightboxModal.hidden) return lightboxModal;
+    if (projectModal && !projectModal.hidden) return projectModal;
+    if (resumeModal && !resumeModal.hidden) return resumeModal;
+    return null;
+  }
+
+  function syncScrollLock() {
+    document.body.style.overflow = getActiveOverlay() ? 'hidden' : '';
+  }
+
+  function trapFocusInOverlay(e, overlay) {
+    if (e.key !== 'Tab' || !overlay) return;
+    const focusables = Array.from(
+      overlay.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => el.offsetParent !== null);
+
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  // Spotlight preview switcher + Lightbox
   const previewTabs = document.querySelectorAll('[data-preview-tab]');
   const spotlightImg = document.getElementById('spotlight-img');
   const spotlightCaption = document.getElementById('spotlight-caption');
+  let activePreviewKey = 'overview';
+
+  function setPreviewMedia(key) {
+    const media = PREVIEW_MEDIA[key];
+    if (!media) return;
+    activePreviewKey = key;
+
+    previewTabs.forEach((t) => {
+      const active = t.getAttribute('data-preview-tab') === key;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+
+    if (spotlightImg && spotlightCaption) {
+      spotlightImg.src = media.src;
+      spotlightImg.alt = media.alt;
+      spotlightCaption.textContent = media.caption;
+    }
+
+    syncLightboxMedia(key);
+  }
 
   previewTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const key = tab.getAttribute('data-preview-tab');
-      const media = PREVIEW_MEDIA[key];
-      if (!media || !spotlightImg || !spotlightCaption) return;
-      previewTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      spotlightImg.src = media.src;
-      spotlightImg.alt = media.alt;
-      spotlightCaption.textContent = media.caption;
+      if (key) setPreviewMedia(key);
     });
   });
 
-  // Project category filter
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxTabs = document.querySelectorAll('[data-lightbox-tab]');
+  const lightboxCloseBtn = document.getElementById('lightbox-close');
+  const lightboxPrevBtn = document.getElementById('lightbox-prev');
+  const lightboxNextBtn = document.getElementById('lightbox-next');
+
+  function syncLightboxMedia(key) {
+    const media = PREVIEW_MEDIA[key];
+    if (!media) return;
+    if (lightboxImg) {
+      lightboxImg.src = media.src;
+      lightboxImg.alt = media.alt;
+    }
+    if (lightboxTitle) lightboxTitle.textContent = `The House Tour — ${media.label}`;
+    if (lightboxCaption) lightboxCaption.textContent = media.caption;
+    lightboxTabs.forEach((t) => {
+      const active = t.getAttribute('data-lightbox-tab') === key;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function openLightbox(key) {
+    if (!lightboxModal) return;
+    lastFocusedEl = document.activeElement;
+    setPreviewMedia(key || activePreviewKey);
+    lightboxModal.hidden = false;
+    syncScrollLock();
+    lightboxCloseBtn?.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxModal || lightboxModal.hidden) return;
+    lightboxModal.hidden = true;
+    syncScrollLock();
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+  }
+
+  function stepLightbox(delta) {
+    const idx = PREVIEW_ORDER.indexOf(activePreviewKey);
+    const nextIdx = (idx + delta + PREVIEW_ORDER.length) % PREVIEW_ORDER.length;
+    setPreviewMedia(PREVIEW_ORDER[nextIdx]);
+  }
+
+  document.getElementById('preview-stage-trigger')?.addEventListener('click', () => openLightbox(activePreviewKey));
+  document.getElementById('open-lightbox-btn')?.addEventListener('click', () => openLightbox(activePreviewKey));
+  lightboxCloseBtn?.addEventListener('click', closeLightbox);
+  lightboxPrevBtn?.addEventListener('click', () => stepLightbox(-1));
+  lightboxNextBtn?.addEventListener('click', () => stepLightbox(1));
+  lightboxTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-lightbox-tab');
+      if (key) setPreviewMedia(key);
+    });
+  });
+  lightboxModal?.addEventListener('click', (e) => {
+    if (e.target === lightboxModal) closeLightbox();
+  });
+
+  // Project category filter + keyword search
   const filterPills = document.querySelectorAll('[data-filter]');
   const projectCards = Array.from(document.querySelectorAll('.project-card'));
   const filterStatus = document.getElementById('filter-status');
+  const projectSearch = document.getElementById('project-search');
+  const projectsEmpty = document.getElementById('projects-empty');
+  const resetFiltersBtn = document.getElementById('reset-filters-btn');
+  let activeCategory = 'all';
 
-  function applyProjectFilter(category) {
+  function applyProjectFilters() {
+    const query = (projectSearch?.value || '').trim().toLowerCase();
     const visibleCards = [];
+
     projectCards.forEach((card) => {
       card.classList.remove('span-full');
-      const match = category === 'all' || card.dataset.category === category;
-      card.hidden = !match;
-      if (match) visibleCards.push(card);
+      const matchesCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+      const haystack = `${card.textContent || ''} ${card.dataset.keywords || ''}`.toLowerCase();
+      const matchesQuery = !query || haystack.includes(query);
+      const show = matchesCat && matchesQuery;
+      card.hidden = !show;
+      if (show) visibleCards.push(card);
     });
 
     if (visibleCards.length > 1 && visibleCards.length % 2 === 1) {
@@ -386,16 +601,32 @@
     }
 
     filterPills.forEach((pill) => {
-      pill.classList.toggle('active', pill.dataset.filter === category);
+      const isMatch = pill.dataset.filter === activeCategory;
+      pill.classList.toggle('active', isMatch);
+      pill.setAttribute('aria-pressed', String(isMatch));
     });
 
     if (filterStatus) {
       filterStatus.textContent = `Showing ${visibleCards.length} of ${projectCards.length} projects`;
     }
+    if (projectsEmpty) {
+      projectsEmpty.hidden = visibleCards.length > 0;
+    }
   }
 
   filterPills.forEach((pill) => {
-    pill.addEventListener('click', () => applyProjectFilter(pill.dataset.filter || 'all'));
+    pill.addEventListener('click', () => {
+      activeCategory = pill.dataset.filter || 'all';
+      applyProjectFilters();
+    });
+  });
+
+  projectSearch?.addEventListener('input', applyProjectFilters);
+
+  resetFiltersBtn?.addEventListener('click', () => {
+    activeCategory = 'all';
+    if (projectSearch) projectSearch.value = '';
+    applyProjectFilters();
   });
 
   // Homelab interactive topology inspector
@@ -412,7 +643,11 @@
       const data = TOPO_INSPECTOR[target];
       if (!data) return;
 
-      topoTriggers.forEach((b) => b.classList.toggle('active', b === btn));
+      topoTriggers.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       if (inspectorBadge) inspectorBadge.textContent = data.badge;
       if (inspectorTitle) inspectorTitle.textContent = data.title;
       if (inspectorDesc) inspectorDesc.textContent = data.desc;
@@ -425,20 +660,20 @@
     });
   });
 
-  // Architecture Modal
-  const projectModal = document.getElementById('project-modal');
+  // Architecture Modal with prev/next case study switcher
   const modalTitle = document.getElementById('modal-title');
   const modalBadges = document.getElementById('modal-badges');
   const modalBody = document.getElementById('modal-body');
   const modalFooter = document.getElementById('modal-footer');
   const modalCloseBtn = document.getElementById('modal-close');
-  let lastFocusedEl = null;
 
-  function openProjectModal(projectId) {
+  function openProjectModal(projectId, preserveFocusReturn) {
     const item = PROJECTS[projectId];
     if (!item || !projectModal) return;
 
-    lastFocusedEl = document.activeElement;
+    if (!preserveFocusReturn) {
+      lastFocusedEl = document.activeElement;
+    }
     modalTitle.textContent = item.title;
 
     modalBadges.innerHTML = '';
@@ -451,11 +686,10 @@
 
     modalBody.innerHTML = '';
 
-    const sections = [
+    [
       { label: 'Problem', text: item.problem },
       { label: 'Architecture', text: item.architecture }
-    ];
-    sections.forEach((s) => {
+    ].forEach((s) => {
       const sec = document.createElement('div');
       sec.className = 'modal-section';
       const h4 = document.createElement('h4');
@@ -465,6 +699,25 @@
       sec.append(h4, p);
       modalBody.appendChild(sec);
     });
+
+    if (item.cli) {
+      const cliSec = document.createElement('div');
+      cliSec.className = 'modal-section';
+      const h4Cli = document.createElement('h4');
+      h4Cli.textContent = 'Quick Command';
+      const box = document.createElement('div');
+      box.className = 'modal-cli-box';
+      const code = document.createElement('code');
+      code.textContent = `$ ${item.cli}`;
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'copy-mini';
+      copyBtn.textContent = 'Copy';
+      copyBtn.addEventListener('click', () => copyText(item.cli, 'Command copied to clipboard'));
+      box.append(code, copyBtn);
+      cliSec.append(h4Cli, box);
+      modalBody.appendChild(cliSec);
+    }
 
     const highlightsSec = document.createElement('div');
     highlightsSec.className = 'modal-section';
@@ -495,6 +748,28 @@
     modalBody.appendChild(stackSec);
 
     modalFooter.innerHTML = '';
+
+    const navWrap = document.createElement('div');
+    navWrap.className = 'modal-footer-nav';
+    const currIdx = PROJECT_ORDER.indexOf(projectId);
+    const prevId = PROJECT_ORDER[(currIdx - 1 + PROJECT_ORDER.length) % PROJECT_ORDER.length];
+    const nextId = PROJECT_ORDER[(currIdx + 1) % PROJECT_ORDER.length];
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'btn btn-ghost btn-sm';
+    prevBtn.textContent = '← Prev Case Study';
+    prevBtn.addEventListener('click', () => openProjectModal(prevId, true));
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'btn btn-ghost btn-sm';
+    nextBtn.textContent = 'Next Case Study →';
+    nextBtn.addEventListener('click', () => openProjectModal(nextId, true));
+    navWrap.append(prevBtn, nextBtn);
+
+    const actionsWrap = document.createElement('div');
+    actionsWrap.className = 'modal-footer-actions';
     item.links.forEach((lnk) => {
       const a = document.createElement('a');
       a.href = lnk.href;
@@ -502,24 +777,26 @@
       a.rel = 'noopener noreferrer';
       a.className = lnk.primary ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
       a.textContent = lnk.label;
-      modalFooter.appendChild(a);
+      actionsWrap.appendChild(a);
     });
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
-    closeBtn.className = 'btn btn-ghost btn-sm';
+    closeBtn.className = 'btn btn-secondary btn-sm';
     closeBtn.textContent = 'Close';
     closeBtn.addEventListener('click', closeProjectModal);
-    modalFooter.appendChild(closeBtn);
+    actionsWrap.appendChild(closeBtn);
+
+    modalFooter.append(navWrap, actionsWrap);
 
     projectModal.hidden = false;
-    document.body.style.overflow = 'hidden';
+    syncScrollLock();
     modalCloseBtn?.focus();
   }
 
   function closeProjectModal() {
     if (!projectModal || projectModal.hidden) return;
     projectModal.hidden = true;
-    document.body.style.overflow = '';
+    syncScrollLock();
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
       lastFocusedEl.focus();
     }
@@ -531,40 +808,215 @@
     });
   });
 
-  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
-  if (projectModal) {
-    projectModal.addEventListener('click', (e) => {
-      if (e.target === projectModal) closeProjectModal();
-    });
+  modalCloseBtn?.addEventListener('click', closeProjectModal);
+  projectModal?.addEventListener('click', (e) => {
+    if (e.target === projectModal) closeProjectModal();
+  });
+
+  // Web Resume Sheet Modal + Print / Copy Summary
+  const resumeCloseBtn = document.getElementById('resume-close');
+  const printResumeBtn = document.getElementById('print-resume-btn');
+  const copyResumeMdBtn = document.getElementById('copy-resume-md');
+
+  function openResumeModal() {
+    if (!resumeModal) return;
+    lastFocusedEl = document.activeElement;
+    closeMobileNav();
+    resumeModal.hidden = false;
+    syncScrollLock();
+    printResumeBtn?.focus();
   }
 
-  // Command Palette (⌘K)
-  const cmdBackdrop = document.getElementById('cmd-palette');
+  function closeResumeModal() {
+    if (!resumeModal || resumeModal.hidden) return;
+    resumeModal.hidden = true;
+    syncScrollLock();
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+  }
+
+  document.querySelectorAll('[data-open-resume]').forEach((btn) => {
+    btn.addEventListener('click', openResumeModal);
+  });
+
+  resumeCloseBtn?.addEventListener('click', closeResumeModal);
+  resumeModal?.addEventListener('click', (e) => {
+    if (e.target === resumeModal) closeResumeModal();
+  });
+
+  printResumeBtn?.addEventListener('click', () => {
+    window.print();
+  });
+
+  copyResumeMdBtn?.addEventListener('click', () => {
+    copyText(RESUME_SUMMARY_TEXT, 'Copied zero-PII resume summary to clipboard');
+  });
+
+  // Command Palette (⌘K) with skill keyword matching
   const cmdInput = document.getElementById('cmd-input');
   const cmdResults = document.getElementById('cmd-results');
   const cmdTrigger = document.getElementById('cmd-trigger');
   const openCmdFromConsole = document.getElementById('open-cmd-from-console');
+  const footerCmdBtn = document.getElementById('footer-cmd-btn');
 
   const COMMANDS = [
-    { title: 'The House Tour (Homelab Command Center)', sub: 'Open architecture notes · React, Express, Tailscale', kind: 'Project', action: () => openProjectModal('the-house-tour') },
-    { title: 'Launch The House Tour Live Demo', sub: 'Interactive hosted cluster demo (Privacy Mode)', kind: 'External ↗', action: () => window.open('https://hardiksethi22.github.io/the-house-tour/', '_blank', 'noopener,noreferrer') },
-    { title: 'MCP Label (@mcp-label/cli)', sub: 'Privacy & safety nutrition label for MCP servers', kind: 'Project', action: () => openProjectModal('mcp-label') },
-    { title: 'TagTrail (Native macOS Swift App)', sub: 'MapKit, SQLite WAL, Keychain & Python IPC worker', kind: 'Project', action: () => openProjectModal('tagtrail') },
-    { title: 'Storage Compass (Swift 6 Read-Only Analyzer)', sub: 'Liquid Glass macOS app, 80 tests, SwiftPM', kind: 'Case Study', action: () => openProjectModal('storage-compass') },
-    { title: 'AI Photo Selector (Gemini + Apps Script)', sub: 'Zero-server Drive photo ranking & selection', kind: 'Project', action: () => openProjectModal('ai-photo-selector') },
-    { title: 'Dual-Node Hybrid Homelab Mesh', sub: 'Oracle Cloud ARM + Home Ubuntu over Tailscale & NFSv4', kind: 'Infra', action: () => openProjectModal('sethihomelab') },
-    { title: 'Open Source: vega-org/vega-app PR #619', sub: 'Merged VLC-inspired seekbar time display toggle', kind: 'Open Source ↗', action: () => window.open('https://github.com/vega-org/vega-app/pull/619', '_blank', 'noopener,noreferrer') },
-    { title: 'Open Source: jelhub/scimgateway PR #153 & #155', sub: 'Merged async for...of & SOAP plugin fixes', kind: 'Open Source ↗', action: () => window.open('https://github.com/jelhub/scimgateway/pull/153', '_blank', 'noopener,noreferrer') },
-    { title: 'Jump to Homelab Topology Inspector', sub: 'Inspect Cloud ARM, Tailscale Mesh & Home Node', kind: 'Section', action: () => document.getElementById('homelab')?.scrollIntoView({ behavior: 'smooth' }) },
-    { title: 'Jump to Career Experience & Certifications', sub: 'Target Corporation, ACI Worldwide, OCA Java, CSM', kind: 'Section', action: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }) },
-    { title: 'Copy Email Address', sub: EMAIL, kind: 'Action', action: () => copyText(EMAIL, `Copied email: ${EMAIL}`) },
-    { title: 'Toggle Graphite Dark / Crisp Light Theme', sub: 'Switch appearance mode', kind: 'Action', action: toggleTheme },
-    { title: 'Open GitHub Profile', sub: 'github.com/hardiksethi22', kind: 'External ↗', action: () => window.open('https://github.com/hardiksethi22', '_blank', 'noopener,noreferrer') },
-    { title: 'Open LinkedIn Profile', sub: 'linkedin.com/in/hardiksethi22', kind: 'External ↗', action: () => window.open('https://www.linkedin.com/in/hardiksethi22', '_blank', 'noopener,noreferrer') }
+    {
+      title: 'Open Privacy-Safe Web Resume Sheet',
+      sub: 'ATS-clean printable resume view (zero PII)',
+      keywords: 'resume cv pdf print experience target aci',
+      kind: 'Resume',
+      action: openResumeModal
+    },
+    {
+      title: 'Print / Save Web Resume as PDF',
+      sub: 'Opens browser print sheet with zero-PII white-paper layout',
+      keywords: 'print pdf save export resume cv',
+      kind: 'Action',
+      action: () => {
+        openResumeModal();
+        setTimeout(() => window.print(), 120);
+      }
+    },
+    {
+      title: 'Experience: Target Corporation (Senior Software Engineer)',
+      sub: 'Jul 2022–Present · Java 17, Spring Boot, Kafka, Temporal, IAM 300K+, SAFER, MCP Hub',
+      keywords: 'java spring boot kafka temporal iam safer mcp hub rogue access gcp gke',
+      kind: 'Experience',
+      action: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })
+    },
+    {
+      title: 'Experience: ACI Worldwide (Software Engineer II)',
+      sub: 'Jul 2018–Jul 2022 · Java, Groovy, ISO 20022, Zelle, NPP, STET, 99.9% uptime',
+      keywords: 'java groovy iso 20022 zelle npp stet paynet xsd payments reliability',
+      kind: 'Experience',
+      action: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })
+    },
+    {
+      title: 'The House Tour (Homelab Command Center)',
+      sub: 'Open architecture notes · React 19, Express 5, React Flow, Docker, Tailscale',
+      keywords: 'typescript react express docker tailscale xterm homelab observability',
+      kind: 'Project',
+      action: () => openProjectModal('the-house-tour')
+    },
+    {
+      title: 'Inspect The House Tour Screenshots (1440×900 Lightbox)',
+      sub: 'Overview, Flows, Tailmesh, Security Audit, Apps, Servers & NFS',
+      keywords: 'screenshots preview gallery demo tailmesh audit',
+      kind: 'Gallery',
+      action: () => openLightbox(activePreviewKey)
+    },
+    {
+      title: 'Launch The House Tour Live Demo',
+      sub: 'Interactive hosted cluster demo (Privacy Mode)',
+      keywords: 'live demo tour',
+      kind: 'External ↗',
+      action: () => window.open('https://hardiksethi22.github.io/the-house-tour/', '_blank', 'noopener,noreferrer')
+    },
+    {
+      title: 'MCP Label (@mcp-label/cli)',
+      sub: 'Privacy & safety nutrition label for MCP servers · npm published',
+      keywords: 'mcp ai security owasp typescript npm cli monorepo',
+      kind: 'Project',
+      action: () => openProjectModal('mcp-label')
+    },
+    {
+      title: 'TagTrail (Native macOS Swift App)',
+      sub: 'SwiftUI/AppKit, MapKit, SQLite WAL, Keychain & Python IPC worker',
+      keywords: 'swift swiftui appkit macos sqlite keychain mapkit',
+      kind: 'Project',
+      action: () => openProjectModal('tagtrail')
+    },
+    {
+      title: 'Storage Compass (Swift 6 Read-Only Analyzer)',
+      sub: 'Liquid Glass macOS app, 80 tests, SwiftPM, SQLite Actor',
+      keywords: 'swift 6 swiftpm macos liquid glass sqlite read-only',
+      kind: 'Case Study',
+      action: () => openProjectModal('storage-compass')
+    },
+    {
+      title: 'AI Photo Selector (Gemini + Apps Script)',
+      sub: 'Zero-server Drive photo ranking & selection',
+      keywords: 'gemini ai apps script google drive javascript',
+      kind: 'Project',
+      action: () => openProjectModal('ai-photo-selector')
+    },
+    {
+      title: 'Dual-Node Hybrid Homelab Mesh',
+      sub: 'Oracle Cloud ARM + Home Ubuntu over Tailscale & NFSv4',
+      keywords: 'tailscale nfsv4 wireguard oracle cloud docker homelab',
+      kind: 'Infra',
+      action: () => openProjectModal('sethihomelab')
+    },
+    {
+      title: 'Open Source: vega-org/vega-app PR #619',
+      sub: 'Merged VLC-inspired seekbar time display toggle (React Native)',
+      keywords: 'react native typescript jest open source pr',
+      kind: 'Open Source ↗',
+      action: () => window.open('https://github.com/vega-org/vega-app/pull/619', '_blank', 'noopener,noreferrer')
+    },
+    {
+      title: 'Open Source: jelhub/scimgateway PR #153 & #155',
+      sub: 'Merged SCIM 2.0 async for...of & SOAP plugin fixes',
+      keywords: 'scim identity provisioning typescript open source iam',
+      kind: 'Open Source ↗',
+      action: () => window.open('https://github.com/jelhub/scimgateway/pull/153', '_blank', 'noopener,noreferrer')
+    },
+    {
+      title: 'Jump to Homelab Topology Inspector',
+      sub: 'Inspect Cloud ARM, Tailscale Mesh & Home Node',
+      keywords: 'homelab topology wireguard nfsv4 cloud',
+      kind: 'Section',
+      action: () => document.getElementById('homelab')?.scrollIntoView({ behavior: 'smooth' })
+    },
+    {
+      title: 'Jump to Certifications & Education',
+      sub: 'OCA Java SE 8, CSM, DevOps Engineer, VIT B.Tech 8.55',
+      keywords: 'oca java csm devops vit university certifications education',
+      kind: 'Section',
+      action: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })
+    },
+    {
+      title: 'Copy Email Address',
+      sub: EMAIL,
+      keywords: 'contact email mail',
+      kind: 'Action',
+      action: () => copyText(EMAIL, `Copied email: ${EMAIL}`)
+    },
+    {
+      title: 'Toggle Graphite Dark / Crisp Light Theme',
+      sub: 'Switch appearance mode',
+      keywords: 'theme dark light mode appearance',
+      kind: 'Action',
+      action: toggleTheme
+    },
+    {
+      title: 'Open GitHub Profile',
+      sub: 'github.com/hardiksethi22',
+      keywords: 'github repos code',
+      kind: 'External ↗',
+      action: () => window.open('https://github.com/hardiksethi22', '_blank', 'noopener,noreferrer')
+    },
+    {
+      title: 'Open LinkedIn Profile',
+      sub: 'linkedin.com/in/hardiksethi22',
+      keywords: 'linkedin contact profile',
+      kind: 'External ↗',
+      action: () => window.open('https://www.linkedin.com/in/hardiksethi22', '_blank', 'noopener,noreferrer')
+    }
   ];
 
   let filteredCmds = [...COMMANDS];
   let selectedIdx = 0;
+
+  function filterCommands(rawQuery) {
+    const q = (rawQuery || '').trim().toLowerCase();
+    filteredCmds = COMMANDS.filter((c) =>
+      `${c.title} ${c.sub} ${c.kind} ${c.keywords || ''}`.toLowerCase().includes(q)
+    );
+    selectedIdx = 0;
+    renderCmdResults();
+  }
 
   function renderCmdResults() {
     if (!cmdResults) return;
@@ -573,7 +1025,7 @@
     if (!filteredCmds.length) {
       const empty = document.createElement('li');
       empty.className = 'cmd-empty';
-      empty.textContent = 'No matching projects, sections, or actions.';
+      empty.textContent = 'No matching roles, skills, projects, or actions.';
       cmdResults.appendChild(empty);
       return;
     }
@@ -607,49 +1059,51 @@
 
       li.appendChild(btn);
       cmdResults.appendChild(li);
+
+      if (idx === selectedIdx) {
+        btn.scrollIntoView({ block: 'nearest' });
+      }
     });
   }
 
-  function openCmdPalette() {
+  function openCmdPalette(initialQuery) {
     if (!cmdBackdrop || !cmdInput) return;
     lastFocusedEl = document.activeElement;
     cmdBackdrop.hidden = false;
-    document.body.style.overflow = 'hidden';
-    cmdInput.value = '';
-    filteredCmds = [...COMMANDS];
-    selectedIdx = 0;
-    renderCmdResults();
+    syncScrollLock();
+    cmdInput.value = initialQuery || '';
+    filterCommands(cmdInput.value);
     cmdInput.focus();
   }
 
   function closeCmdPalette() {
     if (!cmdBackdrop || cmdBackdrop.hidden) return;
     cmdBackdrop.hidden = true;
-    document.body.style.overflow = '';
+    syncScrollLock();
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
       lastFocusedEl.focus();
     }
   }
 
-  if (cmdTrigger) cmdTrigger.addEventListener('click', openCmdPalette);
-  if (openCmdFromConsole) openCmdFromConsole.addEventListener('click', openCmdPalette);
-  if (cmdBackdrop) {
-    cmdBackdrop.addEventListener('click', (e) => {
-      if (e.target === cmdBackdrop) closeCmdPalette();
-    });
-  }
+  cmdTrigger?.addEventListener('click', () => openCmdPalette(''));
+  openCmdFromConsole?.addEventListener('click', () => openCmdPalette(''));
+  footerCmdBtn?.addEventListener('click', () => openCmdPalette(''));
 
-  if (cmdInput) {
-    cmdInput.addEventListener('input', () => {
-      const q = cmdInput.value.trim().toLowerCase();
-      filteredCmds = COMMANDS.filter((c) =>
-        `${c.title} ${c.sub} ${c.kind}`.toLowerCase().includes(q)
-      );
-      selectedIdx = 0;
-      renderCmdResults();
+  document.querySelectorAll('[data-cmd-query]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openCmdPalette(btn.getAttribute('data-cmd-query') || '');
     });
-  }
+  });
 
+  cmdBackdrop?.addEventListener('click', (e) => {
+    if (e.target === cmdBackdrop) closeCmdPalette();
+  });
+
+  cmdInput?.addEventListener('input', () => {
+    filterCommands(cmdInput.value);
+  });
+
+  // Global keyboard shortcuts, escape handling, lightbox arrows & focus trapping
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -657,14 +1111,36 @@
         closeCmdPalette();
       } else {
         closeProjectModal();
-        openCmdPalette();
+        closeLightbox();
+        closeResumeModal();
+        openCmdPalette('');
       }
       return;
     }
 
     if (e.key === 'Escape') {
       if (cmdBackdrop && !cmdBackdrop.hidden) closeCmdPalette();
+      else if (lightboxModal && !lightboxModal.hidden) closeLightbox();
       else if (projectModal && !projectModal.hidden) closeProjectModal();
+      else if (resumeModal && !resumeModal.hidden) closeResumeModal();
+      else if (mobileNav && !mobileNav.hidden) closeMobileNav();
+      return;
+    }
+
+    const activeOverlay = getActiveOverlay();
+    if (e.key === 'Tab' && activeOverlay) {
+      trapFocusInOverlay(e, activeOverlay);
+      return;
+    }
+
+    if (lightboxModal && !lightboxModal.hidden) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepLightbox(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepLightbox(-1);
+      }
       return;
     }
 

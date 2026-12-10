@@ -13,17 +13,14 @@
   <meta name="theme-color" content="#090a0d">
 
   <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <div class="ambient-grid" aria-hidden="true"></div>
-  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
   <!-- Top Navigation -->
   <header class="site-header" id="site-header">
@@ -40,16 +37,25 @@
       </a>
 
       <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
         <a href="#spotlight" class="nav-link" data-section="spotlight">Spotlight</a>
         <a href="#projects" class="nav-link" data-section="projects">Projects</a>
         <a href="#homelab" class="nav-link" data-section="homelab">Homelab</a>
         <a href="#opensource" class="nav-link" data-section="opensource">Open Source</a>
-        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
         <a href="#stack" class="nav-link" data-section="stack">Stack</a>
         <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="resume-trigger" id="header-resume-btn" data-open-resume aria-label="Open privacy-safe Web Resume sheet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <path d="M14 2v6h6"></path>
+            <path d="M8 13h8M8 17h6"></path>
+          </svg>
+          <span>Web Resume</span>
+        </button>
+
         <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open quick jump command palette (Command + K)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
@@ -79,15 +85,18 @@
       </div>
     </div>
 
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container mobile-nav-inner">
-        <a href="#spotlight" class="mobile-nav-link">Spotlight</a>
-        <a href="#projects" class="mobile-nav-link">Projects</a>
-        <a href="#homelab" class="mobile-nav-link">Homelab</a>
+        <a href="#experience" class="mobile-nav-link">Experience &amp; Credentials</a>
+        <a href="#spotlight" class="mobile-nav-link">Spotlight · The House Tour</a>
+        <a href="#projects" class="mobile-nav-link">Projects &amp; Case Studies</a>
+        <a href="#homelab" class="mobile-nav-link">Homelab Topology</a>
         <a href="#opensource" class="mobile-nav-link">Open Source</a>
-        <a href="#experience" class="mobile-nav-link">Experience</a>
-        <a href="#stack" class="mobile-nav-link">Stack</a>
+        <a href="#stack" class="mobile-nav-link">Engineering Stack</a>
         <a href="#contact" class="mobile-nav-link">Contact</a>
+        <button type="button" class="mobile-nav-action" data-open-resume>Open Privacy-Safe Web Resume →</button>
       </div>
     </div>
   </header>
@@ -103,30 +112,32 @@
                 <span class="pulse-dot" aria-hidden="true"></span>
                 Senior Software Engineer · 8+ Years
               </span>
-              <span class="meta-pill">Java · IAM · Distributed Systems · Homelab</span>
+              <span class="meta-pill">Java 17 · IAM · ISO 20022 · Distributed Systems</span>
             </div>
 
             <h1 class="hero-title">
-              Engineering <span class="text-gradient">high-trust systems</span> — from enterprise IAM &amp; payment rails to homelab mesh &amp; AI security.
+              Engineering <span class="text-accent">high-trust backend</span>, identity, and payment systems.
             </h1>
 
             <p class="hero-subtitle">
-              I build production-critical backend platforms with Java, Spring Boot, Kafka, and Temporal — and ship open-source developer tools, native macOS Swift apps, and zero-trust homelab observability infrastructure.
+              8+ years building Java, Spring Boot, Kafka, and Temporal platforms at Target Corporation and ACI Worldwide — paired with open-source AI security tooling, native macOS Swift apps, and zero-trust homelab infrastructure.
             </p>
 
             <div class="hero-actions">
-              <a href="#projects" class="btn btn-primary">
-                Explore Work
+              <button type="button" class="btn btn-primary" data-open-resume>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 2v6h6"></path>
+                  <path d="M8 13h8M8 17h6"></path>
                 </svg>
-              </a>
+                <span>Open Web Resume</span>
+              </button>
               <button type="button" class="btn btn-secondary" data-copy-email>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                 </svg>
-                <span>Copy Email</span>
+                <span class="copy-email-label">Copy Email</span>
               </button>
               <a href="https://github.com/hardiksethi22" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
                 GitHub ↗
@@ -140,29 +151,61 @@
           <!-- Interactive Systems Console Card -->
           <aside class="console-card" aria-label="Interactive engineering profile console">
             <div class="console-header">
-              <div class="console-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
+              <div class="console-status">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>hardik@profile ~ %</span>
               </div>
-              <span class="console-title">hardik@engineering-profile ~ %</span>
               <div class="console-tabs" role="tablist" aria-label="Profile inspection tabs">
                 <button type="button" class="console-tab active" role="tab" aria-selected="true" data-console-tab="overview">Spec</button>
-                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-tab="cli">CLI</button>
                 <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-tab="focus">Focus</button>
+                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-tab="cli">CLI</button>
               </div>
             </div>
 
             <div class="console-body">
               <div class="console-pane active" data-console-pane="overview">
-                <pre class="code-block"><code><span class="c-key">role</span>:       <span class="c-str">"Senior Software Engineer"</span>
+                <pre class="code-block"><code><span class="c-key">role</span>:       <span class="c-str">"Senior Software Engineer @ Target Corp"</span>
 <span class="c-key">backend</span>:    [<span class="c-str">"Java 17"</span>, <span class="c-str">"Spring Boot"</span>, <span class="c-str">"Kafka"</span>, <span class="c-str">"Temporal"</span>]
 <span class="c-key">domains</span>:    [<span class="c-str">"Enterprise IAM"</span>, <span class="c-str">"ISO 20022"</span>, <span class="c-str">"MCP Security"</span>]
 <span class="c-key">systems</span>:    [<span class="c-str">"TypeScript"</span>, <span class="c-str">"React 19"</span>, <span class="c-str">"Swift 6"</span>, <span class="c-str">"K8s"</span>]
 <span class="c-key">homelab</span>:    <span class="c-str">"Tailscale Mesh + NFSv4 + Observability"</span>
 <span class="c-key">opensource</span>: [<span class="c-str">"the-house-tour"</span>, <span class="c-str">"@mcp-label/cli"</span>, <span class="c-str">"vega-app"</span>]</code></pre>
                 <div class="console-footer">
-                  <span class="console-badge"><span class="dot-emerald"></span> Privacy-first · No public PII</span>
-                  <button type="button" class="inline-link" id="open-cmd-from-console">Search with ⌘K →</button>
+                  <span class="console-badge"><span class="dot-emerald"></span> Privacy-first · Zero public PII</span>
+                  <div class="console-footer-actions">
+                    <button type="button" class="copy-mini" id="copy-spec-btn">Copy Spec</button>
+                    <button type="button" class="inline-link" id="open-cmd-from-console">Quick Jump ⌘K →</button>
+                  </div>
                 </div>
+              </div>
+
+              <div class="console-pane" data-console-pane="focus" hidden>
+                <ul class="focus-list">
+                  <li>
+                    <a href="#experience" class="focus-link">
+                      <span class="focus-tag">IAM Scale</span>
+                      <span>300K+ identities governed across 8+ downstream systems at ~100 ops/sec peak.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#experience" class="focus-link">
+                      <span class="focus-tag">Payments</span>
+                      <span>ISO 20022 gateways across Zelle, NPP, STET, PayNet &amp; Nedbank (99.9% uptime).</span>
+                    </a>
+                  </li>
+                  <li>
+                    <button type="button" class="focus-link" data-project-open="mcp-label">
+                      <span class="focus-tag">AI Safety</span>
+                      <span>Published npm monorepo grading MCP server permissions &amp; OWASP/enterprise rules.</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="focus-link" data-project-open="storage-compass">
+                      <span class="focus-tag">macOS Swift</span>
+                      <span>Read-only storage diagnostics (Liquid Glass) &amp; Keychain-backed tracker recording.</span>
+                    </button>
+                  </li>
+                </ul>
               </div>
 
               <div class="console-pane" data-console-pane="cli" hidden>
@@ -188,49 +231,182 @@
                   <code>https://hardiksethi22.github.io/the-house-tour/</code>
                 </div>
               </div>
-
-              <div class="console-pane" data-console-pane="focus" hidden>
-                <ul class="focus-list">
-                  <li>
-                    <span class="focus-tag">IAM Scale</span>
-                    <span>300K+ identities governed across 8+ downstream systems at ~100 ops/sec peak.</span>
-                  </li>
-                  <li>
-                    <span class="focus-tag">Payments</span>
-                    <span>ISO 20022 gateways across Zelle, NPP, STET, PayNet &amp; Nedbank (99.9% uptime).</span>
-                  </li>
-                  <li>
-                    <span class="focus-tag">AI Safety</span>
-                    <span>Published npm monorepo grading MCP server permissions &amp; OWASP/enterprise rules.</span>
-                  </li>
-                  <li>
-                    <span class="focus-tag">Native macOS</span>
-                    <span>Read-only storage diagnostics (Liquid Glass) &amp; Keychain-backed tracker recording.</span>
-                  </li>
-                </ul>
-              </div>
             </div>
           </aside>
         </div>
 
-        <!-- Impact Metrics Strip -->
-        <div class="metrics-strip" aria-label="Verified engineering impact metrics">
-          <div class="metric-card">
+        <!-- Unified Impact Metrics Rail -->
+        <nav class="metrics-rail" aria-label="Verified engineering impact metrics">
+          <a href="#experience" class="metric-cell">
             <span class="metric-value">8+ yrs</span>
             <span class="metric-label">Production Backend &amp; Distributed Systems</span>
-          </div>
-          <div class="metric-card">
+          </a>
+          <a href="#experience" class="metric-cell">
             <span class="metric-value">300K+</span>
             <span class="metric-label">Identities Governed (~100 ops/sec peak)</span>
-          </div>
-          <div class="metric-card">
+          </a>
+          <a href="#experience" class="metric-cell">
             <span class="metric-value">100K+</span>
             <span class="metric-label">Daily Events Analyzed for Rogue Access</span>
-          </div>
-          <div class="metric-card">
+          </a>
+          <a href="#experience" class="metric-cell">
             <span class="metric-value">99.9%</span>
             <span class="metric-label">Uptime Across Global Payment Rails</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Experience & Credentials (Recruiter-First Placement) -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Experience &amp; Credentials</h2>
+            <p class="section-desc">
+              8+ years owning enterprise IAM platforms at Target Corporation and high-availability ISO 20022 payment infrastructure at ACI Worldwide.
+            </p>
           </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-open-resume>
+              Print / Web Resume Sheet →
+            </button>
+          </div>
+        </div>
+
+        <div class="experience-layout">
+          <div class="timeline">
+            <article class="timeline-card timeline-current">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="timeline-role">Senior Software Engineer</h3>
+                  <p class="timeline-org">Target Corporation</p>
+                </div>
+                <span class="timeline-period period-active">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  Jul 2022 — Present
+                </span>
+              </div>
+
+              <div class="role-proof-bar" aria-label="Target Corporation key scale highlights">
+                <span class="proof-stat"><strong>300K+</strong> identities across 8+ systems</span>
+                <span class="proof-stat"><strong>~100 ops/sec</strong> peak provisioning</span>
+                <span class="proof-stat"><strong>100K+</strong> daily rogue-access events</span>
+              </div>
+
+              <ul class="timeline-bullets">
+                <li>Architected enterprise IAM provisioning engine serving <strong>300K+ identities</strong> across <strong>8+ downstream systems</strong>, sustaining <strong>~100 ops/sec</strong> peak throughput while owning code reviews and mentoring.</li>
+                <li>Built Java &amp; Spring Boot <strong>rogue access detection</strong> processing <strong>100K+ events/day</strong> and <strong>SAFER</strong> daily Segregation of Duties / Sensitive Access (SoD/SA) reporting for audit readiness.</li>
+                <li>Designed resilient <strong>Temporal + Kafka</strong> identity lifecycle workflows with deterministic retries and automated Chromebook access provisioning (~50 users/day) via internal Identity Manager.</li>
+                <li>Created an internal <strong>MCP Hub</strong> catalog and playground for discovering, testing, and onboarding Model Context Protocol servers with live tool execution.</li>
+              </ul>
+
+              <div class="chip-group">
+                <button type="button" class="chip chip-interactive" data-cmd-query="Java">Java 17</button>
+                <button type="button" class="chip chip-interactive" data-cmd-query="Spring">Spring Boot</button>
+                <button type="button" class="chip chip-interactive" data-cmd-query="Temporal">Temporal</button>
+                <button type="button" class="chip chip-interactive" data-cmd-query="Kafka">Kafka</button>
+                <button type="button" class="chip chip-interactive" data-cmd-query="IAM">Enterprise IAM</button>
+                <button type="button" class="chip chip-interactive" data-cmd-query="MCP">MCP Hub</button>
+              </div>
+            </article>
+
+            <article class="timeline-card">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="timeline-role">Software Engineer II</h3>
+                  <p class="timeline-org">ACI Worldwide</p>
+                </div>
+                <span class="timeline-period">Jul 2018 — Jul 2022</span>
+              </div>
+
+              <div class="role-proof-bar" aria-label="ACI Worldwide key scale highlights">
+                <span class="proof-stat"><strong>ISO 20022</strong> across 6 global rails</span>
+                <span class="proof-stat"><strong>99.9%</strong> BMO production uptime</span>
+                <span class="proof-stat"><strong>2×</strong> Innovation Award Winner</span>
+              </div>
+
+              <ul class="timeline-bullets">
+                <li>Engineered Java &amp; Groovy <strong>ISO 20022</strong> real-time payment gateways and switches across global rails: <strong>Zelle &amp; TCH (USA/CA)</strong>, <strong>NPP / Westpac (AU)</strong>, <strong>STET (EU)</strong>, <strong>PayNet (MY)</strong>, and <strong>Nedbank</strong>.</li>
+                <li>Delivered custom integrations, XSD schema compliance updates, SWIFT SIT/UAT verification, and internal cloud (AOD) deployments.</li>
+                <li>Owned production triage and root-cause analysis for Bank of Montreal, sustaining <strong>99.9% uptime</strong>.</li>
+                <li>Winner of <em>Think-a-ton</em> and <em>Best Team at Ideas in Action</em> for prototyping reusable extensions to core payment frameworks.</li>
+              </ul>
+
+              <div class="chip-group">
+                <button type="button" class="chip chip-interactive" data-cmd-query="Java">Java</button>
+                <button type="button" class="chip chip-interactive" data-cmd-query="ISO 20022">ISO 20022</button>
+                <span class="chip">Groovy</span>
+                <span class="chip">Payment Switches</span>
+                <span class="chip">XSD / XML</span>
+                <span class="chip">Production Reliability</span>
+              </div>
+            </article>
+
+            <article class="timeline-card timeline-compact">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="timeline-role">Web Developer (Volunteer)</h3>
+                  <p class="timeline-org">Cancer Aid Society</p>
+                </div>
+                <span class="timeline-period">2016 — 2018</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Developed, deployed, and maintained two public websites for a healthcare NGO and supported community awareness workshops.</li>
+              </ul>
+            </article>
+          </div>
+
+          <aside class="credentials-ledger" aria-label="Certifications, education, and community credentials">
+            <div class="credential-group">
+              <span class="mono-label">CERTIFICATIONS</span>
+              <ul class="credential-list">
+                <li>
+                  <strong>Oracle Certified Associate</strong>
+                  <span>Java SE 8 Programmer</span>
+                </li>
+                <li>
+                  <strong>Certified Scrum Master (CSM)</strong>
+                  <span>Agile Delivery &amp; Facilitation</span>
+                </li>
+                <li>
+                  <strong>DevOps Engineer Certification</strong>
+                  <span>Docker, Kubernetes, Ansible &amp; CI/CD</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="credential-group">
+              <span class="mono-label">EDUCATION</span>
+              <ul class="credential-list">
+                <li>
+                  <strong>B.Tech in Information Technology</strong>
+                  <span>VIT University · 8.55 CGPA</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="credential-group">
+              <span class="mono-label">COMMUNITY &amp; SECURITY</span>
+              <ul class="credential-list">
+                <li>
+                  <strong>DSCI Peer Learning</strong>
+                  <span>Cybersecurity frameworks &amp; governance best practices</span>
+                </li>
+                <li>
+                  <strong>CSR Infrastructure Drives</strong>
+                  <span>School classroom &amp; equipment revitalization initiatives</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="credential-action">
+              <button type="button" class="btn btn-primary btn-sm credential-resume-btn" data-open-resume>
+                Open Printable Web Resume →
+              </button>
+              <span class="credential-note">Zero PII · Clean ATS print format</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -240,12 +416,14 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Flagship Open-Source Build</span>
             <h2 class="section-title">The House Tour — Homelab Command Center</h2>
+            <p class="section-desc">
+              Flagship open-source observability, mesh topology, and security posture workspace built with React 19, TypeScript, Express 5, Tailwind v4, React Flow, and xterm.js.
+            </p>
           </div>
           <div class="section-actions">
             <a href="https://hardiksethi22.github.io/the-house-tour/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              Launch Live Interactive Demo ↗
+              Launch Live Demo ↗
             </a>
             <a href="https://github.com/hardiksethi22/the-house-tour" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
               GitHub Repo ↗
@@ -260,10 +438,6 @@
               <span class="badge badge-emerald">Live Demo Available</span>
               <span class="badge">Multi-Arch Docker · ghcr.io</span>
             </div>
-
-            <p class="spotlight-lead">
-              A config-driven Graphite-dark observability, mesh topology, and security posture workspace built with <strong>React 19, TypeScript, Express 5, Tailwind v4, React Flow, and xterm.js</strong>.
-            </p>
 
             <ul class="spotlight-bullets">
               <li>
@@ -292,8 +466,11 @@
             </div>
 
             <div class="spotlight-cta-row">
-              <button type="button" class="btn btn-ghost btn-sm" data-project-open="the-house-tour">
+              <button type="button" class="btn btn-secondary btn-sm" data-project-open="the-house-tour">
                 Inspect Architecture Notes →
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="open-lightbox-btn">
+                Expand Screenshots ↗
               </button>
             </div>
           </div>
@@ -304,23 +481,26 @@
                 <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-preview-tab="overview">Overview</button>
                 <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="flows">Flows</button>
                 <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="tailmesh">Tailmesh</button>
-                <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="audit">Security Audit</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="audit">Audit</button>
                 <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="apps">Apps</button>
-                <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="servers">Servers &amp; NFS</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="servers">Servers</button>
               </div>
               <span class="masked-indicator" title="Captured with Privacy Mode enabled">
-                <span class="dot-emerald"></span> Privacy Mode: Masked
+                <span class="dot-emerald"></span> Masked
               </span>
             </div>
 
-            <div class="preview-stage">
+            <button type="button" class="preview-stage" id="preview-stage-trigger" aria-label="Expand The House Tour screenshot in full-screen lightbox">
               <img
                 id="spotlight-img"
                 src="./assets/images/house-tour-overview.png"
                 alt="The House Tour Cluster Overview captured in Masked Privacy Mode"
+                width="1440"
+                height="900"
                 loading="eager"
               >
-            </div>
+              <span class="preview-zoom-hint">Expand 1440×900 ↗</span>
+            </button>
             <p class="preview-caption" id="spotlight-caption">
               Cluster Overview — multi-node compute gauges, live host telemetry, and slide-over node inspection.
             </p>
@@ -334,27 +514,36 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Engineering Portfolio</span>
             <h2 class="section-title">Featured Projects &amp; Case Studies</h2>
             <p class="section-desc">
-              Public open-source repositories, published npm packages, native macOS Swift apps, and homelab infrastructure. Click any card for architecture notes.
+              Public open-source repositories, published npm packages, native macOS Swift apps, and homelab infrastructure. Filter by domain or keyword and open any card for architecture notes.
             </p>
           </div>
         </div>
 
-        <div class="filter-bar" role="toolbar" aria-label="Filter projects by category">
+        <div class="filter-bar" role="toolbar" aria-label="Filter projects by category or keyword">
           <div class="filter-pills">
-            <button type="button" class="filter-pill active" data-filter="all">All <span class="pill-count">6</span></button>
-            <button type="button" class="filter-pill" data-filter="infra">Homelab &amp; Infra <span class="pill-count">2</span></button>
-            <button type="button" class="filter-pill" data-filter="ai-security">AI &amp; Security <span class="pill-count">2</span></button>
-            <button type="button" class="filter-pill" data-filter="macos">macOS / Swift <span class="pill-count">2</span></button>
+            <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All <span class="pill-count">6</span></button>
+            <button type="button" class="filter-pill" data-filter="infra" aria-pressed="false">Homelab &amp; Infra <span class="pill-count">2</span></button>
+            <button type="button" class="filter-pill" data-filter="ai-security" aria-pressed="false">AI &amp; Security <span class="pill-count">2</span></button>
+            <button type="button" class="filter-pill" data-filter="macos" aria-pressed="false">macOS / Swift <span class="pill-count">2</span></button>
           </div>
-          <span class="filter-status" id="filter-status">Showing 6 of 6 projects</span>
+
+          <div class="filter-controls">
+            <label class="filter-search" aria-label="Search projects by keyword or technology">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input type="search" id="project-search" placeholder="Filter by keyword (e.g. Swift, Docker)..." autocomplete="off">
+            </label>
+            <span class="filter-status" id="filter-status" aria-live="polite">Showing 6 of 6 projects</span>
+          </div>
         </div>
 
         <div class="projects-grid" id="projects-grid">
           <!-- 1. The House Tour -->
-          <article class="project-card" data-category="infra" data-project-id="the-house-tour">
+          <article class="project-card" data-category="infra" data-project-id="the-house-tour" data-keywords="react express tailscale docker xterm observability homelab typescript">
             <div class="project-top">
               <div class="project-badges">
                 <span class="badge badge-cyan">Public · Open Source</span>
@@ -383,7 +572,7 @@
           </article>
 
           <!-- 2. MCP Label -->
-          <article class="project-card" data-category="ai-security" data-project-id="mcp-label">
+          <article class="project-card" data-category="ai-security" data-project-id="mcp-label" data-keywords="mcp ai security owasp npm cli monorepo typescript vscode github action">
             <div class="project-top">
               <div class="project-badges">
                 <span class="badge badge-cyan">Public · MIT</span>
@@ -412,7 +601,7 @@
           </article>
 
           <!-- 3. TagTrail -->
-          <article class="project-card" data-category="macos" data-project-id="tagtrail">
+          <article class="project-card" data-category="macos" data-project-id="tagtrail" data-keywords="swift swiftui appkit macos mapkit sqlite keychain python ipc">
             <div class="project-top">
               <div class="project-badges">
                 <span class="badge badge-cyan">Public · macOS 14+</span>
@@ -439,7 +628,7 @@
           </article>
 
           <!-- 4. Storage Compass -->
-          <article class="project-card" data-category="macos" data-project-id="storage-compass">
+          <article class="project-card" data-category="macos" data-project-id="storage-compass" data-keywords="swift 6 swiftpm macos swiftui appkit liquid glass sqlite testing benchmark">
             <div class="project-top">
               <div class="project-badges">
                 <span class="badge badge-neutral">Private Repo · Case Study</span>
@@ -466,11 +655,11 @@
           </article>
 
           <!-- 5. AI Photo Selector -->
-          <article class="project-card" data-category="ai-security" data-project-id="ai-photo-selector">
+          <article class="project-card" data-category="ai-security" data-project-id="ai-photo-selector" data-keywords="gemini ai google apps script drive sheets javascript photo curation">
             <div class="project-top">
               <div class="project-badges">
                 <span class="badge badge-cyan">Public · MIT</span>
-                <span class="badge">★ 2 Stars</span>
+                <span class="badge badge-amber">★ 2 Stars</span>
               </div>
               <span class="project-lang">JavaScript</span>
             </div>
@@ -493,7 +682,7 @@
           </article>
 
           <!-- 6. Sethi HomeLab -->
-          <article class="project-card" data-category="infra" data-project-id="sethihomelab">
+          <article class="project-card" data-category="infra" data-project-id="sethihomelab" data-keywords="tailscale nfsv4 oracle cloud arm ubuntu docker compose bash homelab wireguard">
             <div class="project-top">
               <div class="project-badges">
                 <span class="badge badge-neutral">Private Infra · Anonymized</span>
@@ -518,7 +707,11 @@
               <button type="button" class="arch-btn" data-project-open="sethihomelab">Architecture →</button>
             </div>
           </article>
+        </div>
 
+        <div class="projects-empty" id="projects-empty" hidden>
+          <p>No projects match your current filter.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">Reset Filters</button>
         </div>
       </div>
     </section>
@@ -528,10 +721,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Systems &amp; Self-Hosted Infrastructure</span>
             <h2 class="section-title">Homelab Architecture &amp; Automation</h2>
             <p class="section-desc">
-              Click any node or interconnect below to inspect how workloads, NFSv4 storage, observability planes, and security automation operate across a dual-node zero-trust mesh. (All endpoints and identifiers anonymized.)
+              Click any node or mesh link below to inspect how workloads, NFSv4 storage, observability planes, and security automation operate across a dual-node zero-trust mesh. (All endpoints and identifiers anonymized.)
             </p>
           </div>
         </div>
@@ -540,14 +732,15 @@
           <div class="topology-canvas" aria-label="Interactive homelab topology diagram">
             <div class="topology-header">
               <span class="mono-label">MESH TOPOLOGY · ZERO-TRUST WIREGUARD</span>
-              <span class="badge badge-emerald">2 Nodes + Control Plane</span>
+              <span class="badge badge-emerald">2 Nodes · Control Plane</span>
             </div>
 
             <div class="topology-diagram">
-              <button type="button" class="topo-node active" data-topo-target="cloud-node">
+              <button type="button" class="topo-node active" data-topo-target="cloud-node" aria-pressed="true">
                 <div class="topo-node-head">
-                  <span class="dot-emerald"></span>
+                  <span class="dot-emerald" aria-hidden="true"></span>
                   <span class="topo-node-name">Cloud ARM Compute Node</span>
+                  <span class="topo-node-tag">Edge &amp; Control</span>
                 </div>
                 <p class="topo-node-meta">Oracle Cloud ARM · Ubuntu LTS · Always-On Edge</p>
                 <div class="topo-pills">
@@ -559,18 +752,23 @@
                 </div>
               </button>
 
-              <button type="button" class="topo-bridge" data-topo-target="mesh-link">
-                <span class="bridge-line" aria-hidden="true"></span>
-                <span class="bridge-badge">
-                  Tailscale WireGuard Mesh · NFSv4 Mounts · Policy ACLs
+              <button type="button" class="topo-bridge" data-topo-target="mesh-link" aria-pressed="false">
+                <span class="bridge-connector" aria-hidden="true">
+                  <svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M10 1v22M6 5l4-4 4 4M6 19l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
-                <span class="bridge-line" aria-hidden="true"></span>
+                <span class="bridge-badge">
+                  Tailscale WireGuard Mesh · NFSv4 Mounts · HuJSON ACLs
+                </span>
+                <span class="bridge-action">Inspect link →</span>
               </button>
 
-              <button type="button" class="topo-node" data-topo-target="home-node">
+              <button type="button" class="topo-node" data-topo-target="home-node" aria-pressed="false">
                 <div class="topo-node-head">
-                  <span class="dot-emerald"></span>
+                  <span class="dot-emerald" aria-hidden="true"></span>
                   <span class="topo-node-name">Home Compute &amp; Storage Node</span>
+                  <span class="topo-node-tag">Local NAS</span>
                 </div>
                 <p class="topo-node-meta">Ubuntu Server · Local NAS · VPN-Egress Pipeline</p>
                 <div class="topo-pills">
@@ -602,22 +800,22 @@
             </div>
             <h3 class="inspector-title" id="inspector-title">Cloud ARM Compute Node</h3>
             <p class="inspector-desc" id="inspector-desc">
-              Always-on cloud ARM64 node hosting core personal cloud applications, centralized observability hubs, and The House Tour command center.
+              Always-on Oracle Cloud ARM64 host running personal cloud services, centralized observability control planes, and The House Tour command center.
             </p>
             <div class="inspector-section">
               <h4>Running Workloads</h4>
               <ul class="inspector-list" id="inspector-workloads">
-                <li><strong>Observability:</strong> Beszel Hub, Uptime Kuma, Portainer, Dozzle, WUD, ntfy, Homepage</li>
-                <li><strong>Cloud &amp; Productivity:</strong> Immich ML photo stack, Nextcloud, Vaultwarden, n8n workflows</li>
-                <li><strong>Command Center:</strong> The House Tour container polling Docker &amp; SSH metrics</li>
+                <li><strong>Observability Hub:</strong> Beszel Hub, Uptime Kuma, Portainer, Dozzle, WUD, ntfy, Homepage</li>
+                <li><strong>Personal Cloud:</strong> Immich ML photo library, Nextcloud, Vaultwarden, n8n workflows</li>
+                <li><strong>Command Center:</strong> The House Tour container polling multi-node Docker &amp; SSH metrics</li>
               </ul>
             </div>
             <div class="inspector-section">
               <h4>Engineering Controls</h4>
               <ul class="inspector-list" id="inspector-controls">
-                <li>Read-only <code>docker-socket-proxy</code> limits container API exposure</li>
-                <li>Remote photo libraries mounted over Tailscale via NFSv4</li>
-                <li>Automated update-and-verify scripts with healthcheck verification</li>
+                <li>Hardened read-only <code>docker-socket-proxy</code> restricts Docker API surface</li>
+                <li>Consumes bulk storage over Tailscale via authenticated NFSv4 mounts</li>
+                <li>Automated update-and-verify scripts validate container health after upgrades</li>
               </ul>
             </div>
           </aside>
@@ -630,10 +828,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Community &amp; Upstream Work</span>
             <h2 class="section-title">Open Source Contributions</h2>
             <p class="section-desc">
-              Merged upstream pull requests to active open-source projects alongside tools I created and open-sourced.
+              Merged upstream pull requests to active open-source projects alongside tools I created and maintain under permissive MIT licensing.
             </p>
           </div>
         </div>
@@ -642,7 +839,14 @@
           <article class="oss-card">
             <div class="oss-top">
               <div class="oss-repo">
-                <span class="pr-merged">Merged PR #619</span>
+                <span class="pr-merged">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="18" cy="18" r="3"></circle>
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <path d="M6 21V9a9 9 0 0 0 9 9"></path>
+                  </svg>
+                  Merged PR #619
+                </span>
                 <h3>vega-org / vega-app</h3>
               </div>
               <span class="star-pill">★ 1.8k</span>
@@ -665,7 +869,14 @@
           <article class="oss-card">
             <div class="oss-top">
               <div class="oss-repo">
-                <span class="pr-merged">Merged PRs #153 &amp; #155</span>
+                <span class="pr-merged">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="18" cy="18" r="3"></circle>
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <path d="M6 21V9a9 9 0 0 0 9 9"></path>
+                  </svg>
+                  Merged PRs #153 &amp; #155
+                </span>
                 <h3>jelhub / scimgateway</h3>
               </div>
               <span class="star-pill">★ 230+</span>
@@ -704,213 +915,105 @@
       </div>
     </section>
 
-    <!-- Experience & Credentials -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Career Track Record</span>
-            <h2 class="section-title">Experience &amp; Credentials</h2>
-            <p class="section-desc">
-              8+ years owning mission-critical enterprise IAM platforms and high-availability global payment infrastructure.
-            </p>
-          </div>
-        </div>
-
-        <div class="experience-layout">
-          <div class="timeline">
-            <article class="timeline-card">
-              <div class="timeline-head">
-                <div>
-                  <h3 class="timeline-role">Senior Software Engineer</h3>
-                  <p class="timeline-org">Target Corporation</p>
-                </div>
-                <span class="timeline-period">Jul 2022 — Present</span>
-              </div>
-              <ul class="timeline-bullets">
-                <li>Architected enterprise IAM provisioning engine serving <strong>300K+ identities</strong> across <strong>8+ downstream systems</strong>, sustaining <strong>~100 ops/sec</strong> peak throughput while owning code reviews and mentoring.</li>
-                <li>Built Java &amp; Spring Boot <strong>rogue access detection</strong> processing <strong>100K+ events/day</strong> and <strong>SAFER</strong> daily Segregation of Duties / Sensitive Access (SoD/SA) reporting for audit readiness.</li>
-                <li>Designed resilient <strong>Temporal + Kafka</strong> identity lifecycle workflows with deterministic retries and automated Chromebook access provisioning (~50 users/day) via internal Identity Manager.</li>
-                <li>Created an internal <strong>MCP Hub</strong> catalog and playground for discovering, testing, and onboarding Model Context Protocol servers with live tool execution.</li>
-              </ul>
-              <div class="chip-group">
-                <span class="chip">Java 17</span>
-                <span class="chip">Spring Boot</span>
-                <span class="chip">Temporal</span>
-                <span class="chip">Kafka</span>
-                <span class="chip">GCP / GKE</span>
-                <span class="chip">Enterprise IAM</span>
-                <span class="chip">MCP Hub</span>
-              </div>
-            </article>
-
-            <article class="timeline-card">
-              <div class="timeline-head">
-                <div>
-                  <h3 class="timeline-role">Software Engineer II</h3>
-                  <p class="timeline-org">ACI Worldwide</p>
-                </div>
-                <span class="timeline-period">Jul 2018 — Jul 2022</span>
-              </div>
-              <ul class="timeline-bullets">
-                <li>Engineered Java &amp; Groovy <strong>ISO 20022</strong> real-time payment gateways and switches across global rails: <strong>Zelle &amp; TCH (USA/CA)</strong>, <strong>NPP / Westpac (AU)</strong>, <strong>STET (EU)</strong>, <strong>PayNet (MY)</strong>, and <strong>Nedbank</strong>.</li>
-                <li>Delivered custom integrations, XSD schema compliance updates, SWIFT SIT/UAT verification, and internal cloud (AOD) deployments.</li>
-                <li>Owned production triage and root-cause analysis for Bank of Montreal, sustaining <strong>99.9% uptime</strong>.</li>
-                <li>Winner of <em>Think-a-ton</em> and <em>Best Team at Ideas in Action</em> for prototyping reusable extensions to core payment frameworks.</li>
-              </ul>
-              <div class="chip-group">
-                <span class="chip">Java</span>
-                <span class="chip">Groovy</span>
-                <span class="chip">ISO 20022</span>
-                <span class="chip">Payment Switches</span>
-                <span class="chip">XSD / XML</span>
-                <span class="chip">Production Reliability</span>
-              </div>
-            </article>
-
-            <article class="timeline-card">
-              <div class="timeline-head">
-                <div>
-                  <h3 class="timeline-role">Web Developer (Volunteer)</h3>
-                  <p class="timeline-org">Cancer Aid Society</p>
-                </div>
-                <span class="timeline-period">2016 — 2018</span>
-              </div>
-              <ul class="timeline-bullets">
-                <li>Developed, deployed, and maintained two public websites for a healthcare NGO and supported community awareness workshops.</li>
-              </ul>
-            </article>
-          </div>
-
-          <aside class="credentials-panel">
-            <div class="credential-box">
-              <span class="mono-label">CERTIFICATIONS</span>
-              <ul class="credential-list">
-                <li>
-                  <strong>Oracle Certified Associate</strong>
-                  <span>Java SE 8 Programmer</span>
-                </li>
-                <li>
-                  <strong>Certified Scrum Master (CSM)</strong>
-                  <span>Agile Delivery &amp; Facilitation</span>
-                </li>
-                <li>
-                  <strong>DevOps Engineer Certification</strong>
-                  <span>Docker, Kubernetes, Ansible &amp; CI/CD</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="credential-box">
-              <span class="mono-label">EDUCATION</span>
-              <ul class="credential-list">
-                <li>
-                  <strong>B.Tech in Information Technology</strong>
-                  <span>VIT University · 8.55 CGPA</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="credential-box">
-              <span class="mono-label">COMMUNITY &amp; SECURITY</span>
-              <ul class="credential-list">
-                <li>
-                  <strong>DSCI Peer Learning</strong>
-                  <span>Cybersecurity frameworks &amp; governance best practices</span>
-                </li>
-                <li>
-                  <strong>CSR Infrastructure Drives</strong>
-                  <span>School classroom &amp; equipment revitalization initiatives</span>
-                </li>
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
     <!-- Engineering Stack Matrix -->
     <section class="section" id="stack">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Technical Depth</span>
             <h2 class="section-title">Engineering Stack &amp; Capabilities</h2>
+            <p class="section-desc">
+              Production technologies grounded in real systems — click any highlighted skill to find matching roles and case studies in Quick Jump.
+            </p>
           </div>
         </div>
 
         <div class="stack-grid">
           <div class="stack-card">
             <div class="stack-card-head">
-              <span class="stack-index">01</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                <path d="M6 6.5h.01M6 17.5h.01"></path>
+              </svg>
               <h3>Backend &amp; Distributed Systems</h3>
             </div>
             <p class="stack-desc">High-throughput enterprise services, async event pipelines, and schema-strict integrations.</p>
             <div class="chip-group">
-              <span class="chip">Java 8 / 11 / 17</span>
-              <span class="chip">Spring Boot</span>
+              <button type="button" class="chip chip-interactive" data-cmd-query="Java">Java 8 / 11 / 17</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="Spring">Spring Boot</button>
               <span class="chip">Hibernate / JPA</span>
-              <span class="chip">Groovy</span>
-              <span class="chip">Temporal</span>
-              <span class="chip">Apache Kafka</span>
+              <button type="button" class="chip chip-interactive" data-cmd-query="Groovy">Groovy</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="Temporal">Temporal</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="Kafka">Apache Kafka</button>
               <span class="chip">Redis</span>
               <span class="chip">REST &amp; GraphQL</span>
               <span class="chip">SQL</span>
             </div>
+            <p class="stack-provenance">Applied at: Target Corporation · ACI Worldwide</p>
           </div>
 
           <div class="stack-card">
             <div class="stack-card-head">
-              <span class="stack-index">02</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
               <h3>Identity, Security &amp; AI Tooling</h3>
             </div>
             <p class="stack-desc">Access governance, policy analysis, and guardrailed agentic tool ecosystems.</p>
             <div class="chip-group">
-              <span class="chip">Enterprise IAM</span>
-              <span class="chip">SoD / SA Governance</span>
+              <button type="button" class="chip chip-interactive" data-cmd-query="IAM">Enterprise IAM</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="SAFER">SoD / SA Governance</button>
               <span class="chip">Rogue Access Detection</span>
-              <span class="chip">SCIM 2.0</span>
-              <span class="chip">ISO 20022</span>
-              <span class="chip">Model Context Protocol</span>
-              <span class="chip">Gemini AI</span>
+              <button type="button" class="chip chip-interactive" data-cmd-query="SCIM">SCIM 2.0</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="ISO 20022">ISO 20022</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="MCP">Model Context Protocol</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="Gemini">Gemini AI</button>
               <span class="chip">sops / age</span>
             </div>
+            <p class="stack-provenance">Applied in: Target SAFER · @mcp-label/cli · scimgateway</p>
           </div>
 
           <div class="stack-card">
             <div class="stack-card-head">
-              <span class="stack-index">03</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+              </svg>
               <h3>Cloud, Containers &amp; Homelab</h3>
             </div>
             <p class="stack-desc">Production orchestration, multi-node WireGuard meshes, and automated observability.</p>
             <div class="chip-group">
               <span class="chip">GCP / GKE</span>
               <span class="chip">Kubernetes</span>
-              <span class="chip">Docker &amp; Socket Proxy</span>
-              <span class="chip">Tailscale Mesh</span>
-              <span class="chip">NFSv4</span>
+              <button type="button" class="chip chip-interactive" data-cmd-query="Docker">Docker &amp; Socket Proxy</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="Tailscale">Tailscale Mesh</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="NFSv4">NFSv4</button>
               <span class="chip">Linux / Bash</span>
               <span class="chip">CI/CD</span>
               <span class="chip">Beszel / Dozzle</span>
             </div>
+            <p class="stack-provenance">Applied in: The House Tour · Dual-Node Homelab Mesh</p>
           </div>
 
           <div class="stack-card">
             <div class="stack-card-head">
-              <span class="stack-index">04</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M8 20h8M12 16v4"></path>
+              </svg>
               <h3>Systems, macOS &amp; Web</h3>
             </div>
             <p class="stack-desc">Local-first native macOS apps and responsive TypeScript/React interfaces.</p>
             <div class="chip-group">
-              <span class="chip">Swift 6 / SwiftPM</span>
+              <button type="button" class="chip chip-interactive" data-cmd-query="Swift">Swift 6 / SwiftPM</button>
               <span class="chip">SwiftUI &amp; AppKit</span>
-              <span class="chip">SQLite (WAL)</span>
-              <span class="chip">TypeScript</span>
-              <span class="chip">React 19</span>
+              <button type="button" class="chip chip-interactive" data-cmd-query="SQLite">SQLite (WAL)</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="TypeScript">TypeScript</button>
+              <button type="button" class="chip chip-interactive" data-cmd-query="React">React 19</button>
               <span class="chip">Tailwind CSS</span>
               <span class="chip">Vite &amp; React Flow</span>
               <span class="chip">Apps Script</span>
             </div>
+            <p class="stack-provenance">Applied in: Storage Compass · TagTrail · vega-app</p>
           </div>
         </div>
       </div>
@@ -921,17 +1024,16 @@
       <div class="container">
         <div class="contact-banner">
           <div class="contact-copy">
-            <span class="section-kicker">Get In Touch</span>
             <h2 class="contact-title">Let's talk backend systems, platform engineering, or open source.</h2>
             <p class="contact-desc">
-              For engineering roles, technical discussions, or collaboration, reach out directly by email or LinkedIn.
+              For Senior/Staff engineering roles, technical discussions, or collaboration, reach out directly by email or LinkedIn — or open the printable Web Resume sheet.
             </p>
             <p class="privacy-note">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
-              Privacy-first site: phone numbers, home addresses, and public resume PDFs are intentionally omitted — a full PDF resume is available upon request via email or LinkedIn.
+              Privacy-first site: phone numbers, home addresses, and public downloadable PDF files are intentionally omitted — a full PDF resume is available upon request via email or LinkedIn.
             </p>
           </div>
 
@@ -940,7 +1042,9 @@
               <span class="mono-label">DIRECT EMAIL</span>
               <div class="email-row">
                 <a href="mailto:hardiksethi893@gmail.com" class="email-address">hardiksethi893@gmail.com</a>
-                <button type="button" class="btn btn-primary btn-sm" data-copy-email>Copy Email</button>
+                <button type="button" class="btn btn-primary btn-sm" data-copy-email>
+                  <span class="copy-email-label">Copy Email</span>
+                </button>
               </div>
             </div>
 
@@ -954,6 +1058,10 @@
                 <span class="social-handle">/in/hardiksethi22 ↗</span>
               </a>
             </div>
+
+            <button type="button" class="btn btn-secondary btn-sm contact-resume-btn" data-open-resume>
+              Open Privacy-Safe Web Resume Sheet →
+            </button>
           </div>
         </div>
       </div>
@@ -962,8 +1070,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Hardik Sethi · Engineering Portfolio</span>
-      <span class="footer-meta">Static HTML / CSS / JS · Zero tracking · Zero public PII</span>
+      <span>Hardik Sethi · Senior Software Engineer</span>
+      <div class="footer-right">
+        <span class="footer-meta">Zero-build HTML/CSS/JS · Self-hosted fonts · Zero tracking · Zero public PII</span>
+        <button type="button" class="inline-link" id="footer-cmd-btn">⌘K Quick Jump</button>
+      </div>
     </div>
   </footer>
 
@@ -986,6 +1097,168 @@
     </div>
   </div>
 
+  <!-- Spotlight Screenshot Lightbox -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="masked-indicator"><span class="dot-emerald"></span> Privacy Mode: Masked</span>
+          <h3 class="lightbox-title" id="lightbox-title">The House Tour — Cluster Overview</h3>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="icon-btn" id="lightbox-prev" aria-label="Previous screenshot">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="lightbox-next" aria-label="Next screenshot">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close screenshot viewer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-tabs" id="lightbox-tabs" role="tablist" aria-label="Switch The House Tour screenshot">
+        <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-lightbox-tab="overview">Overview</button>
+        <button type="button" class="preview-tab" role="tab" aria-selected="false" data-lightbox-tab="flows">Flows</button>
+        <button type="button" class="preview-tab" role="tab" aria-selected="false" data-lightbox-tab="tailmesh">Tailmesh</button>
+        <button type="button" class="preview-tab" role="tab" aria-selected="false" data-lightbox-tab="audit">Security Audit</button>
+        <button type="button" class="preview-tab" role="tab" aria-selected="false" data-lightbox-tab="apps">Apps</button>
+        <button type="button" class="preview-tab" role="tab" aria-selected="false" data-lightbox-tab="servers">Servers &amp; NFS</button>
+      </div>
+
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="./assets/images/house-tour-overview.png" alt="The House Tour Cluster Overview captured in Masked Privacy Mode">
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Privacy-Safe Web Resume Sheet (Also powers clean @media print output) -->
+  <div class="modal-backdrop resume-backdrop" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-sheet-name" hidden>
+    <div class="resume-dialog">
+      <div class="resume-toolbar no-print">
+        <div class="resume-toolbar-meta">
+          <span class="dot-emerald" aria-hidden="true"></span>
+          <span>Privacy-Safe Web Resume · Zero PII</span>
+        </div>
+        <div class="resume-toolbar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-resume-md">Copy Text Summary</button>
+          <button type="button" class="btn btn-primary btn-sm" id="print-resume-btn">Print / Save PDF</button>
+          <button type="button" class="icon-btn" id="resume-close" aria-label="Close Web Resume sheet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <article class="resume-paper" id="resume-paper">
+        <header class="resume-header">
+          <div>
+            <h2 class="resume-name" id="resume-sheet-name">Hardik Sethi</h2>
+            <p class="resume-headline">Senior Software Engineer · Distributed Systems, Enterprise IAM &amp; Payment Infrastructure</p>
+          </div>
+          <ul class="resume-contact-list">
+            <li><a href="mailto:hardiksethi893@gmail.com">hardiksethi893@gmail.com</a></li>
+            <li><a href="https://github.com/hardiksethi22" target="_blank" rel="noopener noreferrer">github.com/hardiksethi22</a></li>
+            <li><a href="https://www.linkedin.com/in/hardiksethi22" target="_blank" rel="noopener noreferrer">linkedin.com/in/hardiksethi22</a></li>
+            <li><a href="https://hardiksethi22.github.io/" target="_blank" rel="noopener noreferrer">hardiksethi22.github.io</a></li>
+          </ul>
+        </header>
+
+        <section class="resume-section">
+          <h3>Summary</h3>
+          <p>
+            Senior Software Engineer with 8+ years building high-throughput Java &amp; Spring Boot microservices, enterprise Identity &amp; Access Management platforms, ISO 20022 real-time payment switches, AI/MCP security tooling, native macOS Swift apps, and zero-trust homelab infrastructure.
+          </p>
+        </section>
+
+        <section class="resume-section">
+          <h3>Experience</h3>
+          <div class="resume-entry">
+            <div class="resume-entry-head">
+              <div>
+                <strong>Senior Software Engineer</strong> · Target Corporation
+              </div>
+              <span class="resume-period">Jul 2022 — Present</span>
+            </div>
+            <ul>
+              <li>Architected enterprise IAM provisioning engine serving 300K+ identities across 8+ downstream systems, sustaining ~100 ops/sec peak throughput while leading code reviews and mentoring.</li>
+              <li>Built Java &amp; Spring Boot rogue access detection (100K+ events/day) and SAFER daily SoD/SA governance reporting for audit readiness.</li>
+              <li>Designed resilient Temporal + Kafka identity lifecycle workflows with deterministic retries and automated Chromebook provisioning (~50 users/day).</li>
+              <li>Created internal MCP Hub catalog and playground for discovering, testing, and onboarding Model Context Protocol servers.</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-entry-head">
+              <div>
+                <strong>Software Engineer II</strong> · ACI Worldwide
+              </div>
+              <span class="resume-period">Jul 2018 — Jul 2022</span>
+            </div>
+            <ul>
+              <li>Engineered Java &amp; Groovy ISO 20022 real-time payment gateways and switches for Zelle &amp; TCH (USA/CA), NPP / Westpac (AU), STET (EU), PayNet (MY), and Nedbank.</li>
+              <li>Delivered custom XSD schema integrations, SWIFT SIT/UAT verification, and internal cloud (AOD) deployments.</li>
+              <li>Owned production triage and RCA for Bank of Montreal, sustaining 99.9% uptime; winner of Think-a-ton and Best Team at Ideas in Action.</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-entry-head">
+              <div>
+                <strong>Web Developer (Volunteer)</strong> · Cancer Aid Society
+              </div>
+              <span class="resume-period">2016 — 2018</span>
+            </div>
+            <ul>
+              <li>Developed and maintained two public websites for a healthcare NGO and supported community awareness workshops.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-section">
+          <h3>Selected Systems &amp; Open Source</h3>
+          <ul class="resume-compact-list">
+            <li><strong>The House Tour (MIT):</strong> React 19 + Express 5 + React Flow + xterm.js homelab command center with 5-state health probes, Tailmesh ACL graph, read-only security audit, and Privacy Mode.</li>
+            <li><strong>MCP Label — @mcp-label/cli (MIT / npm):</strong> TypeScript pnpm monorepo auditing MCP server permissions against OWASP &amp; enterprise safety rules via CLI, GitHub Action, and VS Code extension.</li>
+            <li><strong>TagTrail &amp; Storage Compass (Swift 6 / SwiftPM):</strong> Local-first macOS apps using SwiftUI/AppKit, MapKit, Keychain, SQLite WAL, read-only filesystem scanning, and 80+ swift-testing tests.</li>
+            <li><strong>Upstream Open Source:</strong> Merged PRs in <code>vega-org/vega-app</code> (PR #619, React Native/TV seekbar toggle) and <code>jelhub/scimgateway</code> (PRs #153 &amp; #155, SCIM 2.0 async concurrency &amp; SOAP fixes).</li>
+          </ul>
+        </section>
+
+        <section class="resume-section resume-two-col">
+          <div>
+            <h3>Technical Stack</h3>
+            <p class="resume-stack-line"><strong>Backend &amp; Data:</strong> Java 8/11/17, Spring Boot, Hibernate/JPA, Groovy, Temporal, Apache Kafka, Redis, SQL, REST, GraphQL</p>
+            <p class="resume-stack-line"><strong>IAM &amp; Security:</strong> Enterprise IAM, SoD/SA, SCIM 2.0, ISO 20022, MCP Security, sops/age</p>
+            <p class="resume-stack-line"><strong>Infra &amp; Systems:</strong> GCP/GKE, Kubernetes, Docker, Tailscale WireGuard, NFSv4, Swift 6, TypeScript, React 19</p>
+          </div>
+          <div>
+            <h3>Education &amp; Certifications</h3>
+            <ul class="resume-compact-list">
+              <li><strong>B.Tech in Information Technology</strong> — VIT University (8.55 CGPA)</li>
+              <li><strong>Oracle Certified Associate</strong> — Java SE 8 Programmer</li>
+              <li><strong>Certified Scrum Master (CSM)</strong></li>
+              <li><strong>DevOps Engineer Certification</strong> — Docker, K8s, Ansible, CI/CD</li>
+            </ul>
+          </div>
+        </section>
+
+        <footer class="resume-paper-footer">
+          Privacy-first public web resume: full PDF with direct references available upon request via email or LinkedIn.
+        </footer>
+      </article>
+    </div>
+  </div>
+
   <!-- Quick Jump Command Palette (⌘K) -->
   <div class="modal-backdrop cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Quick Jump Command Palette" hidden>
     <div class="cmd-dialog">
@@ -994,7 +1267,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.35-4.35"></path>
         </svg>
-        <input type="text" id="cmd-input" placeholder="Jump to project, section, stack, or action..." autocomplete="off" spellcheck="false">
+        <input type="text" id="cmd-input" placeholder="Search role, skill (Java, Kafka, Swift), project, or action..." autocomplete="off" spellcheck="false">
         <kbd>ESC</kbd>
       </div>
       <ul class="cmd-results" id="cmd-results" role="listbox"></ul>
