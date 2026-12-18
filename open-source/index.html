@@ -79,7 +79,19 @@
               <p class="row-meta mono"><a href="https://github.com/vega-org/vega-app" target="_blank" rel="noopener noreferrer">vega-org/vega-app<span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://github.com/hardiksethi22/vega-app" target="_blank" rel="noopener noreferrer">my fork<span class="visually-hidden"> (opens in a new tab)</span></a></p>
               <p class="footnote">I do not hold an official maintainer role. My access is limited to opening pull requests, and a maintainer reviews and merges each one.</p>
             </header>
-            <article class="pr" id="pr-vega-740" aria-labelledby="pr-vega-740-h">
+            <article class="pr" id="pr-vega-748" aria-labelledby="pr-vega-748-h">
+    <header>
+      <p class="row-meta mono"><span class="status status-ok">Merged</span> <time datetime="2026-12-18">December 18, 2026</time> · vega-org/vega-app#748</p>
+      <h3 id="pr-vega-748-h">Android TV focus animations, D-pad navigation and remote controls</h3>
+    </header>
+    <dl class="pr-facts">
+      <div><dt>The problem</dt><dd>Android TV had broken focus scaling, layout-shifting focus borders, D-pad routing gaps, untrapped modals, screen remounts on focus changes and double-firing remote key presses.</dd></div>
+      <div><dt>My contribution</dt><dd>Fixed Reanimated spring damping coefficients and native-driver focus/press motion while keeping mobile paths free of TV focus hooks. Repaired D-pad focus routing across Home, Search, Library, Settings and Downloads, added 4-direction modal focus traps with a UIManager device-focus fallback, and ignored Android TV ACTION_UP key-release events so playback and seek controls no longer double-fire, backed by unit tests.</dd></div>
+      <div><dt>Outcome</dt><dd>Merged by the maintainer. Diff size +2,520 / −842 across 38 files.</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Areas"><li>Android TV</li><li>D-pad navigation</li><li>Player</li></ul>
+    <p><a class="text-link" href="https://github.com/vega-org/vega-app/pull/748" target="_blank" rel="noopener noreferrer">Pull request #748 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  </article><article class="pr" id="pr-vega-740" aria-labelledby="pr-vega-740-h">
     <header>
       <p class="row-meta mono"><span class="status status-ok">Merged</span> <time datetime="2026-12-17">December 17, 2026</time> · vega-org/vega-app#740</p>
       <h3 id="pr-vega-740-h">Swipe actions, sort options and auto-download for followed shows</h3>

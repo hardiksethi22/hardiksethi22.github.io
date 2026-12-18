@@ -14,6 +14,19 @@ export const upstreams = [
     roleNote: 'I do not hold an official maintainer role. My access is limited to opening pull requests, and a maintainer reviews and merges each one.',
     contributions: [
       {
+        number: 748,
+        title: 'Android TV focus animations, D-pad navigation and remote controls',
+        prTitle: 'fix(tv): polish Android TV focus animations, D-pad navigation, and remote controls',
+        status: 'Merged',
+        date: '2026-12-18',
+        areas: ['Android TV', 'D-pad navigation', 'Player'],
+        problem:
+          'Android TV had broken focus scaling, layout-shifting focus borders, D-pad routing gaps, untrapped modals, screen remounts on focus changes and double-firing remote key presses.',
+        contribution:
+          'Fixed Reanimated spring damping coefficients and native-driver focus/press motion while keeping mobile paths free of TV focus hooks. Repaired D-pad focus routing across Home, Search, Library, Settings and Downloads, added 4-direction modal focus traps with a UIManager device-focus fallback, and ignored Android TV ACTION_UP key-release events so playback and seek controls no longer double-fire, backed by unit tests.',
+        impact: 'Merged by the maintainer. Diff size +2,520 / −842 across 38 files.',
+      },
+      {
         number: 740,
         title: 'Swipe actions, sort options and auto-download for followed shows',
         prTitle: 'feat(downloads): swipe actions, sort options, and auto-download for followed shows',
