@@ -4,60 +4,52 @@
 
 ## Platform
 
-web
+web (static site on GitHub Pages)
 
-## Users
+## Purpose
 
-Primary: Technical recruiters, engineering managers, and Senior/Staff hiring panels evaluating Hardik Sethi for Senior/Staff Software Engineer, Distributed Systems, Enterprise IAM, or Platform/Infrastructure roles during an initial 30–90 second scan and subsequent technical deep-dive.
+A durable professional home for Hardik Sethi, Senior Software Engineer in backend engineering, distributed systems and infrastructure. It is not a job-search page. It should still read as credible years from now, and it must let each visitor stop at the depth they need.
 
-Secondary: Engineering peers and open-source contributors inspecting shipped tools, architecture decisions, homelab automation, and upstream PRs.
+## Audiences and what each must learn
 
-## Product Purpose
+| Audience | Time | Must understand |
+| --- | --- | --- |
+| Recruiters | 15 seconds | Who, seniority, years of experience, specialisation, strongest achievements, where the résumé is, how to make contact. |
+| Engineering managers and CTOs | 60 seconds | What systems were built, at what scale, with what reliability and security thinking, and how independent delivery and open source back it up. |
+| Engineers and open-source collaborators | as long as they like | Case studies, architecture, trade-offs, repositories, demos, merged pull requests, packages and articles. |
 
-Serve as Hardik Sethi's primary interactive engineering resume and portfolio at `https://hardiksethi22.github.io/`, immediately proving 8+ years of production backend scale (Target Corporation, ACI Worldwide) on first view while linking directly to verifiable projects, live demos, open-source contributions, and a privacy-safe printable Web Resume sheet.
+Progressive disclosure: the home page is a summary; case studies, the open-source ledger and the lab hold the depth.
 
 ## Positioning
 
-Unlike static PDF resumes or generic developer landing pages, every career claim connects directly to inspectable engineering proof—live multi-node observability (`The House Tour`), published npm AI-security tooling (`@mcp-label/cli`), local-first macOS Swift apps (`TagTrail`, `Storage Compass`), merged upstream PRs, and a dual-node zero-trust homelab—while maintaining strict zero-PII privacy.
+**Senior Software Engineer: Backend, Distributed Systems & Infrastructure.**
 
-## Operating Context
+Lead with the transferable discipline: durable workflows, event-driven services, distributed systems and production reliability. Enterprise identity, cybersecurity and real-time payments are the proof, not the label, so the site must not read as limited to those domains. Core: Java, Spring Boot, Kafka, Temporal. Breadth: TypeScript, React, Swift, self-hosted infrastructure, MCP and AI tool security, open source.
 
-- Deployed as a zero-build static site on GitHub Pages (`hardiksethi22.github.io`), previewable locally via `python3 -m http.server 8080`.
-- Visitors arrive on desktop or mobile to rapidly assess seniority, domain fit, and measurable scale, then drill into case studies, open-source work, or print/toggle a condensed Web Resume sheet for hiring packets.
-- Core interactive utilities to maintain and elevate: `⌘K` / `Ctrl+K` Quick Jump command palette, project category filtering and deep architecture case studies, `The House Tour` Masked Privacy Mode gallery and lightbox inspection, interactive dual-node Homelab topology inspector, one-click email copy, Web Resume sheet with print-to-PDF support, and dark/light theme support.
+Avoid generic labels (passionate, enthusiast, ninja, wizard, aspiring) and avoid presenting the work as primarily frontend.
 
-## Capabilities and Constraints
+## Content rules
 
-- **Zero-build static architecture:** Pure semantic HTML5, CSS (`assets/css/style.css`), and vanilla ES6 JavaScript (`assets/js/script.js`). No Node bundler, SPA framework build step, or runtime third-party tracking.
-- **Strict zero-PII privacy policy:** Never publish phone numbers, home addresses, birthdates, personal social accounts, or downloadable hosted `.pdf` resume files. Full PDF resumes are shared exclusively upon request via email (`hardiksethi893@gmail.com`) or LinkedIn.
-- **Privacy-safe Web Resume sheet:** Provide an on-page toggleable and `@media print`-formatted Web Resume view containing verified career history, credentials, selected projects, and professional contact details with zero personal PII.
-- **Factual fidelity:** Preserve all real roles, timelines, scale metrics, certifications, education, project details, and URLs without inventing testimonials, employers, benchmarks, or unverified claims.
+- **Evidence first.** Employment dates and metrics come from the résumé and are labelled self-reported. Open-source work links to merged pull requests. Project claims are checked against the repository before they are written.
+- **No fabrication.** No invented metrics, downloads, users, testimonials, awards, maintainer status or security guarantees. Unverified items are omitted or clearly marked.
+- **Scope honesty.** Team-delivered work is described as such. A metric applies only to the context it was measured in (for example the Bank of Montreal uptime figure is not generalised).
+- **Confidentiality.** No employer-internal service names, architecture, access patterns or security controls. No homelab hostnames, addresses, ports, domains or access rules. Diagrams are labelled illustrative or synthetic.
+- **Privacy.** No phone number, address or birth date. No trackers, analytics or third-party requests.
+- **Titles.** Open-Source Contributor unless maintainer status is verified. Certifications that have expired are not shown as active. Internal recognition is not presented as an industry award.
+- **No active job-search signals** such as an "open to work" badge unless explicitly approved.
 
-## Brand Commitments
+## Information architecture
 
-- Name & identity: **Hardik Sethi** (`hardiksethi22`), brand mark `HS`.
-- Visual identity constraint (user-confirmed): Preserve the existing Graphite Dark (`#090a0d` / `#12151c`) and Crisp Light (`#f8fafc` / `#ffffff`) engineering design system, cyan/emerald accent tokens (`#38bdf8` / `#34d399` dark; `#0369a1` / `#047857` light), and `Inter` + `JetBrains Mono` typography (self-hosted locally for zero tracking) while elevating UI craft, recruiter-first hierarchy, and interactive UX.
-- Professional contact channels: `hardiksethi893@gmail.com`, GitHub (`https://github.com/hardiksethi22`), LinkedIn (`https://www.linkedin.com/in/hardiksethi22`).
-- Voice: Direct, crisp, technically grounded, zero hype or fluff.
-- Existing assets on hand: `./assets/images/favicon.svg` and six 1440×900 Masked Privacy Mode screenshots of `The House Tour` (`house-tour-overview.png`, `house-tour-flows.png`, `house-tour-tailmesh.png`, `house-tour-audit.png`, `house-tour-apps.png`, `house-tour-servers.png`).
+Home, Experience, Work (with The House Tour and MCP Label case studies), Open Source, Writing, About, Engineering Lab, Résumé, Contact. Primary navigation shows Experience, Work, Open Source, Writing, About; Lab, Résumé and Contact sit in the footer and the command palette. Every page is a static file with a stable URL, so it works on GitHub Pages without routing.
 
-## Evidence on Hand
+## Voice
 
-- **Target Corporation — Senior Software Engineer (Jul 2022 – Present):** Enterprise IAM provisioning serving 300K+ identities across 8+ downstream systems (~100 ops/sec peak); Java & Spring Boot rogue access detection (100K+ events/day) and SAFER daily SoD/SA compliance reporting; Temporal + Kafka lifecycle workflows (~50 Chromebook users/day); internal MCP Hub catalog and live tool-execution playground.
-- **ACI Worldwide — Software Engineer II (Jul 2018 – Jul 2022):** Java & Groovy ISO 20022 real-time payment gateways and switches (Zelle & TCH USA/CA, NPP / Westpac AU, STET EU, PayNet MY, Nedbank); XSD compliance, SWIFT SIT/UAT, AOD deployments; Bank of Montreal production triage at 99.9% uptime; Think-a-ton & Best Team at Ideas in Action winners.
-- **Cancer Aid Society — Web Developer Volunteer (2016 – 2018):** Two public NGO websites and community awareness workshops.
-- **Education & Credentials:** B.Tech in Information Technology (VIT University, 8.55 CGPA); Oracle Certified Associate Java SE 8 Programmer; Certified Scrum Master (CSM); DevOps Engineer Certification (Docker, Kubernetes, Ansible, CI/CD); DSCI Peer Learning; CSR Infrastructure Drives.
-- **Projects:** `The House Tour` (public MIT, live interactive demo, 6 verified 1440×900 screenshots), `MCP Label` (`@mcp-label/cli`, public MIT, published on npm), `TagTrail` (public macOS 14+ Swift/MapKit/SQLite WAL/Keychain + Python IPC), `Storage Compass` (private Swift 6/SwiftPM case study, 80 core tests), `AI Photo Selector` (public MIT, 2 stars, Apps Script + Gemini AI), `Dual-Node Hybrid Homelab Mesh` (private anonymized Oracle Cloud ARM + Ubuntu Server over Tailscale WireGuard & NFSv4).
-- **Upstream Open Source:** `vega-org/vega-app` merged PR #619 (★ 1.8k); `jelhub/scimgateway` merged PRs #153 & #155 (★ 230+).
-- **Explicit absences:** No portrait photograph, no hosted downloadable PDF file, no third-party testimonials or client quotes.
+Direct, precise and calm. Concrete nouns over adjectives. State limitations plainly (for example, static analysis does not prove an MCP server is safe).
 
-## Product Principles
+## Quality bar
 
-- **Immediate recruiter scannability:** Seniority, career trajectory, and verified impact metrics must register in the first viewport before secondary projects or deep infrastructure.
-- **Proof tied to practice:** Pair career claims with inspectable artifacts, system architecture notes, live demos, and merged upstream code rather than unanchored skill badges.
-- **Privacy by design:** Zero trackers, zero PII leakage, self-hosted assets, and an intentional redacted Web Resume print experience.
-- **Speed and keyboard craft:** Instant static load, clear typographic hierarchy, full keyboard navigation (`⌘K`, Escape, focus order), and responsive clarity across mobile and desktop.
-
-## Accessibility & Inclusion
-
-Maintain WCAG 2.1 AA color contrast across both dark and light themes, full keyboard operability (`Tab`, `Enter`, `Escape`, `⌘K`), semantic landmarks, visible focus rings, `prefers-reduced-motion` compliance, and clean print layout contrast.
+- WCAG 2.2 AA in both themes, full keyboard operation, visible focus, reduced-motion and forced-colours support, working without JavaScript.
+- Lighthouse 100 in all four categories on mobile and desktop.
+- No horizontal overflow from 320px to 1920px or at 150% text size.
+- Print-ready résumé.
+- Every change passes `npm test` and CI.

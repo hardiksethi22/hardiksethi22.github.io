@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The House Tour: infrastructure command center · Hardik Sethi</title>
+  <meta name="description" content="Case study of The House Tour, a self-hosted operations platform for infrastructure observability, network topology and security auditing.">
+  <link rel="canonical" href="https://hardiksethi22.github.io/work/the-house-tour/">
+  
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090a0d">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-vEOEIkBqre5PqsMyNe5bIkl8HmTSioXA3ZxP0htixsU=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:site_name" content="Hardik Sethi">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The House Tour: infrastructure command center · Hardik Sethi">
+  <meta property="og:description" content="Case study of The House Tour, a self-hosted operations platform for infrastructure observability, network topology and security auditing.">
+  <meta property="og:url" content="https://hardiksethi22.github.io/work/the-house-tour/">
+  <meta property="og:image" content="https://hardiksethi22.github.io/assets/og/default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hardik Sethi, Senior Software Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;if(location.protocol!=='file:')d.classList.add('js');var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t)})();</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"The House Tour","description":"A self-hosted operations platform that brings infrastructure observability, container management, network topology, security auditing and remote administration into a unified interface.","codeRepository":"https://github.com/hardiksethi22/the-house-tour","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Hardik Sethi","url":"https://hardiksethi22.github.io"}}</script>
+</head>
+<body class="">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../../" aria-label="Hardik Sethi, home">
+        <img src="../../assets/images/favicon.svg" alt="" width="28" height="28">
+        <span class="wordmark-name">Hardik Sethi</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a class="nav-link" href="../../experience/">Experience</a></li><li><a class="nav-link" href="../../work/" aria-current="page">Work</a></li><li><a class="nav-link" href="../../open-source/">Open Source</a></li><li><a class="nav-link" href="../../writing/">Writing</a></li><li><a class="nav-link" href="../../about/">About</a></li>
+          <li class="nav-resume"><a class="btn btn-outline btn-sm" href="../../resume/">Resume</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn palette-trigger" data-palette-open aria-keyshortcuts="Control+K Meta+K">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="visually-hidden">Open command menu</span> <kbd class="kbd" data-kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <span class="theme-icon theme-icon-sun"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="theme-icon theme-icon-moon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span class="nav-toggle-open"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></span><span class="nav-toggle-close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+<section class="page-head">
+      <div class="container">
+        <p class="eyebrow"><a href="../../work/">Selected work</a> · Flagship project</p>
+        <h1 class="section-title" id="page-title">The House Tour</h1>
+        <p class="subtitle">One command center for distributed infrastructure</p>
+        <p class="lede">A self-hosted operations platform that brings infrastructure observability, container management, network topology, security auditing and remote administration into a unified interface.</p>
+        <p class="row-meta mono">Pre-1.0 · single maintainer · MIT</p>
+        <div class="cta-row"><a class="btn btn-primary" href="https://hardiksethi22.github.io/the-house-tour/" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-outline" href="https://github.com/hardiksethi22/the-house-tour" target="_blank" rel="noopener noreferrer"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+      </div>
+    </section>
+    <div class="container"><figure class="hero-shot"><img src="../../assets/img/the-house-tour/overview.webp" width="1440" height="900" fetchpriority="high" decoding="async" alt="The House Tour overview with three hosts, resource gauges and a health summary. Synthetic demo data."><figcaption>Overview from the public demo. All data is synthetic.</figcaption></figure></div>
+    <section class="section section-flush">
+      <div class="container cs-layout">
+        <aside class="cs-aside">
+          <nav class="toc" aria-label="On this page">
+    <h2 class="toc-title">On this page</h2>
+    <ol><li><a href="#the-problem">The problem</a></li><li><a href="#why-existing-tools-were-not-enough">Why existing tools were not enough</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#technology-choices">Technology choices</a></li><li><a href="#real-time-communication">Real-time communication</a></li><li><a href="#failure-isolation">Failure isolation</a></li><li><a href="#security-boundaries">Security boundaries</a></li><li><a href="#privacy-considerations">Privacy considerations</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#trade-offs-i-made">Trade-offs I made</a></li><li><a href="#engineering-lessons">Engineering lessons</a></li><li><a href="#documented-open-items">Documented open items</a></li><li><a href="#demo-and-source">Demo and source</a></li></ol>
+  </nav>
+          <div class="aside-block">
+            <h2 class="toc-title">Stack</h2>
+            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Node.js</li><li>React</li><li>React Flow</li><li>xterm.js</li><li>Docker</li><li>Tailscale</li><li>SSE</li><li>WebSocket</li></ul>
+          </div>
+        </aside>
+        <div class="cs-main">
+          <p class="lead">My flagship independent project: a config-driven dashboard I built for a real multi-node homelab and then hardened as a reusable open-source tool.</p>
+          <section class="cs-section" id="the-problem" aria-labelledby="the-problem-h">
+    <h2 id="the-problem-h">The problem</h2>
+    <p>A multi-host environment spreads its state across many tools: container UIs, host monitors, log viewers, VPN consoles and SSH sessions. Questions that cross those layers, such as whether a service is down because its host is down or because the network path changed, mean switching between tools and correlating by hand.</p>
+    
+    
+  </section><section class="cs-section" id="why-existing-tools-were-not-enough" aria-labelledby="why-existing-tools-were-not-enough-h">
+    <h2 id="why-existing-tools-were-not-enough-h">Why existing tools were not enough</h2>
+    <p>Homelab tools tend to cover one layer each: launchers, container managers, host monitors, log viewers. The project’s own README is explicit that it does not replace them. What it adds is the connection between the layers.</p>
+    <ul class="bullets"><li>Network-aware: Tailscale is a first-class data source, so you see direct versus relayed connections and what your ACL policy says should be reachable.</li><li>Security posture next to health: findings link to the host and service they affect.</li><li>Administration in context: logs, terminals, files and findings are one click from where a problem shows up.</li><li>One YAML file and no agents: it uses SSH, the Docker API and the Tailscale CLI that already exist, with no telemetry.</li></ul>
+    
+  </section><section class="cs-section" id="architecture" aria-labelledby="architecture-h">
+    <h2 id="architecture-h">Architecture</h2>
+    <p>One Node.js process serves a React single-page app and a JSON and streaming API. There is no database, message broker or worker process. That keeps it small enough to run beside the services it watches.</p>
+    
+    <figure class="diagram diagram-lanes" aria-labelledby="diagram-house-tour-title">
+    <figcaption id="diagram-house-tour-title" class="diagram-title">High-level architecture (from the repository’s ARCHITECTURE.md)</figcaption>
+    <ol class="lanes"><li class="lane">
+      <p class="lane-label">Browser</p>
+      
+      <ul class="lane-boxes"><li><strong>React single-page app</strong><span>React Flow graphs · xterm.js terminals</span></li><li><strong>Privacy Mode</strong><span>client-side masking</span></li></ul>
+    </li><li class="lane-link"><span class="lane-link-text">JSON API · SSE telemetry · WebSocket terminals and logs</span><span class="lane-arrow" aria-hidden="true"></span></li><li class="lane">
+      <p class="lane-label">Application server</p>
+      <p class="lane-sub">one Node.js process</p>
+      <ul class="lane-boxes"><li><strong>Config boundary</strong><span>YAML validated by zod · sanitized before it reaches the browser</span></li><li><strong>Collectors</strong><span>poll only while a client is subscribed</span></li><li><strong>Guards</strong><span>auth · Host and Origin checks · rate limits</span></li><li><strong>Infrastructure adapters</strong><span>SSH · Docker · Tailscale · HTTP probes</span></li></ul>
+    </li><li class="lane-link"><span class="lane-link-text">SSH · Docker API · Tailscale · HTTP</span><span class="lane-arrow" aria-hidden="true"></span></li><li class="lane">
+      <p class="lane-label">Your infrastructure</p>
+      
+      <ul class="lane-boxes"><li><strong>Hosts</strong><span>over SSH</span></li><li><strong>Containers</strong><span>Docker API via read-only socket proxy</span></li><li><strong>Tailnet</strong><span>Tailscale CLI or API</span></li><li><strong>Services</strong><span>health endpoints</span></li></ul>
+    </li></ol>
+    <p class="diagram-note">In demo mode the same interface runs on synthetic data and opens no connections. The public demo is a static build that simulates the server in the browser.</p>
+  </figure>
+  </section><section class="cs-section" id="technology-choices" aria-labelledby="technology-choices-h">
+    <h2 id="technology-choices-h">Technology choices</h2>
+    <p>TypeScript on both sides. The server has seven runtime dependencies (express, ws, ssh2, dockerode, js-yaml, zod and bcryptjs). The client uses React, React Flow for topology graphs, xterm.js for terminals and Tailwind. The container image is a two-stage build on a digest-pinned Node base, runs as a non-root user and has a health check.</p>
+    
+    
+  </section><section class="cs-section" id="real-time-communication" aria-labelledby="real-time-communication-h">
+    <h2 id="real-time-communication-h">Real-time communication</h2>
+    <p>Telemetry reaches the browser over Server-Sent Events, which fits one-way streams and reconnects cleanly. WebSockets are used only where the traffic is genuinely bidirectional or high-volume: interactive terminals and log streaming. The server polls hosts only while at least one client is subscribed, and sequence numbers stop a slow poll from overwriting a newer snapshot. If the stream drops, the UI keeps the last data, shows its age and reconnects with backoff.</p>
+    
+    
+  </section><section class="cs-section" id="failure-isolation" aria-labelledby="failure-isolation-h">
+    <h2 id="failure-isolation-h">Failure isolation</h2>
+    <p>Each host is collected with its own deadline, so one slow or unreachable machine cannot stall the rest.</p>
+    <ul class="bullets"><li>An offline or slow host is marked unavailable with the reason and last-seen time; other hosts are collected normally.</li><li>A failed Docker endpoint falls back to Docker over SSH where configured.</li><li>If the Tailscale CLI or API fails, the policy becomes unknown and the UI says so.</li><li>A failing audit check reports its own error and the run completes.</li><li>A malformed WebSocket frame closes that socket and nothing else.</li></ul>
+    
+  </section><section class="cs-section" id="security-boundaries" aria-labelledby="security-boundaries-h">
+    <h2 id="security-boundaries-h">Security boundaries</h2>
+    <p>It is an administration tool: anyone who can use it can open SSH sessions as the configured users, so access is treated like SSH access.</p>
+    <ul class="bullets"><li>Binds to 127.0.0.1 by default and refuses to run in live mode on another address unless authentication is configured.</li><li>Host and Origin checks, rate-limited logins, strict SSH host-key verification and a strict Content Security Policy.</li><li>File access is confined, with sensitive files refused by default.</li><li>The container runs as non-root on a read-only filesystem, and Docker access goes through a read-only socket proxy.</li></ul>
+    
+  </section><section class="cs-section" id="privacy-considerations" aria-labelledby="privacy-considerations-h">
+    <h2 id="privacy-considerations-h">Privacy considerations</h2>
+    <p>Privacy Mode is visual redaction for sharing screenshots; it is not an access control. The public demo runs entirely in the browser on simulated data, so nothing it shows is real infrastructure. Every screenshot on this site comes from that demo.</p>
+    
+    
+  </section><section class="cs-section" id="screenshots" aria-labelledby="screenshots-h">
+    <h2 id="screenshots-h">Screenshots</h2>
+    <p>All screenshots come from the built-in demo mode and use synthetic data. A container-details capture is not included.</p>
+    <ul class="gallery">
+      <li>
+          <a href="../../assets/img/the-house-tour/overview.webp" data-gallery data-title="Infrastructure overview" data-caption="Cluster health, per-host CPU, memory and disk, and a triage bar of what needs attention.">
+            <img src="../../assets/img/the-house-tour/overview.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Infrastructure overview: Cluster health, per-host CPU, memory and disk, and a triage bar of what needs attention. Synthetic demo data.">
+          </a>
+          <p class="gallery-caption"><strong>Infrastructure overview.</strong> Cluster health, per-host CPU, memory and disk, and a triage bar of what needs attention.</p>
+        </li><li>
+          <a href="../../assets/img/the-house-tour/tailmesh.webp" data-gallery data-title="Tailmesh" data-caption="A Tailscale graph with direct and relayed paths, subnet routers and ACL-derived reachability.">
+            <img src="../../assets/img/the-house-tour/tailmesh.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Tailmesh: A Tailscale graph with direct and relayed paths, subnet routers and ACL-derived reachability. Synthetic demo data.">
+          </a>
+          <p class="gallery-caption"><strong>Tailmesh.</strong> A Tailscale graph with direct and relayed paths, subnet routers and ACL-derived reachability.</p>
+        </li><li>
+          <a href="../../assets/img/the-house-tour/audit.webp" data-gallery data-title="Security Audit" data-caption="Read-only posture checks with evidence, severity and remediation guidance.">
+            <img src="../../assets/img/the-house-tour/audit.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Security Audit: Read-only posture checks with evidence, severity and remediation guidance. Synthetic demo data.">
+          </a>
+          <p class="gallery-caption"><strong>Security Audit.</strong> Read-only posture checks with evidence, severity and remediation guidance.</p>
+        </li><li>
+          <a href="../../assets/img/the-house-tour/host-details.webp" data-gallery data-title="Host details" data-caption="A slide-over with status, load, memory, thermals, health checks and mounted storage.">
+            <img src="../../assets/img/the-house-tour/host-details.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Host details: A slide-over with status, load, memory, thermals, health checks and mounted storage. Synthetic demo data.">
+          </a>
+          <p class="gallery-caption"><strong>Host details.</strong> A slide-over with status, load, memory, thermals, health checks and mounted storage.</p>
+        </li><li>
+          <a href="../../assets/img/the-house-tour/privacy.webp" data-gallery data-title="Privacy Mode" data-caption="The overview with identifying names and addresses masked, ready to share.">
+            <img src="../../assets/img/the-house-tour/privacy.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Privacy Mode: The overview with identifying names and addresses masked, ready to share. Synthetic demo data.">
+          </a>
+          <p class="gallery-caption"><strong>Privacy Mode.</strong> The overview with identifying names and addresses masked, ready to share.</p>
+        </li><li>
+          <a href="../../assets/img/the-house-tour/apps.webp" data-gallery data-title="Apps" data-caption="Services by category with five-state health checks and update tracking.">
+            <img src="../../assets/img/the-house-tour/apps.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Apps: Services by category with five-state health checks and update tracking. Synthetic demo data.">
+          </a>
+          <p class="gallery-caption"><strong>Apps.</strong> Services by category with five-state health checks and update tracking.</p>
+        </li><li>
+          <a href="../../assets/img/the-house-tour/flows.webp" data-gallery data-title="Flows" data-caption="Interactive diagrams of how stacks fit together.">
+            <img src="../../assets/img/the-house-tour/flows.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Flows: Interactive diagrams of how stacks fit together. Synthetic demo data.">
+          </a>
+          <p class="gallery-caption"><strong>Flows.</strong> Interactive diagrams of how stacks fit together.</p>
+        </li><li>
+          <a href="../../assets/img/the-house-tour/servers.webp" data-gallery data-title="Servers and disks" data-caption="Per-host hardware, disk and mount health.">
+            <img src="../../assets/img/the-house-tour/servers.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Servers and disks: Per-host hardware, disk and mount health. Synthetic demo data.">
+          </a>
+          <p class="gallery-caption"><strong>Servers and disks.</strong> Per-host hardware, disk and mount health.</p>
+        </li>
+    </ul>
+  </section><section class="cs-section" id="trade-offs-i-made" aria-labelledby="trade-offs-i-made-h">
+    <h2 id="trade-offs-i-made-h">Trade-offs I made</h2>
+    
+    <ul class="bullets"><li>SSH-based collection means nothing to install on monitored hosts, at the cost of depending on SSH reachability and per-host timeouts.</li><li>A single process with no database keeps operations simple, but it is a single point of failure by design.</li><li>A single admin role keeps the model simple. Per-user authorization does not exist, and the threat model lists that as an accepted risk.</li><li>The audit is read-only. Remediation is a copyable command, not an automated change.</li></ul>
+    
+  </section><section class="cs-section" id="engineering-lessons" aria-labelledby="engineering-lessons-h">
+    <h2 id="engineering-lessons-h">Engineering lessons</h2>
+    <p>The project’s own invariants capture what building it reinforced.</p>
+    <ul class="bullets"><li>Unknown stays unknown: a missing metric is never shown as 0, and an unknown policy result is never shown as allowed or denied.</li><li>Data from monitored hosts is data, never interpolated into shell commands.</li><li>Document the residual risks. The threat model lists them, including that there has been no independent third-party security review.</li><li>Measure before claiming. In demo mode with up to 25 synthetic hosts, the repository’s benchmarks recorded 80–134 MB server RSS and a p95 of 7 ms or less for the overview endpoint. These numbers exclude the cost of real SSH and Docker collection, which has not been measured.</li></ul>
+    
+  </section><section class="cs-section" id="documented-open-items" aria-labelledby="documented-open-items-h">
+    <h2 id="documented-open-items-h">Documented open items</h2>
+    <p>These come from the project’s threat model and status notes. They are not implemented.</p>
+    <ul class="bullets"><li>Per-user authorization instead of a single admin role.</li><li>Closing the time-of-check/time-of-use gap in remote file reads.</li><li>An independent security review.</li><li>More feedback from real deployments: automated tests use mocks, fixtures and synthetic data.</li></ul>
+    
+  </section><section class="cs-section" id="demo-and-source" aria-labelledby="demo-and-source-h">
+      <h2 id="demo-and-source-h">Demo and source</h2>
+      <p>The demo is a static build that simulates the server in your browser using synthetic data. It opens no connections to real infrastructure.</p>
+      <ul class="bullets">
+        <li><a href="https://hardiksethi22.github.io/the-house-tour/" target="_blank" rel="noopener noreferrer">Live demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/hardiksethi22/the-house-tour" target="_blank" rel="noopener noreferrer">Source repository<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/hardiksethi22/the-house-tour/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture document<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/hardiksethi22/the-house-tour/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">Threat model<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/hardiksethi22/the-house-tour/blob/main/docs/performance.md" target="_blank" rel="noopener noreferrer">Performance notes<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <p class="footer-name">Hardik Sethi</p>
+        <p>Senior Software Engineer. Backend, Distributed Systems &amp; Infrastructure.</p>
+        <p class="footer-small">Views are my own and do not represent my employer.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2 class="footer-heading">Explore</h2>
+        <ul>
+          <li><a href="../../experience/">Experience</a></li><li><a href="../../work/">Work</a></li><li><a href="../../open-source/">Open Source</a></li><li><a href="../../writing/">Writing</a></li><li><a href="../../about/">About</a></li>
+          <li><a href="../../lab/">Engineering Lab</a></li><li><a href="../../resume/">Resume</a></li><li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Elsewhere">
+        <h2 class="footer-heading">Elsewhere</h2>
+        <ul>
+          <li><a href="https://github.com/hardiksethi22" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/hardiksethi22/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.npmjs.com/package/@mcp-label/cli" target="_blank" rel="noopener noreferrer">npm: @mcp-label/cli<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="mailto:hardiksethi893@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container">
+      <div class="footer-base">
+        <p>Plain HTML, CSS and a little JavaScript. No analytics, cookies or trackers.</p>
+        <p><a href="https://github.com/hardiksethi22/hardiksethi22.github.io" target="_blank" rel="noopener noreferrer">Source<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../../assets/js/main.js"></script><script type="module" src="../../assets/js/gallery.js"></script>
+</body>
+</html>

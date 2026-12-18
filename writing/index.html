@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing · Hardik Sethi</title>
+  <meta name="description" content="Technical writing by Hardik Sethi on MCP servers and governed AI tooling, caching, and Kafka versus message queues.">
+  <link rel="canonical" href="https://hardiksethi22.github.io/writing/">
+  
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090a0d">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-vEOEIkBqre5PqsMyNe5bIkl8HmTSioXA3ZxP0htixsU=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:site_name" content="Hardik Sethi">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Writing · Hardik Sethi">
+  <meta property="og:description" content="Technical writing by Hardik Sethi on MCP servers and governed AI tooling, caching, and Kafka versus message queues.">
+  <meta property="og:url" content="https://hardiksethi22.github.io/writing/">
+  <meta property="og:image" content="https://hardiksethi22.github.io/assets/og/default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hardik Sethi, Senior Software Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;if(location.protocol!=='file:')d.classList.add('js');var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t)})();</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Writing by Hardik Sethi","url":"https://hardiksethi22.github.io/writing/","hasPart":[{"@type":"Article","headline":"Building an MCP server with Spring AI and Kotlin","datePublished":"2026-03-22","author":{"@type":"Person","name":"Hardik Sethi"}},{"@type":"Article","headline":"Local and server-side caching","datePublished":"2025-02-01","author":{"@type":"Person","name":"Hardik Sethi"}},{"@type":"Article","headline":"Kafka vs. traditional message queues","datePublished":"2025-01-27","author":{"@type":"Person","name":"Hardik Sethi"}}]}</script>
+</head>
+<body class="">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../" aria-label="Hardik Sethi, home">
+        <img src="../assets/images/favicon.svg" alt="" width="28" height="28">
+        <span class="wordmark-name">Hardik Sethi</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a class="nav-link" href="../experience/">Experience</a></li><li><a class="nav-link" href="../work/">Work</a></li><li><a class="nav-link" href="../open-source/">Open Source</a></li><li><a class="nav-link" href="../writing/" aria-current="page">Writing</a></li><li><a class="nav-link" href="../about/">About</a></li>
+          <li class="nav-resume"><a class="btn btn-outline btn-sm" href="../resume/">Resume</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn palette-trigger" data-palette-open aria-keyshortcuts="Control+K Meta+K">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="visually-hidden">Open command menu</span> <kbd class="kbd" data-kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <span class="theme-icon theme-icon-sun"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="theme-icon theme-icon-moon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span class="nav-toggle-open"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></span><span class="nav-toggle-close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+<section class="page-head">
+      <div class="container">
+        <header class="section-head">
+    <div class="section-head-text">
+      <p class="eyebrow">Writing</p>
+      <h1 class="section-title" id="writing-title">Notes on systems, trade-offs and AI tooling</h1>
+      <p class="lede">Short, original summaries of what I have written about distributed systems and AI tool governance, with a link to the full piece.</p>
+    </div>
+    
+  </header>
+      </div>
+    </section>
+    <section class="section section-flush">
+      <div class="container prose-wide">
+        <ul class="rows rows-articles">
+    <li class="row row-article">
+      <div class="row-main">
+        <p class="row-meta mono"><time datetime="2026-03-22">March 22, 2026</time> · LinkedIn</p>
+        <h2>Building an MCP server with Spring AI and Kotlin</h2>
+        <p>How to expose application capabilities to AI agents through a Model Context Protocol server while keeping the interface governed: read-only tools, explicit access boundaries, authorization, observability and the checks that matter before calling it production-ready.</p>
+        <ul class="tags" aria-label="Topics"><li>MCP</li><li>Spring AI</li><li>Kotlin</li><li>AI governance</li></ul>
+        <p><a class="text-link" href="https://www.linkedin.com/in/hardiksethi22/" target="_blank" rel="noopener noreferrer">Find it on LinkedIn <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </li><li class="row row-article">
+      <div class="row-main">
+        <p class="row-meta mono"><time datetime="2025-02-01">February 1, 2025</time> · LinkedIn</p>
+        <h2>Local and server-side caching</h2>
+        <p>A comparison of caching in the application process and in a shared server-side cache, focusing on performance, scalability and the trade-offs that decide which layer fits a workload.</p>
+        <ul class="tags" aria-label="Topics"><li>Caching</li><li>Performance</li><li>Scalability</li><li>Architecture</li></ul>
+        <p><a class="text-link" href="https://www.linkedin.com/in/hardiksethi22/" target="_blank" rel="noopener noreferrer">Find it on LinkedIn <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </li><li class="row row-article">
+      <div class="row-main">
+        <p class="row-meta mono"><time datetime="2025-01-27">January 27, 2025</time> · LinkedIn</p>
+        <h2>Kafka vs. traditional message queues</h2>
+        <p>How event streaming differs from traditional message queues, which workloads suit each model, and the engineering trade-offs involved in choosing between them.</p>
+        <ul class="tags" aria-label="Topics"><li>Kafka</li><li>Messaging</li><li>Event streaming</li><li>Architecture</li></ul>
+        <p><a class="text-link" href="https://www.linkedin.com/in/hardiksethi22/" target="_blank" rel="noopener noreferrer">Find it on LinkedIn <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </li>
+  </ul>
+        <p class="footnote">Original links are being verified. Until each one is confirmed, articles point to my LinkedIn profile rather than a guessed address.</p>
+        <p class="footnote">Summaries are my own. Full articles stay on their original platform.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <p class="footer-name">Hardik Sethi</p>
+        <p>Senior Software Engineer. Backend, Distributed Systems &amp; Infrastructure.</p>
+        <p class="footer-small">Views are my own and do not represent my employer.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2 class="footer-heading">Explore</h2>
+        <ul>
+          <li><a href="../experience/">Experience</a></li><li><a href="../work/">Work</a></li><li><a href="../open-source/">Open Source</a></li><li><a href="../writing/">Writing</a></li><li><a href="../about/">About</a></li>
+          <li><a href="../lab/">Engineering Lab</a></li><li><a href="../resume/">Resume</a></li><li><a href="../contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Elsewhere">
+        <h2 class="footer-heading">Elsewhere</h2>
+        <ul>
+          <li><a href="https://github.com/hardiksethi22" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/hardiksethi22/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.npmjs.com/package/@mcp-label/cli" target="_blank" rel="noopener noreferrer">npm: @mcp-label/cli<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="mailto:hardiksethi893@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container">
+      <div class="footer-base">
+        <p>Plain HTML, CSS and a little JavaScript. No analytics, cookies or trackers.</p>
+        <p><a href="https://github.com/hardiksethi22/hardiksethi22.github.io" target="_blank" rel="noopener noreferrer">Source<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

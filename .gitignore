@@ -1,5 +1,10 @@
 .DS_Store
 .idea/
+.impeccable/
 *.pdf
+!assets/resume/*.pdf
 *.swp
 *~
+node_modules/
+test-results/
+playwright-report/

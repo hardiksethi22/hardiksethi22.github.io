@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering lab · Hardik Sethi</title>
+  <meta name="description" content="An abstracted, accessible view of the homelab where Hardik Sethi experiments with distributed infrastructure, secure networking and observability.">
+  <link rel="canonical" href="https://hardiksethi22.github.io/lab/">
+  
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090a0d">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-vEOEIkBqre5PqsMyNe5bIkl8HmTSioXA3ZxP0htixsU=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:site_name" content="Hardik Sethi">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Engineering lab · Hardik Sethi">
+  <meta property="og:description" content="An abstracted, accessible view of the homelab where Hardik Sethi experiments with distributed infrastructure, secure networking and observability.">
+  <meta property="og:url" content="https://hardiksethi22.github.io/lab/">
+  <meta property="og:image" content="https://hardiksethi22.github.io/assets/og/default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hardik Sethi, Senior Software Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;if(location.protocol!=='file:')d.classList.add('js');var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t)})();</script>
+  
+</head>
+<body class="">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../" aria-label="Hardik Sethi, home">
+        <img src="../assets/images/favicon.svg" alt="" width="28" height="28">
+        <span class="wordmark-name">Hardik Sethi</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a class="nav-link" href="../experience/">Experience</a></li><li><a class="nav-link" href="../work/">Work</a></li><li><a class="nav-link" href="../open-source/">Open Source</a></li><li><a class="nav-link" href="../writing/">Writing</a></li><li><a class="nav-link" href="../about/">About</a></li>
+          <li class="nav-resume"><a class="btn btn-outline btn-sm" href="../resume/">Resume</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn palette-trigger" data-palette-open aria-keyshortcuts="Control+K Meta+K">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="visually-hidden">Open command menu</span> <kbd class="kbd" data-kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <span class="theme-icon theme-icon-sun"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="theme-icon theme-icon-moon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span class="nav-toggle-open"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></span><span class="nav-toggle-close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+<section class="page-head">
+    <div class="container">
+      <header class="section-head">
+    <div class="section-head-text">
+      <p class="eyebrow">Engineering lab</p>
+      <h1 class="section-title" id="page-title">My engineering lab: where infrastructure ideas become working systems</h1>
+      <p class="lede">My homelab is a practical environment for experimenting with distributed infrastructure, secure networking, observability, storage and operational reliability. I run real workloads on it, which keeps the experiments honest, and it is where ideas like The House Tour started.</p>
+    </div>
+    
+  </header>
+      
+    </div>
+  </section>
+    <section class="section section-flush">
+      <div class="container prose-wide">
+        <p class="callout callout-privacy"><strong>Privacy by design.</strong> This diagram is abstracted on purpose. It shows roles and design decisions, not real hostnames, addresses, ports, domains, access rules or locations.</p>
+
+        <h2 class="tier-title" id="topology">Architecture, abstracted</h2>
+        <p>Select any node, connection or plane to read the design decisions and trade-offs. A full text version follows the diagram.</p>
+
+        <div class="topo" role="group" aria-label="Interactive homelab architecture diagram">
+          <div class="topo-row">
+            <button type="button" class="topo-node topo-external" data-topo="internet" aria-controls="topo-inspector" aria-pressed="false">
+    <span class="topo-tag mono">Untrusted</span>
+    <span class="topo-name">Public internet</span>
+  </button><button type="button" class="topo-link" data-topo="ingress" aria-controls="topo-inspector" aria-pressed="false">
+    <span class="topo-link-name">Public ingress</span>
+    <span class="topo-link-meta mono">Reverse proxy · TLS</span>
+  </button><button type="button" class="topo-node" data-topo="cloud" aria-controls="topo-inspector" aria-pressed="false">
+    <span class="topo-tag mono">Always on</span>
+    <span class="topo-name">Cloud edge node</span>
+  </button><button type="button" class="topo-link" data-topo="overlay" aria-controls="topo-inspector" aria-pressed="false">
+    <span class="topo-link-name">Private overlay</span>
+    <span class="topo-link-meta mono">WireGuard-based mesh · access policy · NFSv4</span>
+  </button><button type="button" class="topo-node" data-topo="home" aria-controls="topo-inspector" aria-pressed="false">
+    <span class="topo-tag mono">Bulk storage</span>
+    <span class="topo-name">Home compute and storage node</span>
+  </button>
+          </div>
+          <div class="topo-row topo-row-admin">
+            <button type="button" class="topo-node topo-external" data-topo="client" aria-controls="topo-inspector" aria-pressed="false">
+    <span class="topo-tag mono">Operator</span>
+    <span class="topo-name">Admin workstation</span>
+  </button><button type="button" class="topo-link" data-topo="admin" aria-controls="topo-inspector" aria-pressed="false">
+    <span class="topo-link-name">Operator access</span>
+    <span class="topo-link-meta mono">SSH · HTTPS over the overlay</span>
+  </button>
+          </div>
+          <div class="topo-planes"><button type="button" class="topo-plane" data-topo="observability" aria-controls="topo-inspector" aria-pressed="false">
+    <span class="topo-name">Observability and operations plane</span>
+    <span class="topo-link-meta mono">Metrics · uptime checks · container logs · update tracking · notifications</span>
+  </button><button type="button" class="topo-plane" data-topo="secrets" aria-controls="topo-inspector" aria-pressed="false">
+    <span class="topo-name">Secrets and automation plane</span>
+    <span class="topo-link-meta mono">Encrypted secrets · automation scripts · audit and verify scripts</span>
+  </button></div>
+        </div>
+        <div class="topo-inspector" id="topo-inspector" aria-live="polite" hidden></div>
+
+        <details class="topo-text" open>
+          <summary>Text version of the diagram</summary>
+          <div class="topo-text-body">
+            <section class="topo-detail" id="topo-detail-internet" data-topo-detail="internet" aria-labelledby="topo-detail-internet-h">
+    <h3 id="topo-detail-internet-h">Public internet</h3>
+    <p class="row-meta mono">Node · Anything outside my own devices.</p>
+    <p>The only way in from the public internet is through the edge node’s reverse proxy, and only for services I intend to publish.</p>
+    <h4>Design decisions</h4>
+    <ul class="bullets"><li>Publish as little as possible; the aim is for most services to be reachable only over the private overlay.</li></ul>
+    <h4>Trade-offs</h4>
+    <ul class="bullets"><li>A published service is exposed to scanning and abuse, so it needs patching and rate limiting like any internet-facing system.</li></ul>
+  </section><section class="topo-detail" id="topo-detail-cloud" data-topo-detail="cloud" aria-labelledby="topo-detail-cloud-h">
+    <h3 id="topo-detail-cloud-h">Cloud edge node</h3>
+    <p class="row-meta mono">Node · ARM64 cloud virtual machine on Oracle Cloud · Linux · Docker Compose</p>
+    <p>A small always-on server that fronts anything public, hosts the observability hub and runs The House Tour.</p>
+    <h4>Design decisions</h4>
+    <ul class="bullets"><li>A reverse proxy fronts the few published services.</li><li>Docker access for dashboards goes through a read-only socket proxy instead of mounting the socket directly.</li><li>Deployment is declarative: one Compose project per concern.</li></ul>
+    <h4>Trade-offs</h4>
+    <ul class="bullets"><li>A single edge node is a single point of failure. I accept that for a personal environment.</li></ul>
+  </section><section class="topo-detail" id="topo-detail-home" data-topo-detail="home" aria-labelledby="topo-detail-home-h">
+    <h3 id="topo-detail-home-h">Home compute and storage node</h3>
+    <p class="row-meta mono">Node · Linux server · Docker Compose · network-attached storage</p>
+    <p>Holds the large datasets and runs compute- and storage-heavy workloads that are not worth paying cloud prices for.</p>
+    <h4>Design decisions</h4>
+    <ul class="bullets"><li>Storage is exported over NFSv4 and consumed by the edge node across the overlay, so data stays on hardware I control.</li><li>Workloads run as separate Compose projects, so one can be changed or removed without touching the rest.</li></ul>
+    <h4>Trade-offs</h4>
+    <ul class="bullets"><li>Home bandwidth and a consumer power supply set the availability ceiling.</li></ul>
+  </section><section class="topo-detail" id="topo-detail-client" data-topo-detail="client" aria-labelledby="topo-detail-client-h">
+    <h3 id="topo-detail-client-h">Admin workstation</h3>
+    <p class="row-meta mono">Node · My laptop</p>
+    <p>Where I operate from. It joins the overlay like any other peer and uses SSH and HTTPS to reach nodes.</p>
+    <h4>Design decisions</h4>
+    <ul class="bullets"><li>The workstation is just another peer on the overlay, subject to the same access policy.</li></ul>
+    <h4>Trade-offs</h4>
+    <ul class="bullets"><li>A lost or compromised device has to be removed from the overlay promptly.</li></ul>
+  </section>
+            <section class="topo-detail" id="topo-detail-ingress" data-topo-detail="ingress" aria-labelledby="topo-detail-ingress-h">
+    <h3 id="topo-detail-ingress-h">Public ingress</h3>
+    <p class="row-meta mono">Connection · Reverse proxy · TLS</p>
+    <p>The narrow, intentional path from the internet to a handful of published services.</p>
+    <h4>Design decisions</h4>
+    <ul class="bullets"><li>Services that do not need to be public are not published.</li></ul>
+    <h4>Trade-offs</h4>
+    <ul class="bullets"><li>Every published service widens the attack surface.</li></ul>
+  </section><section class="topo-detail" id="topo-detail-overlay" data-topo-detail="overlay" aria-labelledby="topo-detail-overlay-h">
+    <h3 id="topo-detail-overlay-h">Private overlay</h3>
+    <p class="row-meta mono">Connection · WireGuard-based mesh · access policy · NFSv4</p>
+    <p>An encrypted mesh between my devices. It carries administration traffic and the storage mounts between the nodes.</p>
+    <h4>Design decisions</h4>
+    <ul class="bullets"><li>Access policy is written as code in a policy file rather than configured by hand in a console.</li><li>Storage and administration traffic travel over the overlay, not the open internet.</li></ul>
+    <h4>Trade-offs</h4>
+    <ul class="bullets"><li>The mesh depends on a coordination service, so I treat it as a dependency, not magic.</li><li>An overlay network is not zero-trust by itself. Device compromise and over-broad policy are still risks.</li></ul>
+  </section><section class="topo-detail" id="topo-detail-admin" data-topo-detail="admin" aria-labelledby="topo-detail-admin-h">
+    <h3 id="topo-detail-admin-h">Operator access</h3>
+    <p class="row-meta mono">Connection · SSH · HTTPS over the overlay</p>
+    <p>How I administer the nodes: SSH and HTTPS dashboards reached through the overlay.</p>
+    <h4>Design decisions</h4>
+    <ul class="bullets"><li>Administration goes through the overlay rather than being exposed publicly.</li></ul>
+    <h4>Trade-offs</h4>
+    <ul class="bullets"><li>Convenient remote administration is also a high-value target, so it gets the strictest controls.</li></ul>
+  </section>
+            <section class="topo-detail" id="topo-detail-observability" data-topo-detail="observability" aria-labelledby="topo-detail-observability-h">
+    <h3 id="topo-detail-observability-h">Observability and operations plane</h3>
+    <p class="row-meta mono">Plane · Metrics · uptime checks · container logs · update tracking · notifications</p>
+    <p>Metrics agents, uptime checks, log viewing, image update tracking and push notifications span both nodes, so I find out about problems before I notice them.</p>
+    <h4>Design decisions</h4>
+    <ul class="bullets"><li>Update-and-verify automation checks container health after an upgrade instead of assuming success.</li></ul>
+    <h4>Trade-offs</h4>
+    <ul class="bullets"><li>Monitoring that runs on the same infrastructure can fail along with it.</li></ul>
+  </section><section class="topo-detail" id="topo-detail-secrets" data-topo-detail="secrets" aria-labelledby="topo-detail-secrets-h">
+    <h3 id="topo-detail-secrets-h">Secrets and automation plane</h3>
+    <p class="row-meta mono">Plane · Encrypted secrets · automation scripts · audit and verify scripts</p>
+    <p>Secrets are stored encrypted and decrypted at deploy time. Shell automation covers updates, verification and routine audits.</p>
+    <h4>Design decisions</h4>
+    <ul class="bullets"><li>Secrets are never committed in plain text.</li><li>Audit scripts are read-only: they report drift rather than change it.</li></ul>
+    <h4>Trade-offs</h4>
+    <ul class="bullets"><li>Automation scripts are code too and need the same review as the services they manage.</li></ul>
+  </section>
+          </div>
+        </details>
+
+        <h2 class="tier-title">What I use it to explore</h2>
+        <ul class="bullets"><li>Distributed infrastructure across a cloud node and a home node</li><li>Container deployment with Docker Compose</li><li>Private overlay networking with Tailscale and WireGuard</li><li>Observability and update tracking</li><li>Network-attached storage over NFSv4</li><li>Encrypted secrets management and automation</li><li>Self-hosted applications</li></ul>
+
+        <h2 class="tier-title">Where the ideas went</h2>
+        <ul class="rows">
+          <li class="row"><div class="row-main"><h3>Infrastructure observability</h3><p>The House Tour grew out of wanting one place to see hosts, containers, the network and security findings together.</p><p><a class="text-link" href="../work/the-house-tour/">Read the case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h3>AI tool permissions</h3><p>MCP Label came from asking what an AI tool can actually do on a machine before you install it.</p><p><a class="text-link" href="../work/mcp-label/">Read the case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h3>Agents and MCP servers</h3><p>I am exploring agent frameworks (Spring AI and Google’s Agent Development Kit) and writing about governed MCP servers. This is exploration, not production experience.</p><p><a class="text-link" href="../writing/">See the writing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li>
+        </ul>
+
+        <p class="callout"><strong>An honest note.</strong> A homelab is not production. It has one operator, no formal security review and no availability commitments. Using a private overlay network reduces exposure, but I do not describe the setup as zero-trust.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <p class="footer-name">Hardik Sethi</p>
+        <p>Senior Software Engineer. Backend, Distributed Systems &amp; Infrastructure.</p>
+        <p class="footer-small">Views are my own and do not represent my employer.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2 class="footer-heading">Explore</h2>
+        <ul>
+          <li><a href="../experience/">Experience</a></li><li><a href="../work/">Work</a></li><li><a href="../open-source/">Open Source</a></li><li><a href="../writing/">Writing</a></li><li><a href="../about/">About</a></li>
+          <li><a href="../lab/">Engineering Lab</a></li><li><a href="../resume/">Resume</a></li><li><a href="../contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Elsewhere">
+        <h2 class="footer-heading">Elsewhere</h2>
+        <ul>
+          <li><a href="https://github.com/hardiksethi22" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/hardiksethi22/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.npmjs.com/package/@mcp-label/cli" target="_blank" rel="noopener noreferrer">npm: @mcp-label/cli<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="mailto:hardiksethi893@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container">
+      <div class="footer-base">
+        <p>Plain HTML, CSS and a little JavaScript. No analytics, cookies or trackers.</p>
+        <p><a href="https://github.com/hardiksethi22/hardiksethi22.github.io" target="_blank" rel="noopener noreferrer">Source<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../assets/js/main.js"></script><script type="module" src="../assets/js/topology.js"></script>
+</body>
+</html>

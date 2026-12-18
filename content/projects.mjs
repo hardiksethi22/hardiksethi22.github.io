@@ -1,0 +1,368 @@
+// Project content. Every capability listed here was checked against the
+// repository or package at the time of writing; see README for the process.
+
+export const projects = {
+  'the-house-tour': {
+    tier: 1,
+    slug: 'the-house-tour',
+    name: 'The House Tour',
+    headline: 'One command center for distributed infrastructure',
+    metaTitle: 'The House Tour: infrastructure command center',
+    metaDescription:
+      'Case study of The House Tour, a self-hosted operations platform for infrastructure observability, network topology and security auditing.',
+    summary:
+      'A self-hosted operations platform that brings infrastructure observability, container management, network topology, security auditing and remote administration into a unified interface.',
+    status: 'Pre-1.0 · single maintainer · MIT',
+    stack: ['TypeScript', 'Node.js', 'React', 'React Flow', 'xterm.js', 'Docker', 'Tailscale', 'SSE', 'WebSocket'],
+    repo: 'https://github.com/hardiksethi22/the-house-tour',
+    demo: 'https://hardiksethi22.github.io/the-house-tour/',
+    docs: {
+      readme: 'https://github.com/hardiksethi22/the-house-tour#readme',
+      architecture: 'https://github.com/hardiksethi22/the-house-tour/blob/main/ARCHITECTURE.md',
+      threatModel: 'https://github.com/hardiksethi22/the-house-tour/blob/main/docs/threat-model.md',
+      performance: 'https://github.com/hardiksethi22/the-house-tour/blob/main/docs/performance.md',
+    },
+    highlights: [
+      'Multi-host telemetry streamed to the browser over Server-Sent Events.',
+      'Tailmesh: a live Tailscale graph with a reachability matrix derived from your ACL policy.',
+      'Read-only security audit with evidence and copyable remediation commands.',
+      'Privacy Mode masks addresses, hostnames and paths so every view is safe to screenshot.',
+      'Per-host failure isolation: an unreachable host degrades only the cards that depend on it.',
+    ],
+    caseStudy: {
+      lead: 'My flagship independent project: a config-driven dashboard I built for a real multi-node homelab and then hardened as a reusable open-source tool.',
+      sections: [
+        {
+          heading: 'The problem',
+          body: 'A multi-host environment spreads its state across many tools: container UIs, host monitors, log viewers, VPN consoles and SSH sessions. Questions that cross those layers, such as whether a service is down because its host is down or because the network path changed, mean switching between tools and correlating by hand.',
+        },
+        {
+          heading: 'Why existing tools were not enough',
+          body: 'Homelab tools tend to cover one layer each: launchers, container managers, host monitors, log viewers. The project’s own README is explicit that it does not replace them. What it adds is the connection between the layers.',
+          items: [
+            'Network-aware: Tailscale is a first-class data source, so you see direct versus relayed connections and what your ACL policy says should be reachable.',
+            'Security posture next to health: findings link to the host and service they affect.',
+            'Administration in context: logs, terminals, files and findings are one click from where a problem shows up.',
+            'One YAML file and no agents: it uses SSH, the Docker API and the Tailscale CLI that already exist, with no telemetry.',
+          ],
+        },
+        {
+          heading: 'Architecture',
+          body: 'One Node.js process serves a React single-page app and a JSON and streaming API. There is no database, message broker or worker process. That keeps it small enough to run beside the services it watches.',
+        },
+        {
+          heading: 'Technology choices',
+          body: 'TypeScript on both sides. The server has seven runtime dependencies (express, ws, ssh2, dockerode, js-yaml, zod and bcryptjs). The client uses React, React Flow for topology graphs, xterm.js for terminals and Tailwind. The container image is a two-stage build on a digest-pinned Node base, runs as a non-root user and has a health check.',
+        },
+        {
+          heading: 'Real-time communication',
+          body: 'Telemetry reaches the browser over Server-Sent Events, which fits one-way streams and reconnects cleanly. WebSockets are used only where the traffic is genuinely bidirectional or high-volume: interactive terminals and log streaming. The server polls hosts only while at least one client is subscribed, and sequence numbers stop a slow poll from overwriting a newer snapshot. If the stream drops, the UI keeps the last data, shows its age and reconnects with backoff.',
+        },
+        {
+          heading: 'Failure isolation',
+          body: 'Each host is collected with its own deadline, so one slow or unreachable machine cannot stall the rest.',
+          items: [
+            'An offline or slow host is marked unavailable with the reason and last-seen time; other hosts are collected normally.',
+            'A failed Docker endpoint falls back to Docker over SSH where configured.',
+            'If the Tailscale CLI or API fails, the policy becomes unknown and the UI says so.',
+            'A failing audit check reports its own error and the run completes.',
+            'A malformed WebSocket frame closes that socket and nothing else.',
+          ],
+        },
+        {
+          heading: 'Security boundaries',
+          body: 'It is an administration tool: anyone who can use it can open SSH sessions as the configured users, so access is treated like SSH access.',
+          items: [
+            'Binds to 127.0.0.1 by default and refuses to run in live mode on another address unless authentication is configured.',
+            'Host and Origin checks, rate-limited logins, strict SSH host-key verification and a strict Content Security Policy.',
+            'File access is confined, with sensitive files refused by default.',
+            'The container runs as non-root on a read-only filesystem, and Docker access goes through a read-only socket proxy.',
+          ],
+        },
+        {
+          heading: 'Privacy considerations',
+          body: 'Privacy Mode is visual redaction for sharing screenshots; it is not an access control. The public demo runs entirely in the browser on simulated data, so nothing it shows is real infrastructure. Every screenshot on this site comes from that demo.',
+        },
+        {
+          heading: 'Trade-offs I made',
+          items: [
+            'SSH-based collection means nothing to install on monitored hosts, at the cost of depending on SSH reachability and per-host timeouts.',
+            'A single process with no database keeps operations simple, but it is a single point of failure by design.',
+            'A single admin role keeps the model simple. Per-user authorization does not exist, and the threat model lists that as an accepted risk.',
+            'The audit is read-only. Remediation is a copyable command, not an automated change.',
+          ],
+        },
+        {
+          heading: 'Engineering lessons',
+          body: 'The project’s own invariants capture what building it reinforced.',
+          items: [
+            'Unknown stays unknown: a missing metric is never shown as 0, and an unknown policy result is never shown as allowed or denied.',
+            'Data from monitored hosts is data, never interpolated into shell commands.',
+            'Document the residual risks. The threat model lists them, including that there has been no independent third-party security review.',
+            'Measure before claiming. In demo mode with up to 25 synthetic hosts, the repository’s benchmarks recorded 80–134 MB server RSS and a p95 of 7 ms or less for the overview endpoint. These numbers exclude the cost of real SSH and Docker collection, which has not been measured.',
+          ],
+        },
+        {
+          heading: 'Documented open items',
+          body: 'These come from the project’s threat model and status notes. They are not implemented.',
+          items: [
+            'Per-user authorization instead of a single admin role.',
+            'Closing the time-of-check/time-of-use gap in remote file reads.',
+            'An independent security review.',
+            'More feedback from real deployments: automated tests use mocks, fixtures and synthetic data.',
+          ],
+        },
+      ],
+    },
+    architecture: {
+      id: 'diagram-house-tour',
+      title: 'High-level architecture (from the repository’s ARCHITECTURE.md)',
+      lanes: [
+        {
+          label: 'Browser',
+          boxes: [
+            { title: 'React single-page app', sub: 'React Flow graphs · xterm.js terminals' },
+            { title: 'Privacy Mode', sub: 'client-side masking' },
+          ],
+        },
+        {
+          label: 'Application server',
+          sub: 'one Node.js process',
+          boxes: [
+            { title: 'Config boundary', sub: 'YAML validated by zod · sanitized before it reaches the browser' },
+            { title: 'Collectors', sub: 'poll only while a client is subscribed' },
+            { title: 'Guards', sub: 'auth · Host and Origin checks · rate limits' },
+            { title: 'Infrastructure adapters', sub: 'SSH · Docker · Tailscale · HTTP probes' },
+          ],
+        },
+        {
+          label: 'Your infrastructure',
+          boxes: [
+            { title: 'Hosts', sub: 'over SSH' },
+            { title: 'Containers', sub: 'Docker API via read-only socket proxy' },
+            { title: 'Tailnet', sub: 'Tailscale CLI or API' },
+            { title: 'Services', sub: 'health endpoints' },
+          ],
+        },
+      ],
+      links: ['JSON API · SSE telemetry · WebSocket terminals and logs', 'SSH · Docker API · Tailscale · HTTP'],
+      note: 'In demo mode the same interface runs on synthetic data and opens no connections. The public demo is a static build that simulates the server in the browser.',
+    },
+    screenshots: [
+      { file: 'overview', title: 'Infrastructure overview', caption: 'Cluster health, per-host CPU, memory and disk, and a triage bar of what needs attention.' },
+      { file: 'tailmesh', title: 'Tailmesh', caption: 'A Tailscale graph with direct and relayed paths, subnet routers and ACL-derived reachability.' },
+      { file: 'audit', title: 'Security Audit', caption: 'Read-only posture checks with evidence, severity and remediation guidance.' },
+      { file: 'host-details', title: 'Host details', caption: 'A slide-over with status, load, memory, thermals, health checks and mounted storage.' },
+      { file: 'privacy', title: 'Privacy Mode', caption: 'The overview with identifying names and addresses masked, ready to share.' },
+      { file: 'apps', title: 'Apps', caption: 'Services by category with five-state health checks and update tracking.' },
+      { file: 'flows', title: 'Flows', caption: 'Interactive diagrams of how stacks fit together.' },
+      { file: 'servers', title: 'Servers and disks', caption: 'Per-host hardware, disk and mount health.' },
+    ],
+    screenshotNote: 'All screenshots come from the built-in demo mode and use synthetic data. A container-details capture is not included.',
+  },
+
+  'mcp-label': {
+    tier: 1,
+    slug: 'mcp-label',
+    name: 'MCP Label',
+    headline: 'Making AI tool permissions understandable',
+    metaDescription:
+      'Case study of MCP Label, a local-first CLI that statically analyzes Model Context Protocol configs and explains likely permissions and install risks.',
+    summary:
+      'A local-first tool that analyzes Model Context Protocol server configurations and communicates likely permissions, installation risks and security considerations in a readable format.',
+    status: 'Early (0.x) · MIT · published on npm',
+    stack: ['TypeScript', 'Node.js', 'npm', 'Model Context Protocol', 'Policy as code', 'GitHub Actions'],
+    repo: 'https://github.com/hardiksethi22/mcp-label',
+    npm: 'https://www.npmjs.com/package/@mcp-label/cli',
+    highlights: [
+      'Static analysis of MCP configs for filesystem, shell, credential, cloud and browser-style capabilities.',
+      'Install-risk checks such as unpinned packages, mutable Docker tags and privileged containers.',
+      'Policy as code, with exit codes for use in CI.',
+      'Terminal, JSON, Markdown and SVG exports.',
+      'Local-first: configs are not sent anywhere, there is no telemetry and secret values are not printed.',
+    ],
+    caseStudy: {
+      lead: 'A developer security tool for AI governance: it makes the access boundaries of AI tool integrations readable before you install them.',
+      sections: [
+        {
+          heading: 'The engineering problem',
+          body: 'AI integrations can connect models to files, repositories, databases, browsers, SaaS tools and cloud accounts. That power is useful, but the access boundaries and installation risks are not always obvious. Looking at an MCP config, it is hard to tell which files a server can touch, whether it can write or delete, whether it receives credentials, whether it can run shell commands, or whether an image or package is unpinned.',
+        },
+        {
+          heading: 'How the tool helps',
+          body: 'MCP Label reads the configuration and turns it into a label: a capability and risk summary, per-server findings, and concrete recommendations such as pinning versions, narrowing filesystem scope or using read-only credentials. The framing is a nutrition label for AI tools.',
+        },
+        {
+          heading: 'Capabilities',
+          items: [
+            'Static analysis of configuration, with a permission ontology and scoring.',
+            'Install-risk detection: unpinned npx packages, mutable Docker tags, privileged containers, host networking, broad mounts and secrets passed through environment variables.',
+            'Policy as code: deny rules and requirements in YAML, checked with a policy command that sets the exit code.',
+            'Hardening suggestions, config diffs and an init command to scaffold a policy.',
+            'Exports to JSON, Markdown, SVG and terminal output.',
+            'A GitHub Action package for CI use.',
+            'Opt-in runtime inspection, kept separate from the default static path.',
+          ],
+        },
+        {
+          heading: 'Design decisions',
+          items: [
+            'Local-first by default: it does not execute MCP servers, send configs anywhere or collect telemetry.',
+            'Environment values are redacted; only variable names are reported.',
+            'The label separates capability impact from effective risk and publisher trust, so “can do a lot” is not conflated with “is malicious”.',
+            'Runtime inspection is opt-in because it can start servers.',
+          ],
+        },
+        {
+          heading: 'Limitations',
+          items: [
+            'Static analysis does not prove that an MCP server is safe or unsafe. It is a heuristic review aid.',
+            'A high-impact result is not evidence of malice, and a clean result is not evidence of safety.',
+            'Static analysis cannot verify the contents of a local script a server launches.',
+            'The web viewer and VS Code extension are listed as future work in the repository. There is no IDE integration today.',
+            'There is no adoption data to report. I do not claim downloads, users or enterprise deployments.',
+          ],
+        },
+      ],
+    },
+    architecture: {
+      id: 'diagram-mcp-label',
+      title: 'Architecture overview (packages in the repository)',
+      lanes: [
+        {
+          label: 'Inputs',
+          boxes: [
+            { title: 'MCP config', sub: 'JSON from your client or a path you give' },
+            { title: 'Policy file', sub: 'optional YAML' },
+          ],
+        },
+        {
+          label: 'Analysis',
+          sub: '@mcp-label/core · @mcp-label/rules',
+          boxes: [
+            { title: 'Parse and normalize', sub: 'servers, commands, args, env names' },
+            { title: 'Infer capabilities', sub: 'permission ontology' },
+            { title: 'Apply rule packs', sub: 'base · OWASP · enterprise' },
+            { title: 'Score', sub: 'impact · risk · hardening · trust' },
+          ],
+        },
+        {
+          label: 'Outputs',
+          sub: '@mcp-label/cli',
+          boxes: [
+            { title: 'Terminal label', sub: 'human-readable' },
+            { title: 'JSON · Markdown · SVG', sub: 'machine-readable and shareable' },
+            { title: 'Policy exit code', sub: 'fail a CI job on deny' },
+          ],
+        },
+      ],
+      links: ['read locally', 'render and export'],
+      note: 'An opt-in inspector package can start servers to observe them at runtime. It is separate from this default static path.',
+    },
+    command: 'npx @mcp-label/cli scan --no-discover --config ./risky.mcp.json',
+    commandNote:
+      'Run against examples/risky.mcp.json from the repository, a deliberately risky synthetic config with four servers. It exited with status 0 on 4 servers. The output below is an excerpt of the real output, with the middle trimmed.',
+    output: `MCP Safety Label
+Config: ./risky.mcp.json
+Servers: 4
+
+  Capability impact:  Critical
+  Effective risk:     Critical
+  Hardening grade:    D
+  Publisher trust:    Unknown
+  Install hygiene:    F
+  Config hardening:   C
+  Static confidence:  Medium
+  Static analysis only: yes
+
+shell-runner
+  Capability: Critical  Risk: Critical  Hardening: A  Trust: Unknown
+
+  Permissions:
+    CRITICAL  shell.execute               Shell command detected: bash
+
+  Install risks:
+    MEDIUM    local-script              The MCP server runs a local script. Static config analysis cannot verify the script contents.
+
+risky-docker
+  Capability: High  Risk: Critical  Hardening: D  Trust: Unknown
+  Install risks:
+    CRITICAL  docker-privileged         The Docker container runs in privileged mode with full host access.
+    HIGH      docker-host-network       The Docker container shares the host network stack.
+    HIGH      docker-broad-mount        A broad host path is mounted into the container.
+  ...
+
+mcp-label is a heuristic analyzer. It does not prove safety. High impact ≠ malicious. Use it as a review aid.`,
+    report: `| Server | Impact | Risk | Hardening | Trust | Main concerns |
+|---|:---:|:---:|:---:|:---:|---|
+| github | High | High | C | High | secrets.env, repo.write, docker-secret-env, repo.read |
+| filesystem | High | High | C | High | filesystem.read, filesystem.write, npx-unpinned |
+| shell-runner | Critical | Critical | A | Unknown | shell.execute, local-script |
+| risky-docker | High | Critical | D | Unknown | docker-privileged, secrets.env, filesystem.write, cloud.write |`,
+    reportNote: 'Summary table from the Markdown export of the same scan, generated with the export command.',
+  },
+
+  tagtrail: {
+    tier: 3,
+    slug: 'tagtrail',
+    name: 'TagTrail',
+    headline: 'A privacy-conscious macOS app for a personal sighting timeline',
+    summary:
+      'A native macOS 14+ app that records sightings reported for your own authorized trackers into a local timeline, built to explore native application development, local persistence and privacy-conscious data handling.',
+    stack: ['Swift', 'SwiftUI', 'MapKit', 'SQLite', 'Keychain', 'Python worker'],
+    repo: 'https://github.com/hardiksethi22/tagtrail',
+    site: 'https://hardiksethi22.github.io/tagtrail/',
+    facts: [
+      'Three-column SwiftUI workspace with MapKit breadcrumb trails, time-window filters and a demo workspace with synthetic data.',
+      'Evidence-preserving SQLite history in the user’s Application Support folder with owner-only permissions; unknown timestamps are never fabricated.',
+      'Credentials live in the macOS Keychain and reach an isolated Python worker over stdin rather than via files.',
+      'A shared 60-second cooldown limits polling. Sightings are deduplicated using a SHA-256 identity.',
+    ],
+    note: 'Public releases are ad-hoc signed, not notarized. The repository currently has no license file and vendors GPLv3 upstream code. No tracker identifiers or location history are shown here.',
+    category: 'macOS',
+  },
+
+  'storage-compass': {
+    tier: 3,
+    slug: 'storage-compass',
+    name: 'Storage Compass',
+    headline: 'A local-first, read-only macOS storage analyzer',
+    summary:
+      'A private macOS storage diagnostics app focused on read-only analysis, storage growth insights and a native experience.',
+    stack: ['Swift 6', 'SwiftUI', 'Swift Package Manager', 'SQLite'],
+    private: true,
+    facts: [
+      'Strictly read-only filesystem scanning with baseline comparisons and growth trends.',
+      'Built as a pure Swift package with an automated test suite and a benchmark tool.',
+    ],
+    note: 'The source code is private and there is no public link. Details are self-reported, including an automated suite of roughly 80 tests.',
+    category: 'macOS',
+  },
+
+  'ai-photo-selector': {
+    tier: 3,
+    slug: 'ai-photo-selector',
+    name: 'AI Photo Selector',
+    headline: 'Resumable AI-assisted photo selection',
+    summary:
+      'A practical automation project that scores large photo collections with Gemini and picks the best images per category, entirely inside Google Workspace.',
+    stack: ['Google Apps Script', 'Google Drive', 'Google Sheets', 'Gemini', 'JavaScript'],
+    repo: 'https://github.com/hardiksethi22/ai-photo-selector',
+    facts: [
+      'Reads photos from Google Drive and scores them with Gemini in batches.',
+      'Checkpoints every score to a Google Sheet, so a run can be paused and resumed exactly where it stopped.',
+      'Handles the 6-minute Apps Script execution limit by saving progress and continuing from a time-based trigger.',
+      'Retries transient API errors with exponential backoff and throttles requests to respect rate limits.',
+      'Selects the top images per category from configurable quotas.',
+    ],
+    note: 'Public demonstrations should use synthetic or approved photographs.',
+    category: 'Automation',
+  },
+};
+
+export const tierLabels = {
+  1: 'Flagship engineering work',
+  2: 'Open-source collaboration',
+  3: 'Independent engineering experiments',
+  4: 'Engineering lab',
+};

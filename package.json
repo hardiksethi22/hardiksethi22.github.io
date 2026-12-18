@@ -1,0 +1,30 @@
+{
+  "name": "hardiksethi22.github.io",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Static engineering portfolio for Hardik Sethi. Zero runtime dependencies; dev tooling only.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:pdf": "node scripts/build.mjs && node scripts/resume-pdf.mjs",
+    "check:build": "node scripts/check-build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "lint:html": "html-validate index.html 404.html \"experience/**/*.html\" \"work/**/*.html\" \"open-source/**/*.html\" \"lab/**/*.html\" \"writing/**/*.html\" \"about/**/*.html\" \"resume/**/*.html\" \"contact/**/*.html\"",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:links": "node scripts/check-links.mjs",
+    "test:privacy": "node scripts/privacy-scan.mjs",
+    "test": "npm run build && npm run test:unit && npm run test:privacy && npm run test:links && npm run lint:html && npm run test:e2e",
+    "audit:lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "chrome-launcher": "^1.2.3",
+    "html-validate": "^11.29.0",
+    "lighthouse": "^13.9.0"
+  }
+}
