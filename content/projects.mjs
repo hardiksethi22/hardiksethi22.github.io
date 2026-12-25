@@ -11,7 +11,7 @@ export const projects = {
     metaDescription:
       'Case study of The House Tour, a self-hosted operations platform for infrastructure observability, network topology and security auditing.',
     summary:
-      'A self-hosted operations platform that brings infrastructure observability, container management, network topology, security auditing and remote administration into a unified interface.',
+      'Agentless, YAML-configured ops console (single Node.js process, no database) that streams SSH and Docker telemetry over SSE with per-host failure isolation, builds a Tailscale ACL reachability graph, and runs read-only security audits with Privacy Mode redaction.',
     status: 'Pre-1.0 · single maintainer · MIT',
     stack: ['TypeScript', 'Node.js', 'React', 'React Flow', 'xterm.js', 'Docker', 'Tailscale', 'SSE', 'WebSocket'],
     repo: 'https://github.com/hardiksethi22/the-house-tour',

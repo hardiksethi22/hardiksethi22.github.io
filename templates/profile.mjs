@@ -100,7 +100,7 @@ export function aboutPage() {
 export function resumePage() {
   const y = yearsOfExperience();
   const production = skillGroups.map((g) => ({ title: g.title, items: g.items.production ?? [] })).filter((g) => g.items.length);
-  const other = skillGroups.flatMap((g) => [...(g.items.opensource ?? []), ...(g.items.personal ?? [])]);
+  const other = ['TypeScript', 'Node.js', 'React', 'React Native', 'Swift and SwiftUI'];
   const courses = credentialGroups.find((g) => g.id === 'courses').items.filter((c) => c.resume);
   const oca = credentialGroups.find((g) => g.id === 'professional').items[0];
   const ht = projects['the-house-tour'];
@@ -136,7 +136,7 @@ export function resumePage() {
           </header>
 
           <section aria-labelledby="r-summary"><h3 id="r-summary">Summary</h3>
-            <p>Senior Software Engineer with ${yearsSpan()} years of experience building distributed backend systems for high-stakes domains, including enterprise identity, cybersecurity and real-time payments. Led provisioning work for an identity platform covering 300K+ enterprise identities across 8+ downstream systems and built a detection service processing 100K+ security events a day. Lead a team of ${leadership.teamSize} engineers and have mentored about ${leadership.mentored} engineers. Experienced in Java, Spring Boot, Kafka and Temporal, designing durable workflows and operating production systems. Builds open-source developer tools and contributes to upstream projects.</p>
+            <p>Senior Software Engineer with ${yearsSpan()} years building distributed backend systems for enterprise identity, cybersecurity and real-time payments using Java, Spring Boot, Kafka and Temporal. Leads production-facing teams, designs durable workflows and builds open-source tooling.</p>
           </section>
 
           <section aria-labelledby="r-exp"><h3 id="r-exp">Experience</h3>

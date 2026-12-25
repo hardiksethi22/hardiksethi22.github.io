@@ -71,7 +71,7 @@ export const skillGroups = [
       { label: 'The House Tour', href: '/work/the-house-tour/' },
     ],
     items: {
-      production: ['Grafana', 'Micrometer', 'Prometheus', 'JUnit', 'WireMock', 'Production troubleshooting', 'Workflow resilience'],
+      production: ['Grafana', 'Micrometer', 'Prometheus', 'JUnit', 'WireMock', 'Production troubleshooting'],
       personal: ['Real-time telemetry and failure isolation'],
     },
   },
@@ -87,7 +87,7 @@ export const skillGroups = [
     items: {
       production: ['Model Context Protocol (internal developer tooling)'],
       opensource: ['TypeScript', 'React Native'],
-      personal: ['React', 'Swift and SwiftUI', 'Developer automation'],
+      personal: ['React', 'Swift and SwiftUI'],
       exploring: ['AI agent frameworks (Spring AI, Google ADK)'],
     },
   },

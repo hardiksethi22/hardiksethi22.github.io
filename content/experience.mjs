@@ -12,6 +12,7 @@ export const experience = [
     end: 'Present',
     location: 'India',
     domain: 'Enterprise identity, access governance and cybersecurity',
+    resumeResponsibilities: 0,
     summary:
       'I work on the identity lifecycle platform that provisions and removes access across a large enterprise, and on the services that detect and remediate risky access.',
     responsibilities: [
@@ -27,10 +28,26 @@ export const experience = [
       'Security remediation needs trustworthy detection and a clear record of what was done and why.',
     ],
     achievements: [
-      { text: 'Led provisioning work for a platform covering 300K+ enterprise identities across 8+ downstream systems, at a peak of roughly 100 operations per second.', basis: 'self-reported' },
-      { text: `Lead a team of ${leadership.teamSize} engineers and have mentored about ${leadership.mentored} engineers.`, basis: 'self-reported' },
-      { text: 'Built a rogue-access detection and remediation service processing 100K+ events a day.', basis: 'self-reported' },
-      { text: 'Built daily reporting for segregation-of-duties and sensitive-access risk to support audit readiness.', basis: 'self-reported' },
+      {
+        text: 'Led provisioning work for a platform covering 300K+ enterprise identities across 8+ downstream systems, at a peak of roughly 100 operations per second.',
+        resumeText: 'Led provisioning architecture and durable Temporal and Kafka workflows for an identity platform covering 300K+ enterprise identities across 8+ downstream systems, at a peak of roughly 100 operations per second, with retry handling, failure visibility and auditable outcomes.',
+        basis: 'self-reported',
+      },
+      {
+        text: `Lead a team of ${leadership.teamSize} engineers and have mentored about ${leadership.mentored} engineers.`,
+        resumeText: `Lead a team of ${leadership.teamSize} engineers and have mentored about ${leadership.mentored} engineers, owning architecture and code reviews for the identity management engine.`,
+        basis: 'self-reported',
+      },
+      {
+        text: 'Built a rogue-access detection and remediation service processing 100K+ events a day.',
+        resumeText: 'Built Java and Spring Boot rogue-access detection and remediation services processing 100K+ security events a day, keeping traceable records of each remediation.',
+        basis: 'self-reported',
+      },
+      {
+        text: 'Built daily reporting for segregation-of-duties and sensitive-access risk to support audit readiness.',
+        resumeText: 'Built daily segregation-of-duties and sensitive-access risk reporting delivering recurring, reviewable evidence for audit readiness.',
+        basis: 'self-reported',
+      },
       { text: 'Security Ninja: embedded product-security champion on my team (internal program), taking part in STRIDE threat modelling for the team’s services.', basis: 'self-reported' },
     ],
     stack: ['Java', 'Spring Boot', 'Temporal', 'Kafka', 'PostgreSQL', 'Oracle', 'REST', 'Docker', 'Kubernetes'],
