@@ -52,7 +52,7 @@ export const heroFacts = [
   { label: 'Focus', value: 'Backend · Distributed systems · Reliability' },
   { label: 'Applied in', value: 'Identity & access · Cybersecurity · Real-time payments' },
   { label: 'Core stack', value: 'Java · Spring Boot · Kafka · Temporal' },
-  { label: 'Independent', value: 'The House Tour · MCP Label' },
+  { label: 'Independent', value: 'Porchlight · MCP Label' },
   { label: 'Open source', value: 'Vega · SCIM Gateway' },
 ];
 

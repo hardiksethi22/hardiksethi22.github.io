@@ -4,7 +4,7 @@
 export const lab = {
   headline: 'My engineering lab: where infrastructure ideas become working systems',
   intro:
-    'My homelab is a practical environment for experimenting with distributed infrastructure, secure networking, observability, storage and operational reliability. I run real workloads on it, which keeps the experiments honest, and it is where ideas like The House Tour started.',
+    'My homelab is a practical environment for experimenting with distributed infrastructure, secure networking, observability, storage and operational reliability. I run real workloads on it, which keeps the experiments honest, and it is where ideas like Porchlight started.',
   topics: [
     'Distributed infrastructure across a cloud node and a home node',
     'Container deployment with Docker Compose',
@@ -38,7 +38,7 @@ export const topology = {
       title: 'Cloud edge node',
       tag: 'Always on',
       meta: 'ARM64 cloud virtual machine on Oracle Cloud · Linux · Docker Compose',
-      description: 'A small always-on server that fronts anything public, hosts the observability hub and runs The House Tour.',
+      description: 'A small always-on server that fronts anything public, hosts the observability hub and runs Porchlight.',
       decisions: [
         'A reverse proxy fronts the few published services.',
         'Docker access for dashboards goes through a read-only socket proxy instead of mounting the socket directly.',
@@ -131,8 +131,8 @@ export const topology = {
 export const labExperiments = [
   {
     title: 'Infrastructure observability',
-    text: 'The House Tour grew out of wanting one place to see hosts, containers, the network and security findings together.',
-    href: '/work/the-house-tour/',
+    text: 'Porchlight grew out of wanting one place to see hosts, containers, the network and security findings together.',
+    href: '/work/porchlight/',
     cta: 'Read the case study',
   },
   {

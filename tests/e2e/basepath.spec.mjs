@@ -40,7 +40,7 @@ test.describe('served under a sub-path', () => {
   }
 
   test('navigation, wordmark and the command palette stay inside the prefix', async ({ page }) => {
-    await page.goto('/preview/work/the-house-tour/', { waitUntil: 'networkidle' });
+    await page.goto('/preview/work/porchlight/', { waitUntil: 'networkidle' });
     await page.getByRole('link', { name: /^Writing$/ }).first().click();
     await expect(page).toHaveURL(/\/preview\/writing\/$/);
     await page.getByRole('link', { name: /Hardik Sethi, home/ }).click();

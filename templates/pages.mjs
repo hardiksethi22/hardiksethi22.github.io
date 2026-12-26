@@ -96,13 +96,13 @@ export function experiencePage() {
 /* ---------- Work ---------- */
 
 export function workPage() {
-  const ht = projects['the-house-tour'];
+  const ht = projects['porchlight'];
   const ml = projects['mcp-label'];
   const independents = ['tagtrail', 'storage-compass', 'ai-photo-selector'].map((k) => projects[k]);
   return {
     path: '/work/',
     title: 'Selected work',
-    description: 'Independent engineering projects by Hardik Sethi: The House Tour, MCP Label, TagTrail, Storage Compass and AI Photo Selector.',
+    description: 'Independent engineering projects by Hardik Sethi: Porchlight, MCP Label, TagTrail, Storage Compass and AI Photo Selector.',
     body: html`${pageHead({
       eyebrow: 'Selected work',
       title: 'Projects I built, and what I learned building them',
@@ -180,8 +180,8 @@ function gallery(p) {
     <ul class="gallery">
       ${p.screenshots.map(
         (shot) => html`<li>
-          <a href="/assets/img/the-house-tour/${shot.file}.webp" data-gallery data-title="${shot.title}" data-caption="${shot.caption}">
-            <img src="/assets/img/the-house-tour/${shot.file}.webp" width="1440" height="900" loading="lazy" decoding="async"
+          <a href="/assets/img/porchlight/${shot.file}.webp" data-gallery data-title="${shot.title}" data-caption="${shot.caption}">
+            <img src="/assets/img/porchlight/${shot.file}.webp" width="1440" height="900" loading="lazy" decoding="async"
               alt="${shot.title}: ${shot.caption} Synthetic demo data.">
           </a>
           <p class="gallery-caption"><strong>${shot.title}.</strong> ${shot.caption}</p>
@@ -191,7 +191,7 @@ function gallery(p) {
   </section>`;
 }
 
-function houseTourBlocks(p) {
+function porchlightBlocks(p) {
   const blocks = [];
   for (const s of p.caseStudy.sections) {
     const id = slugify(s.heading);
@@ -259,16 +259,16 @@ function mcpLabBlocks(p) {
 
 export function caseStudyPage(slug) {
   const p = projects[slug];
-  const blocks = slug === 'the-house-tour' ? houseTourBlocks(p) : mcpLabBlocks(p);
+  const blocks = slug === 'porchlight' ? porchlightBlocks(p) : mcpLabBlocks(p);
   const actions =
-    slug === 'the-house-tour'
+    slug === 'porchlight'
       ? html`${ext(p.demo, ['Live demo ', icon('external', { size: 16 })], { className: 'btn btn-primary' })}${ext(p.repo, [icon('github'), 'GitHub'], { className: 'btn btn-outline' })}`
       : html`${ext(p.npm, [icon('package'), 'npm'], { className: 'btn btn-primary' })}${ext(p.repo, [icon('github'), 'GitHub'], { className: 'btn btn-outline' })}`;
   return {
     path: `/work/${slug}/`,
     title: p.metaTitle ?? `${p.name}: ${p.headline}`,
     description: p.metaDescription ?? p.summary,
-    modules: slug === 'the-house-tour' ? ['/assets/js/gallery.js'] : [],
+    modules: slug === 'porchlight' ? ['/assets/js/gallery.js'] : [],
     jsonld: {
       '@context': 'https://schema.org',
       '@type': 'SoftwareSourceCode',
@@ -289,8 +289,8 @@ export function caseStudyPage(slug) {
         <div class="cta-row">${actions}</div>
       </div>
     </section>
-    ${slug === 'the-house-tour'
-      ? html`<div class="container"><figure class="hero-shot"><img src="/assets/img/the-house-tour/overview.webp" width="1440" height="900" fetchpriority="high" decoding="async" alt="The House Tour overview with three hosts, resource gauges and a health summary. Synthetic demo data."><figcaption>Overview from the public demo. All data is synthetic.</figcaption></figure></div>`
+    ${slug === 'porchlight'
+      ? html`<div class="container"><figure class="hero-shot"><img src="/assets/img/porchlight/overview.webp" width="1440" height="900" fetchpriority="high" decoding="async" alt="Porchlight overview with three hosts, resource gauges and a health summary. Synthetic demo data."><figcaption>Overview from the public demo. All data is synthetic.</figcaption></figure></div>`
       : ''}
     <section class="section section-flush">
       <div class="container cs-layout">

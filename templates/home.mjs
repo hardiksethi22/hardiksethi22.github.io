@@ -92,7 +92,7 @@ function experienceSummary() {
 }
 
 function spotlight() {
-  const ht = projects['the-house-tour'];
+  const ht = projects['porchlight'];
   const ml = projects['mcp-label'];
   const excerpt = ml.output.split('\n').slice(0, 11).join('\n');
   return html`<section class="section" id="spotlight" aria-labelledby="spotlight-title">
@@ -119,8 +119,8 @@ function spotlight() {
           </div>
         </div>
         <figure class="feature-media">
-          <img src="/assets/img/the-house-tour/overview.webp" width="1440" height="900" loading="lazy" decoding="async"
-            alt="The House Tour overview showing three hosts with CPU, memory and disk gauges, a service health summary and a cluster attention bar. All data is synthetic.">
+          <img src="/assets/img/porchlight/overview.webp" width="1440" height="900" loading="lazy" decoding="async"
+            alt="Porchlight overview showing three hosts with CPU, memory and disk gauges, a service health summary and a cluster attention bar. All data is synthetic.">
           <figcaption>Infrastructure overview from the demo, using synthetic data.</figcaption>
         </figure>
       </article>

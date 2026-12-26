@@ -24,7 +24,7 @@ export function collectPages() {
     homePage(),
     experiencePage(),
     workPage(),
-    caseStudyPage('the-house-tour'),
+    caseStudyPage('porchlight'),
     caseStudyPage('mcp-label'),
     openSourcePage(),
     labPage(),
@@ -60,7 +60,7 @@ export function searchIndex() {
   add('Experience', 'Identity lifecycle case study (Target)', '/experience/#target', 'Engineering reliable identity lifecycle systems at enterprise scale', 'temporal kafka provisioning iam');
   add('Experience', 'Payments case study (ACI Worldwide)', '/experience/#aci', 'Building and operating real-time payment infrastructure', 'iso 20022 zelle gateway');
 
-  for (const key of ['the-house-tour', 'mcp-label']) {
+  for (const key of ['porchlight', 'mcp-label']) {
     const p = projects[key];
     add('Work', p.name, `/work/${p.slug}/`, p.headline, p.stack.join(' '));
   }
@@ -79,7 +79,7 @@ export function searchIndex() {
   add('Links', 'GitHub profile', site.links.github, 'github.com/hardiksethi22', 'code repositories', true);
   add('Links', 'LinkedIn profile', site.links.linkedin, 'linkedin.com/in/hardiksethi22', 'social', true);
   add('Links', 'npm: @mcp-label/cli', site.links.npmMcpLabel, 'Published package', 'package', true);
-  add('Links', 'The House Tour live demo', projects['the-house-tour'].demo, 'Interactive demo, synthetic data', 'demo', true);
+  add('Links', 'Porchlight live demo', projects['porchlight'].demo, 'Interactive demo, synthetic data', 'demo', true);
   return entries;
 }
 

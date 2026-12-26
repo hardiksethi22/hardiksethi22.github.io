@@ -40,7 +40,7 @@ Avoid generic labels (passionate, enthusiast, ninja, wizard, aspiring) and avoid
 
 ## Information architecture
 
-Home, Experience, Work (with The House Tour and MCP Label case studies), Open Source, Writing, About, Engineering Lab, Résumé, Contact. Primary navigation shows Experience, Work, Open Source, Writing, About; Lab, Résumé and Contact sit in the footer and the command palette. Every page is a static file with a stable URL, so it works on GitHub Pages without routing.
+Home, Experience, Work (with Porchlight and MCP Label case studies), Open Source, Writing, About, Engineering Lab, Résumé, Contact. Primary navigation shows Experience, Work, Open Source, Writing, About; Lab, Résumé and Contact sit in the footer and the command palette. Every page is a static file with a stable URL, so it works on GitHub Pages without routing.
 
 ## Voice
 

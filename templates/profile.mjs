@@ -103,7 +103,7 @@ export function resumePage() {
   const other = ['TypeScript', 'Node.js', 'React', 'React Native', 'Swift and SwiftUI'];
   const courses = credentialGroups.find((g) => g.id === 'courses').items.filter((c) => c.resume);
   const oca = credentialGroups.find((g) => g.id === 'professional').items[0];
-  const ht = projects['the-house-tour'];
+  const ht = projects['porchlight'];
   const ml = projects['mcp-label'];
   return {
     path: '/resume/',
@@ -243,7 +243,7 @@ export function contactPage() {
         <h2 class="tier-title">Other good reasons to write</h2>
         ${bulletList([
           'Backend, distributed systems or platform engineering, in any domain.',
-          'Open-source collaboration, including Vega, SCIM Gateway, The House Tour and MCP Label.',
+          'Open-source collaboration, including Vega, SCIM Gateway, Porchlight and MCP Label.',
           'Questions about a project, a case study or an article.',
           'Engineering collaboration with teams anywhere in the world.',
         ])}

@@ -84,7 +84,7 @@ test('the site works with JavaScript disabled', async ({ browser }) => {
   await page.goto('/lab/');
   await expect(page.locator('details.topo-text')).toHaveAttribute('open', '');
   await expect(page.locator('[data-topo-detail]').first()).toBeVisible();
-  await page.goto('/work/the-house-tour/');
+  await page.goto('/work/porchlight/');
   await expect(page.locator('a[data-gallery]').first()).toHaveAttribute('href', /\.webp$/);
   await context.close();
 });

@@ -33,12 +33,12 @@ test.describe('command palette', () => {
     await page.goto('/');
     await page.keyboard.press(OPEN);
     const input = page.getByRole('combobox', { name: 'Search the site' });
-    await input.fill('house tour');
+    await input.fill('porchlight');
     const options = page.getByRole('option');
-    await expect(options.first()).toContainText('The House Tour');
+    await expect(options.first()).toContainText('Porchlight');
     await expect(input).toHaveAttribute('aria-activedescendant', /palette-opt-0/);
     await input.press('Enter');
-    await expect(page).toHaveURL(/\/work\/the-house-tour\/$/);
+    await expect(page).toHaveURL(/\/work\/porchlight\/$/);
   });
 
   test('arrow keys move the active option and wrap around', async ({ page }) => {

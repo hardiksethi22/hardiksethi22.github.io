@@ -2,25 +2,25 @@
 // repository or package at the time of writing; see README for the process.
 
 export const projects = {
-  'the-house-tour': {
+  'porchlight': {
     tier: 1,
-    slug: 'the-house-tour',
-    name: 'The House Tour',
+    slug: 'porchlight',
+    name: 'Porchlight',
     headline: 'One command center for distributed infrastructure',
-    metaTitle: 'The House Tour: infrastructure command center',
+    metaTitle: 'Porchlight: infrastructure command center',
     metaDescription:
-      'Case study of The House Tour, a self-hosted operations platform for infrastructure observability, network topology and security auditing.',
+      'Case study of Porchlight, a self-hosted operations platform for infrastructure observability, network topology and security auditing.',
     summary:
       'Agentless, YAML-configured ops console (single Node.js process, no database) that streams SSH and Docker telemetry over SSE with per-host failure isolation, builds a Tailscale ACL reachability graph, and runs read-only security audits with Privacy Mode redaction.',
     status: 'Pre-1.0 · single maintainer · MIT',
     stack: ['TypeScript', 'Node.js', 'React', 'React Flow', 'xterm.js', 'Docker', 'Tailscale', 'SSE', 'WebSocket'],
-    repo: 'https://github.com/hardiksethi22/the-house-tour',
-    demo: 'https://hardiksethi22.github.io/the-house-tour/',
+    repo: 'https://github.com/hardiksethi22/porchlight',
+    demo: 'https://hardiksethi22.github.io/porchlight/',
     docs: {
-      readme: 'https://github.com/hardiksethi22/the-house-tour#readme',
-      architecture: 'https://github.com/hardiksethi22/the-house-tour/blob/main/ARCHITECTURE.md',
-      threatModel: 'https://github.com/hardiksethi22/the-house-tour/blob/main/docs/threat-model.md',
-      performance: 'https://github.com/hardiksethi22/the-house-tour/blob/main/docs/performance.md',
+      readme: 'https://github.com/hardiksethi22/porchlight#readme',
+      architecture: 'https://github.com/hardiksethi22/porchlight/blob/main/ARCHITECTURE.md',
+      threatModel: 'https://github.com/hardiksethi22/porchlight/blob/main/docs/threat-model.md',
+      performance: 'https://github.com/hardiksethi22/porchlight/blob/main/docs/performance.md',
     },
     highlights: [
       'Multi-host telemetry streamed to the browser over Server-Sent Events.',
@@ -115,7 +115,7 @@ export const projects = {
       ],
     },
     architecture: {
-      id: 'diagram-house-tour',
+      id: 'diagram-porchlight',
       title: 'High-level architecture (from the repository’s ARCHITECTURE.md)',
       lanes: [
         {

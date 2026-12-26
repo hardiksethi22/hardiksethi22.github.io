@@ -20,7 +20,7 @@ export const skillGroups = [
     ],
     items: {
       production: ['Java 8, 11, 17 and 21', 'Spring Boot', 'Hibernate/JPA', 'REST APIs', 'GraphQL', 'Microservices', 'Temporal', 'Kafka', 'Event-driven architecture', 'Redis'],
-      personal: ['TypeScript and Node.js (The House Tour, MCP Label)'],
+      personal: ['TypeScript and Node.js (Porchlight, MCP Label)'],
       exploring: ['Spring AI', 'Kotlin'],
     },
   },
@@ -40,7 +40,7 @@ export const skillGroups = [
     outcome: 'Reproducible deployment and an environment that is safe to experiment in.',
     proof: [
       { label: 'Engineering lab', href: '/lab/' },
-      { label: 'The House Tour', href: '/work/the-house-tour/' },
+      { label: 'Porchlight', href: '/work/porchlight/' },
     ],
     items: {
       production: ['Docker', 'Kubernetes', 'GCP and GKE', 'CI/CD', 'Git'],
@@ -68,7 +68,7 @@ export const skillGroups = [
     outcome: 'Systems that show what they are doing and fail in ways operators can understand.',
     proof: [
       { label: 'Identity case study', href: '/experience/#target' },
-      { label: 'The House Tour', href: '/work/the-house-tour/' },
+      { label: 'Porchlight', href: '/work/porchlight/' },
     ],
     items: {
       production: ['Grafana', 'Micrometer', 'Prometheus', 'JUnit', 'WireMock', 'Production troubleshooting'],

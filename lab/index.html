@@ -62,7 +62,7 @@
     <div class="section-head-text">
       <p class="eyebrow">Engineering lab</p>
       <h1 class="section-title" id="page-title">My engineering lab: where infrastructure ideas become working systems</h1>
-      <p class="lede">My homelab is a practical environment for experimenting with distributed infrastructure, secure networking, observability, storage and operational reliability. I run real workloads on it, which keeps the experiments honest, and it is where ideas like The House Tour started.</p>
+      <p class="lede">My homelab is a practical environment for experimenting with distributed infrastructure, secure networking, observability, storage and operational reliability. I run real workloads on it, which keeps the experiments honest, and it is where ideas like Porchlight started.</p>
     </div>
     
   </header>
@@ -128,7 +128,7 @@
   </section><section class="topo-detail" id="topo-detail-cloud" data-topo-detail="cloud" aria-labelledby="topo-detail-cloud-h">
     <h3 id="topo-detail-cloud-h">Cloud edge node</h3>
     <p class="row-meta mono">Node · ARM64 cloud virtual machine on Oracle Cloud · Linux · Docker Compose</p>
-    <p>A small always-on server that fronts anything public, hosts the observability hub and runs The House Tour.</p>
+    <p>A small always-on server that fronts anything public, hosts the observability hub and runs Porchlight.</p>
     <h4>Design decisions</h4>
     <ul class="bullets"><li>A reverse proxy fronts the few published services.</li><li>Docker access for dashboards goes through a read-only socket proxy instead of mounting the socket directly.</li><li>Deployment is declarative: one Compose project per concern.</li></ul>
     <h4>Trade-offs</h4>
@@ -200,7 +200,7 @@
 
         <h2 class="tier-title">Where the ideas went</h2>
         <ul class="rows">
-          <li class="row"><div class="row-main"><h3>Infrastructure observability</h3><p>The House Tour grew out of wanting one place to see hosts, containers, the network and security findings together.</p><p><a class="text-link" href="../work/the-house-tour/">Read the case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h3>AI tool permissions</h3><p>MCP Label came from asking what an AI tool can actually do on a machine before you install it.</p><p><a class="text-link" href="../work/mcp-label/">Read the case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h3>Agents and MCP servers</h3><p>I am exploring agent frameworks (Spring AI and Google’s Agent Development Kit) and writing about governed MCP servers. This is exploration, not production experience.</p><p><a class="text-link" href="../writing/">See the writing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li>
+          <li class="row"><div class="row-main"><h3>Infrastructure observability</h3><p>Porchlight grew out of wanting one place to see hosts, containers, the network and security findings together.</p><p><a class="text-link" href="../work/porchlight/">Read the case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h3>AI tool permissions</h3><p>MCP Label came from asking what an AI tool can actually do on a machine before you install it.</p><p><a class="text-link" href="../work/mcp-label/">Read the case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h3>Agents and MCP servers</h3><p>I am exploring agent frameworks (Spring AI and Google’s Agent Development Kit) and writing about governed MCP servers. This is exploration, not production experience.</p><p><a class="text-link" href="../writing/">See the writing <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li>
         </ul>
 
         <p class="callout"><strong>An honest note.</strong> A homelab is not production. It has one operator, no formal security review and no availability commitments. Using a private overlay network reduces exposure, but I do not describe the setup as zero-trust.</p>

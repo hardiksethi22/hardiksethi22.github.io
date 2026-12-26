@@ -115,7 +115,7 @@ export const ossNote =
   'Closed or unmerged pull requests are not listed as contributions. A third pull request to SCIM Gateway (#154) was closed as a duplicate of #153.';
 
 export const ownRepos = [
-  { name: 'The House Tour', href: '/work/the-house-tour/', note: 'Self-hosted infrastructure operations platform. MIT.' },
+  { name: 'Porchlight', href: '/work/porchlight/', note: 'Self-hosted infrastructure operations platform. MIT.' },
   { name: 'MCP Label', href: '/work/mcp-label/', note: 'MCP permission and install-risk analyzer, published on npm. MIT.' },
   { name: 'AI Photo Selector', href: 'https://github.com/hardiksethi22/ai-photo-selector', note: 'Google Apps Script photo selection with Gemini. MIT.' },
 ];

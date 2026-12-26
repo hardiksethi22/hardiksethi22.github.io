@@ -20,7 +20,7 @@ test.describe('desktop navigation', () => {
   });
 
   test('case study pages keep Work as the current section', async ({ page }) => {
-    await page.goto('/work/the-house-tour/');
+    await page.goto('/work/porchlight/');
     await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page');
   });
 });

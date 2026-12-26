@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { watchErrors } from './helpers.mjs';
 
-test.describe('House Tour screenshot gallery', () => {
+test.describe('Porchlight screenshot gallery', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop interaction');
 
   test('opens a lightbox, pages with arrow keys, and returns focus on close', async ({ page }) => {
     const errors = watchErrors(page);
-    await page.goto('/work/the-house-tour/', { waitUntil: 'networkidle' });
+    await page.goto('/work/porchlight/', { waitUntil: 'networkidle' });
     const thumbs = page.locator('a[data-gallery]');
     const count = await thumbs.count();
     expect(count).toBeGreaterThanOrEqual(6);
@@ -31,7 +31,7 @@ test.describe('House Tour screenshot gallery', () => {
   });
 
   test('every screenshot has alt text, dimensions and loads', async ({ page }) => {
-    await page.goto('/work/the-house-tour/', { waitUntil: 'networkidle' });
+    await page.goto('/work/porchlight/', { waitUntil: 'networkidle' });
     const images = page.locator('a[data-gallery] img');
     const total = await images.count();
     for (let i = 0; i < total; i += 1) {

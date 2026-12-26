@@ -27,7 +27,7 @@ test('axe: command palette dialog is accessible', async ({ page }) => {
 });
 
 test('axe: lightbox dialog is accessible', async ({ page }) => {
-  await page.goto('/work/the-house-tour/', { waitUntil: 'networkidle' });
+  await page.goto('/work/porchlight/', { waitUntil: 'networkidle' });
   await page.locator('a[data-gallery]').first().click();
   await expect(page.locator('dialog.lightbox')).toBeVisible();
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();

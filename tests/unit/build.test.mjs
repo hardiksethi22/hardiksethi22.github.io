@@ -5,7 +5,7 @@ import { collectPages, outputPath, searchIndex } from '../../scripts/build.mjs';
 test('outputPath maps URL paths to files GitHub Pages can serve', () => {
   assert.equal(outputPath('/'), 'index.html');
   assert.equal(outputPath('/work/'), 'work/index.html');
-  assert.equal(outputPath('/work/the-house-tour/'), 'work/the-house-tour/index.html');
+  assert.equal(outputPath('/work/porchlight/'), 'work/porchlight/index.html');
   assert.equal(outputPath('/404.html'), '404.html');
 });
 
@@ -22,7 +22,7 @@ test('every page has a unique path, a title and a description', () => {
 
 test('the homepage and the planned sections all exist', () => {
   const paths = new Set(collectPages().map((p) => p.path));
-  for (const expected of ['/', '/experience/', '/work/', '/work/the-house-tour/', '/work/mcp-label/', '/open-source/', '/lab/', '/writing/', '/about/', '/resume/', '/contact/', '/404.html']) {
+  for (const expected of ['/', '/experience/', '/work/', '/work/porchlight/', '/work/mcp-label/', '/open-source/', '/lab/', '/writing/', '/about/', '/resume/', '/contact/', '/404.html']) {
     assert.ok(paths.has(expected), `missing ${expected}`);
   }
 });
@@ -44,7 +44,7 @@ test('generated pages use document-relative URLs so any base path works', async 
     '<a href="./">h</a><a href="./work/">w</a><link href="./assets/css/site.css"><img src="./a.webp"><a href="https://x.dev/">e</a><a href="//cdn.x/y">p</a><a href="#top">t</a>',
   );
   assert.match(relativizeUrls('<a href="/lab/">l</a>', '/work/'), /href="\.\.\/lab\/"/);
-  assert.match(relativizeUrls('<a href="/lab/">l</a>', '/work/the-house-tour/'), /href="\.\.\/\.\.\/lab\/"/);
+  assert.match(relativizeUrls('<a href="/lab/">l</a>', '/work/porchlight/'), /href="\.\.\/\.\.\/lab\/"/);
   assert.match(relativizeUrls('<a href="/lab/">l</a>', '/about.html'), /href="\.\/lab\/"/);
 });
 
