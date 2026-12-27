@@ -23,7 +23,7 @@ function hero() {
           <h1 id="hero-title">${site.tagline}</h1>
           <p class="lead">I design and operate distributed backend systems — durable workflows, event-driven services and production reliability. Over ${years()} years I have applied them to enterprise identity, cybersecurity and real-time payments, while shipping open-source infrastructure and AI security tooling.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download 1-page résumé</a>
+            <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download resume</a>
             <a class="btn btn-outline" href="/work/">Explore my work ${icon('arrow')}</a>
             <a class="btn btn-ghost" href="/contact/">Contact</a>
           </div>
@@ -301,7 +301,7 @@ function contact() {
         <p class="lede">Glad to talk about Senior and Staff Backend, Distributed Systems or Platform engineering roles, open source, or technical collaboration in any domain. Email gets the fastest reply.</p>
       </div>
       <div class="contact-actions">
-        <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download 1-page résumé</a>
+        <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download resume</a>
         <div class="cta-row">
           <a class="btn btn-outline-inv" href="mailto:${site.email}">${icon('mail')} ${site.email}</a>
           ${copyEmail(site.email)}
