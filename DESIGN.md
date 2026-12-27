@@ -1,62 +1,39 @@
 # Design system
 
-The source of truth is `assets/css/site.css` (tokens at the top). This file documents the **Hardware Datasheet** visual system so changes stay coherent.
-
-## Principles
-
-- **Precision datasheet first, zero SaaS card bloat.** Hairline architectural rules, stepped ledger tables, sharp `0–2px` corners, and tonal surface bands carry the hierarchy. No frosted glass, no glowing edges, no generic rounded card grids, no emoji icons.
-- **One copper trace accent.** Burnt copper (`#9c3d0a` light, `#e58a3e` dark) marks primary actions, active states, index marks, and the reverse-contrast footer rule. All statuses are carried by text labels as well as color.
-- **Unapologetic scale hierarchy.** One unbroken horizontal 6-cell telemetry strip sits inside the first viewport; flagship work (`Porchlight`) leads at full plate width ahead of secondary work (`MCP Label`) and compact tabular rows.
-- **Resilient.** Follows OS theme preference with manual dark/light toggle in `localStorage`, passes WCAG 2.2 AA in both themes, works without JavaScript, in forced-colors mode, with reduced motion, from 320px to 1920px, at 150% text size, and prints into a single-page US Letter résumé PDF.
+Source of truth: `assets/css/site.css` (**Hardware Datasheet** — hairline rules, stepped tables, `0–2px` corners, tonal bands, carbon contact/footer close). No glass, glow, card grids, or emoji.
 
 ## Typography
 
-- **Archivo** (variable 400–800, self-hosted) for display titles, headings, buttons, and key telemetry figures.
-- **Inter** (variable 400–800, self-hosted) for long-form prose and body reading comfort.
-- **JetBrains Mono** (variable 400–600, self-hosted) strictly for technical metadata, PR IDs, table headers, commands, dates, and code.
-- `font-variant-numeric: tabular-nums` on telemetry figures; all functional UI labels stay at `0.70rem` (`11.2px`) or larger.
+- **Archivo** (400–800, self-hosted): display, headings, buttons, `tabular-nums` telemetry.
+- **Inter** (400–800, self-hosted): body prose.
+- **JetBrains Mono** (400–600, self-hosted): metadata, PR IDs, commands, dates, code.
+- Functional UI labels `>= 0.70rem`.
 
-## Color
+## Colors
 
-Tokens are CSS custom properties on `:root` / `:root[data-theme="light"]` (drafting-white default) and `:root[data-theme="dark"]` (anodized graphite).
+Light default (`#f4f4f0`) and dark mode (`#111315`), OS preference + `localStorage` toggle. Burnt copper accent; statuses pair text + color.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--bg` | `#f4f4f0` | `#111315` |
-| `--surface` / `--surface-2` | `#ffffff` / `#eaeae4` | `#171a1e` / `#0c0e10` |
+| `--bg` / `--surface` / `--surface-2` | `#f4f4f0` / `#ffffff` / `#eaeae4` | `#111315` / `#171a1e` / `#0c0e10` |
 | `--border` / `--border-strong` | `#c5c7be` / `#171a1f` | `#2f343c` / `#cfd3da` |
 | `--text` / `--text-2` / `--text-3` | `#111316` / `#2d3138` / `#4d535e` | `#f2f3ee` / `#c9ced6` / `#9aa2ae` |
 | `--accent` / `--accent-strong` | `#9c3d0a` / `#7a2d05` | `#e58a3e` / `#f2a766` |
 | `--inv-bg` / `--inv-accent` | `#111316` / `#e58a3e` | `#08090b` / `#e58a3e` |
 
-## Layout
-
-- Container `76rem` with fluid gutters.
-- Hero masthead pairs a subtle 48px drafting-sheet grid with an inline metadata bar, poster-scale `Archivo 800` thesis, pinout spec ledger (`aside.hero-facts`), and an unbroken 6-cell telemetry strip (`gap: 1px` on `--border-strong`).
-- Alternating tonal bands (`--bg` ↔ `--surface`) and a reverse-contrast carbon contact/footer band (`--inv-bg` with a `4px` copper top trace).
-- Compact 1-page US Letter résumé (`@page { size: letter; margin: 0.36in 0.46in }`) with a 2-column skills grid, full-width open-source/personal skills row, and side-by-side education and certifications.
-
 ## Components
 
-- **Masthead & section rails:** `.masthead-bar` and `.section-rail` pair a `12×12` geometric SVG pinout mark (`.spec-mark`) with mono index labels and action links — no stacked eyebrow kickers above section headings.
-- **Buttons:** `.btn-primary` (copper solid), `.btn-outline` (hairline ink border), `.btn-ghost`, plus inverse footer variants (`.btn-outline-inv`, `.btn-ghost-inv`). Header icon controls stay `>= 40px` (`2.5rem`).
-- **Ledger tables:** `.data-table.ledger-table` inside `.table-wrap` powers additional builds, the merged PR matrix, and the capabilities matrix.
-- **Diagrams, topology, palette, lightbox:** Sharp-cornered (`0–2px`) bordered plates retaining full keyboard navigation and no-JS fallbacks.
+- **Masthead & rails:** `.masthead-bar`, `.section-rail`, `12×12` SVG `.spec-mark` (no stacked kickers).
+- **Telemetry strip:** 6-cell `.telemetry` (`gap: 1px` on `--border-strong`).
+- **Buttons:** `.btn-primary`, `.btn-outline`, `.btn-ghost`, inverse footer buttons; header `.icon-btn` `>= 40px`.
+- **Ledger tables:** `.data-table.ledger-table` inside `.table-wrap` for additional builds, merged PRs, and capabilities.
+- **Case studies & résumé:** Porchlight full-width plate, MCP Label terminal readout, keyboard/no-JS palette, lightbox, and topology. Exact **1-page US Letter** PDF (`@page { size: letter; margin: 0.36in 0.46in }`).
 
 ## Images
 
-- Eight `1440×900` WebP screenshots of the public Porchlight demo (synthetic data) in `assets/img/porchlight/`.
-- Social preview image (`1200×630` PNG) generated by `scripts/og.mjs` using the Hardware Datasheet masthead and telemetry strip.
+- `assets/img/porchlight/*.webp`: eight `1440×900` synthetic demo screenshots.
+- `assets/og/default.png`: `1200×630` card via `scripts/og.mjs`.
 
-## Do
+## Guardrails
 
-- Edit facts in `content/`, not in templates.
-- Keep one `h1` per page and do not skip heading levels.
-- Keep `.resume` fitting cleanly on **1 US Letter page** via `npm run build:pdf`.
-- Run `npm run check:build`, unit/privacy/link tests, HTML validation, and Playwright checks before committing.
-
-## Don't
-
-- Add external fonts, scripts, images, or analytics.
-- Use inline styles or event-handler attributes (blocked by CSP).
-- Show proficiency percentages, invented metrics, or unverifiable claims.
+Edit facts in `content/`; one `h1`/page; zero inline styles/handlers, external assets, or trackers; pass `check:build`, unit, privacy, link, HTML lint, and Playwright before push.
