@@ -52,7 +52,7 @@ export const projects = {
         },
         {
           heading: 'Technology choices',
-          body: 'TypeScript on both sides. The server has seven runtime dependencies (express, ws, ssh2, dockerode, js-yaml, zod and bcryptjs). The client uses React, React Flow for topology graphs, xterm.js for terminals and Tailwind. The container image is a two-stage build on a digest-pinned Node base, runs as a non-root user and has a health check.',
+          body: 'TypeScript on both sides. The server has eight runtime dependencies (express, express-rate-limit, ws, ssh2, dockerode, js-yaml, zod and bcryptjs). The client uses React, React Flow for topology graphs, xterm.js for terminals and Tailwind. The container image is a two-stage build on a digest-pinned Node base, runs as a non-root user and has a health check.',
         },
         {
           heading: 'Real-time communication',
