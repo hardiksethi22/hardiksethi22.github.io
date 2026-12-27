@@ -40,15 +40,15 @@ export const experience = [
       },
       {
         text: 'Built a rogue-access detection and remediation service processing 100K+ events a day.',
-        resumeText: 'Built Java and Spring Boot rogue-access detection and remediation services processing 100K+ security events a day, keeping traceable records of each remediation.',
+        resumeText: 'Built Java and Spring Boot rogue-access detection and remediation services processing 100K+ security events/day with traceable remediation records.',
         basis: 'self-reported',
       },
       {
         text: 'Built daily reporting for segregation-of-duties and sensitive-access risk to support audit readiness.',
-        resumeText: 'Built daily segregation-of-duties and sensitive-access risk reporting delivering recurring, reviewable evidence for audit readiness.',
+        resumeText: 'Built daily SoD and sensitive-access risk reporting delivering recurring, reviewable evidence for audit readiness.',
         basis: 'self-reported',
       },
-      { text: 'Security Ninja: embedded product-security champion on my team (internal program), taking part in STRIDE threat modelling for the team’s services.', basis: 'self-reported' },
+      { text: 'Security Ninja: embedded product-security champion on my team (internal program), taking part in STRIDE threat modelling for the team’s services.', resumeText: 'Security Ninja: embedded product-security champion on my team (internal program), participating in STRIDE threat modelling.', basis: 'self-reported' },
     ],
     stack: ['Java', 'Spring Boot', 'Temporal', 'Kafka', 'PostgreSQL', 'Oracle', 'REST', 'Docker', 'Kubernetes'],
   },
@@ -62,7 +62,13 @@ export const experience = [
     domain: 'Real-time payments and payment gateways',
     summary:
       'I built and operated Java payment gateways that translate between channel messages and payment-scheme formats, and I owned production support for a major banking customer.',
-    resumeResponsibilities: 4,
+    resumeResponsibilities: 0,
+    resumeBullets: [
+      'Supported 99.9% uptime in the Bank of Montreal production context.',
+      'Owned production incident triage and root-cause analysis for Bank of Montreal.',
+      'Developed Java ISO 20022 payment gateways for Zelle, NPP, STET, Nedbank and PayNet; delivered custom Zelle and TCH integrations.',
+      'Maintained scheme compliance through XSD schema updates, integration testing and production change management.',
+    ],
     responsibilities: [
       'Developed Java ISO 20022 payment gateways for rails including Zelle, NPP, STET, Nedbank and PayNet.',
       'Owned production incident triage and root-cause analysis for Bank of Montreal.',

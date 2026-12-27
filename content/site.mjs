@@ -15,9 +15,9 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/hardiksethi22/',
     npmMcpLabel: 'https://www.npmjs.com/package/@mcp-label/cli',
   },
-  tagline: 'Building backend systems that stay correct when things go wrong.',
+  tagline: 'Backend systems built to stay correct under failure.',
   description:
-    'Senior Software Engineer with 8+ years building reliable backend and distributed systems, applied to enterprise identity, cybersecurity and real-time payments. Open-source developer tools and technical writing.',
+    'Senior Software Engineer with 8+ years building reliable backend and distributed systems, applied to enterprise identity, cybersecurity and real-time payments. Targeting Senior/Staff Backend & Platform roles.',
 };
 
 // Whole years completed since career start; never rounds up.
@@ -85,24 +85,34 @@ export const metrics = [
 ];
 
 export const metricsNote =
-  'Self-reported from my résumé. These describe team-operated enterprise platforms I contributed to and are not independently audited.';
+  'Self-reported platform metrics from my résumé (team-operated enterprise platforms, not independently audited). Open-source pull requests link directly to GitHub.';
+
+// Compact unbroken strip rendered directly under the opening hero thesis.
+export const telemetry = [
+  { value: '{years}+', label: 'years engineering', note: 'since Jul 2018' },
+  { value: '300K+', label: 'enterprise identities', note: '8+ downstream systems' },
+  { value: '~100/s', label: 'peak provisioning ops', note: 'Temporal · Kafka' },
+  { value: '100K+', label: 'security events / day', note: 'detection & remediation' },
+  { value: '99.9%', label: 'uptime (BMO)', note: 'ISO 20022 production' },
+  { value: '{prs}', label: 'merged OSS PRs', note: 'Vega · SCIM Gateway' },
+];
 
 export const pillars = [
   {
-    title: 'Durable, event-driven backends',
-    text: 'Workflow engines, Kafka pipelines and idempotent retries, built so a partial failure never leaves the system in an unknown state.',
+    title: 'Durable workflow orchestration',
+    text: 'Temporal workflows, Kafka pipelines and idempotent retries designed so partial failure never leaves distributed state unknown.',
     href: '/experience/#target',
     cta: 'Provisioning case study',
   },
   {
-    title: 'Reliability in high-stakes domains',
-    text: 'Enterprise identity, security remediation and ISO 20022 payment gateways, where correctness, auditability and production ownership are non-negotiable.',
+    title: 'High-stakes production ownership',
+    text: 'Enterprise identity, security remediation and ISO 20022 payment gateways with traceable audits, schema discipline and root-cause triage.',
     href: '/experience/',
     cta: 'Experience',
   },
   {
-    title: 'Platform and developer tooling',
-    text: 'Independent and open-source tools that make infrastructure and AI tool permissions easier to see and reason about.',
+    title: 'Platform & developer tooling',
+    text: 'Shipped open-source tools — Porchlight and @mcp-label/cli — that make infrastructure posture and AI tool permissions inspectable.',
     href: '/work/',
     cta: 'Selected work',
   },

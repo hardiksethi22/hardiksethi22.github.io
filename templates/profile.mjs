@@ -100,22 +100,22 @@ export function aboutPage() {
 export function resumePage() {
   const y = yearsOfExperience();
   const production = skillGroups.map((g) => ({ title: g.title, items: g.items.production ?? [] })).filter((g) => g.items.length);
-  const other = ['TypeScript', 'Node.js', 'React', 'React Native', 'Swift and SwiftUI'];
+  const other = ['TypeScript', 'Node.js', 'React', 'React Native', 'Swift', 'SwiftUI'];
   const courses = credentialGroups.find((g) => g.id === 'courses').items.filter((c) => c.resume);
   const oca = credentialGroups.find((g) => g.id === 'professional').items[0];
-  const ht = projects['porchlight'];
+  const pl = projects['porchlight'];
   const ml = projects['mcp-label'];
   return {
     path: '/resume/',
     title: 'Résumé',
-    description: `Résumé of Hardik Sethi, Senior Software Engineer with ${y}+ years in backend engineering, distributed systems, enterprise identity and real-time payments.`,
+    description: `One-page résumé of Hardik Sethi, Senior Software Engineer with ${y}+ years in backend engineering, distributed systems, enterprise identity and real-time payments.`,
     bodyClass: 'page-resume',
     body: html`<section class="page-head no-print">
       <div class="container">
         ${sectionHead({
-          eyebrow: 'Résumé',
+          eyebrow: 'Résumé · US Letter · 1 page',
           title: 'Résumé',
-          lede: 'A plain, text-first version that works for applicant tracking systems. Download the PDF (US Letter) or print this page.',
+          lede: 'Text-first, ATS-readable, generated directly into a crisp one-page US Letter PDF with identical content.',
           id: 'page-title',
           level: 1,
         })}
@@ -130,49 +130,54 @@ export function resumePage() {
       <div class="container">
         <article class="resume" aria-label="Résumé of ${site.name}">
           <header class="resume-head">
-            <h2 class="resume-name">${site.name}</h2>
-            <p class="resume-title">${site.title} · ${site.specialization}</p>
+            <div class="resume-id">
+              <h2 class="resume-name">${site.name}</h2>
+              <p class="resume-title">${site.title} · ${site.specialization}</p>
+            </div>
             <p class="resume-contact">${site.location} · <a href="mailto:${site.email}">${site.email}</a> · <a href="${site.url}">${site.url.replace('https://', '')}</a> · <a href="${site.links.github}">github.com/hardiksethi22</a> · <a href="${site.links.linkedin}">linkedin.com/in/hardiksethi22</a></p>
           </header>
 
           <section aria-labelledby="r-summary"><h3 id="r-summary">Summary</h3>
-            <p>Senior Software Engineer with ${yearsSpan()} years building distributed backend systems for enterprise identity, cybersecurity and real-time payments using Java, Spring Boot, Kafka and Temporal. Leads production-facing teams, designs durable workflows and builds open-source tooling.</p>
+            <p>Senior Software Engineer with ${yearsSpan()} years building distributed backend systems for enterprise identity, cybersecurity and real-time payments using Java, Spring Boot, Kafka and Temporal. Leads production-facing teams, designs durable workflows and ships open-source tooling.</p>
           </section>
 
           <section aria-labelledby="r-exp"><h3 id="r-exp">Experience</h3>
-            ${experience.map(
-              (job) => html`<div class="resume-job">
-                <div class="resume-job-head"><p><strong>${job.role}</strong>, ${job.company}</p><p class="resume-dates">${job.start} – ${job.end}</p></div>
-                <p class="resume-domain">${job.domain}</p>
-                ${bulletList([...job.achievements.filter((a) => a.resume !== false).slice(0, 5).map((a) => a.resumeText ?? a.text), ...job.responsibilities.slice(0, job.resumeResponsibilities ?? 3)])}
-              </div>`,
-            )}
+            ${experience.map((job) => {
+              const items = job.resumeBullets ?? [
+                ...job.achievements.filter((a) => a.resume !== false).slice(0, 5).map((a) => a.resumeText ?? a.text),
+                ...job.responsibilities.slice(0, job.resumeResponsibilities ?? 3),
+              ];
+              return html`<div class="resume-job">
+                <div class="resume-job-head"><p><strong>${job.role}</strong>, ${job.company} <span class="resume-domain">· ${job.domain}</span></p><p class="resume-dates">${job.start} – ${job.end}</p></div>
+                ${bulletList(items)}
+              </div>`;
+            })}
           </section>
 
-          <section aria-labelledby="r-proj"><h3 id="r-proj">Selected projects and open source</h3>
+          <section aria-labelledby="r-proj"><h3 id="r-proj">Selected Projects &amp; Open Source</h3>
             <ul class="bullets">
-              <li><strong>${ht.name}</strong> (${ht.repo.replace('https://', '')}): ${ht.summary}</li>
-              <li><strong>${ml.name}</strong> (${ml.npm.replace('https://', '')}): ${ml.summary}</li>
-              ${upstreams.map((up) => html`<li><strong>${up.name}</strong> (${up.repo}): ${up.contributions.length} merged pull requests as an ${up.role}.</li>`)}
+              <li><strong>${pl.name}</strong> (${pl.repo.replace('https://', '')}): Agentless, YAML-configured ops console streaming SSH/Docker telemetry over SSE with Tailscale ACL reachability, read-only security audits and Privacy Mode.</li>
+              <li><strong>${ml.name}</strong> (${ml.npm.replace('https://', '')}): Local-first static analyzer turning MCP server configs into permission and install-risk labels for CI and review.</li>
+              ${upstreams.map((up) => html`<li><strong>${up.name}</strong> (${up.repo}): ${up.contributions.length} merged pull requests as an ${up.role}${up.id === 'vega' ? ' (Android TV focus & D-pad, downloads, Library search, player seekbar)' : up.id === 'scimgateway' ? ' (async group-membership fixes in SOAP & Loki plugins)' : ''}.</li>`)}
             </ul>
           </section>
 
           <section aria-labelledby="r-skills"><h3 id="r-skills">Skills</h3>
-            <ul class="bullets">
-              ${production.map((g) => html`<li><strong>${g.title}:</strong> ${g.items.join(', ')}</li>`)}
-              <li><strong>Open source and personal projects:</strong> ${other.join(', ')}</li>
-            </ul>
+            <dl class="resume-skills">
+              ${production.map((g) => html`<div><dt>${g.title}</dt><dd>${g.items.join(', ')}</dd></div>`)}
+              <div class="resume-skills-full"><dt>Open source &amp; personal</dt><dd>${other.join(', ')}</dd></div>
+            </dl>
           </section>
 
-          <section aria-labelledby="r-edu"><h3 id="r-edu">Education</h3>
-            <p><strong>${education.school}</strong>, ${education.degree}, ${education.period}.</p>
-          </section>
-
-          <section aria-labelledby="r-cert"><h3 id="r-cert">Certifications and courses</h3>
-            <ul class="bullets">
-              <li>${oca.name}, ${oca.issuer}, ${oca.date}</li>
-              <li>Selected vendor courses and skill badges: ${courses.map((c) => `${c.name}, ${c.issuer} (${c.date})`).join('; ')}. Full list: <a href="${site.url}/about/#credentials">${site.url.replace('https://', '')}/about/#credentials</a></li>
-            </ul>
+          <section class="resume-bottom" aria-labelledby="r-edu">
+            <div>
+              <h3 id="r-edu">Education</h3>
+              <p><strong>${education.school}</strong> · ${education.degree}, ${education.period}</p>
+            </div>
+            <div>
+              <h3 id="r-cert">Certifications &amp; Selected Courses</h3>
+              <p><strong>${oca.name}</strong>, ${oca.issuer} (${oca.date}) · ${courses.map((c) => `${c.name}, ${c.issuer} (${c.date})`).join('; ')} · Full list: <a href="${site.url}/about/#credentials">${site.url.replace('https://', '')}/about/#credentials</a></p>
+            </div>
           </section>
         </article>
       </div>

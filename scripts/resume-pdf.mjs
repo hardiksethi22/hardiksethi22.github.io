@@ -33,7 +33,7 @@ try {
 
   mkdirSync(dirname(out), { recursive: true });
   await page.evaluate((title) => { document.title = title; }, `${site.name} - ${site.title} - Résumé`);
-  await page.pdf({ path: out, tagged: true, format: 'Letter', printBackground: false, preferCSSPageSize: false, margin: { top: '0.5in', bottom: '0.5in', left: '0.65in', right: '0.65in' } });
+  await page.pdf({ path: out, tagged: true, format: 'Letter', printBackground: true, preferCSSPageSize: false, margin: { top: '0.36in', bottom: '0.36in', left: '0.46in', right: '0.46in' } });
 } finally {
   await browser.close();
 }

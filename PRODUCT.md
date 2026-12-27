@@ -4,11 +4,11 @@
 
 ## Platform
 
-web (static site on GitHub Pages)
+web
 
 ## Purpose
 
-A durable professional home for Hardik Sethi, Senior Software Engineer in backend engineering, distributed systems and infrastructure. It is not a job-search page. It should still read as credible years from now, and it must let each visitor stop at the depth they need.
+A durable professional home for Hardik Sethi, Senior Software Engineer targeting Senior/Staff Backend, Distributed Systems and Platform roles. Clear, restrained hiring actions make it effortless for recruiters and hiring managers to review the 1-page résumé and make contact, without desperate job-search banners. It should still read as credible years from now, and let each visitor stop at the depth they need.
 
 ## Audiences and what each must learn
 
@@ -36,7 +36,7 @@ Avoid generic labels (passionate, enthusiast, ninja, wizard, aspiring) and avoid
 - **Confidentiality.** No employer-internal service names, architecture, access patterns or security controls. No homelab hostnames, addresses, ports, domains or access rules. Diagrams are labelled illustrative or synthetic.
 - **Privacy.** No phone number, address or birth date. No trackers, analytics or third-party requests.
 - **Titles.** Open-Source Contributor unless maintainer status is verified. Certifications that have expired are not shown as active. Internal recognition is not presented as an industry award.
-- **No active job-search signals** such as an "open to work" badge unless explicitly approved.
+- **No loud job-search banners** such as an "open to work" badge; use a clear, restrained Senior/Staff Backend & Platform hiring CTA paired with the 1-page résumé PDF.
 
 ## Information architecture
 
@@ -51,5 +51,5 @@ Direct, precise and calm. Concrete nouns over adjectives. State limitations plai
 - WCAG 2.2 AA in both themes, full keyboard operation, visible focus, reduced-motion and forced-colours support, working without JavaScript.
 - Lighthouse 100 in all four categories on mobile and desktop.
 - No horizontal overflow from 320px to 1920px or at 150% text size.
-- Print-ready résumé.
+- Print-ready 1-page US Letter résumé PDF.
 - Every change passes `npm test` and CI.

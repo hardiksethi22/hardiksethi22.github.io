@@ -41,17 +41,24 @@ export function link(href, children, className = '') {
   return html`<a${raw(cls)} href="${href}">${children}</a>`;
 }
 
+// Small geometric pinout/datum mark for section headers (never emoji).
+export function specMark() {
+  return raw('<svg class="spec-mark" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="4" width="4" height="4" fill="currentColor"/></svg>');
+}
+
 export function sectionHead({ eyebrow, title, lede, id, level = 2, action }) {
   const tag = `h${level}`;
   const heading = raw(`<${tag} class="section-title"${id ? ` id="${id}"` : ''}>`);
   const close = raw(`</${tag}>`);
   return html`<header class="section-head">
+    ${eyebrow || action ? html`<div class="section-rail">
+      ${eyebrow ? html`<span class="ref-tag">${specMark()}<span>${eyebrow}</span></span>` : html`<span></span>`}
+      ${action ? html`<div class="section-head-action">${action}</div>` : ''}
+    </div>` : ''}
     <div class="section-head-text">
-      ${eyebrow ? html`<p class="eyebrow">${eyebrow}</p>` : ''}
       ${heading}${title}${close}
       ${lede ? html`<p class="lede">${lede}</p>` : ''}
     </div>
-    ${action ? html`<div class="section-head-action">${action}</div>` : ''}
   </header>`;
 }
 

@@ -1,81 +1,62 @@
 # Design system
 
-The source of truth is `assets/css/site.css` (tokens at the top). This file explains the intent so changes stay coherent.
+The source of truth is `assets/css/site.css` (tokens at the top). This file documents the **Hardware Datasheet** visual system so changes stay coherent.
 
 ## Principles
 
-- **Editorial first, restrained glass second.** Typography and spacing carry the hierarchy. Frosted glass is limited to chrome and summary cards (header, hero facts and recruiter snapshot, metric and pillar cards, buttons, command palette). Long-form reading surfaces (résumé, case-study prose, lightbox) stay solid. No particles, no animated backgrounds, no skill bars, no typewriter effects.
-- **Content and controls are visibly different.** Reading text is calm and neutral. Interactive elements use the single accent colour and a consistent focus ring.
-- **One accent.** Emerald green: `#34d399` in dark mode, deeper `#047857` in light mode. The "merged" and "verified" states reuse the same green, so status is always carried by text as well as colour. Nothing else is semantic colour.
-- **Depth through disclosure.** Short summary first, then a link to a case study, the open-source ledger or the lab.
-- **Resilient.** Works without JavaScript, in forced-colours mode, with reduced motion, at 320px, at 150% text size and in print.
+- **Precision datasheet first, zero SaaS card bloat.** Hairline architectural rules, stepped ledger tables, sharp `0–2px` corners, and tonal surface bands carry the hierarchy. No frosted glass, no glowing edges, no generic rounded card grids, no emoji icons.
+- **One copper trace accent.** Burnt copper (`#9c3d0a` light, `#e58a3e` dark) marks primary actions, active states, index marks, and the reverse-contrast footer rule. All statuses are carried by text labels as well as color.
+- **Unapologetic scale hierarchy.** One unbroken horizontal 6-cell telemetry strip sits inside the first viewport; flagship work (`Porchlight`) leads at full plate width ahead of secondary work (`MCP Label`) and compact tabular rows.
+- **Resilient.** Follows OS theme preference with manual dark/light toggle in `localStorage`, passes WCAG 2.2 AA in both themes, works without JavaScript, in forced-colors mode, with reduced motion, from 320px to 1920px, at 150% text size, and prints into a single-page US Letter résumé PDF.
 
 ## Typography
 
-- **Inter** (variable, self-hosted) for text and headings. Weights 400 to 700.
-- **JetBrains Mono** (self-hosted) only for technical metadata: eyebrows, dates and PR references, commands, code, architecture labels and keyboard hints.
-- Fluid sizes with `clamp()`: hero h1 about 35px to 60px, page titles 32px to 52px, section titles 26px to 38px, body 17px with a 1.65 line height. Headings use tight tracking (about -0.03em) and no heading uses more than weight 700.
-- Reading measure is capped: 44rem for single-column prose and 56rem for wide reading columns.
+- **Archivo** (variable 400–800, self-hosted) for display titles, headings, buttons, and key telemetry figures.
+- **Inter** (variable 400–800, self-hosted) for long-form prose and body reading comfort.
+- **JetBrains Mono** (variable 400–600, self-hosted) strictly for technical metadata, PR IDs, table headers, commands, dates, and code.
+- `font-variant-numeric: tabular-nums` on telemetry figures; all functional UI labels stay at `0.70rem` (`11.2px`) or larger.
 
-## Colour
+## Color
 
-Tokens are CSS custom properties on `:root` (dark, default) and `:root[data-theme="light"]`. The OS preference is read first and the manual choice is stored in `localStorage`.
+Tokens are CSS custom properties on `:root` / `:root[data-theme="light"]` (drafting-white default) and `:root[data-theme="dark"]` (anodized graphite).
 
-| Token | Dark | Light |
+| Token | Light | Dark |
 | --- | --- | --- |
-| `--bg` | `#090a0d` | `#f8fafc` |
-| `--surface` / `--surface-2` | `#101217` / `#12151c` | `#ffffff` / `#f1f5f9` |
-| `--text` / `--text-2` / `--text-3` | `#f4f6fb` / `#b6bfcf` / `#98a2b5` | `#0f172a` / `#334155` / `#475569` |
-| `--accent` / `--accent-strong` | `#34d399` / `#6ee7b7` | `#047857` / `#065f46` |
-| `--ok` | `#34d399` | `#047857` |
-| `--glass` / `--glass-strong` | `rgba(20,23,30,.55)` / `rgba(14,16,21,.78)` | `rgba(255,255,255,.6)` / `rgba(255,255,255,.8)` |
-| `--glass-border` | `rgba(255,255,255,.1)` | `rgba(15,23,42,.1)` |
-| `--glow-a` / `--glow-b` | `rgba(52,211,153,.18)` / `rgba(45,212,191,.11)` | `rgba(16,185,129,.14)` / `rgba(20,184,166,.09)` |
-
-## Glass
-
-- `--glass-blur` (`blur(18px) saturate(1.6)`) is applied through `backdrop-filter`. The header's glass sits on `.site-header::before` because a nested `backdrop-filter` would only blur the header's own content and not the page behind it; the mobile menu panel has its own strong glass.
-- A static, fixed, non-interactive green glow (`body::before`) gives the glass something to blur. It is not animated.
-- Fallbacks: browsers without `backdrop-filter` get solid `--surface`; `prefers-reduced-transparency`, `forced-colors` and print remove blur, glow and transparency.
-- Text on glass must still pass AA against the worst-case backdrop; `a11y.spec.mjs` runs axe on every page in both themes.
-
-All text and control combinations pass WCAG AA contrast; `tests/e2e/a11y.spec.mjs` checks every page in both themes with axe.
+| `--bg` | `#f4f4f0` | `#111315` |
+| `--surface` / `--surface-2` | `#ffffff` / `#eaeae4` | `#171a1e` / `#0c0e10` |
+| `--border` / `--border-strong` | `#c5c7be` / `#171a1f` | `#2f343c` / `#cfd3da` |
+| `--text` / `--text-2` / `--text-3` | `#111316` / `#2d3138` / `#4d535e` | `#f2f3ee` / `#c9ced6` / `#9aa2ae` |
+| `--accent` / `--accent-strong` | `#9c3d0a` / `#7a2d05` | `#e58a3e` / `#f2a766` |
+| `--inv-bg` / `--inv-accent` | `#111316` / `#e58a3e` | `#08090b` / `#e58a3e` |
 
 ## Layout
 
-- Container 70rem, fluid gutters. Reading columns (`.prose`, `.prose-wide`) align to the container's left edge so they line up with headings.
-- Section rhythm uses a small set of vertical paddings; borders, not boxes, separate sections. Cards are never nested.
-- Breakpoints (rem) sit around 34, 40, 46, 52 and 62 (two-column features and case-study layouts). Navigation collapses to a menu below 55.
-- Header is sticky at 4rem with a skip link before it.
+- Container `76rem` with fluid gutters.
+- Hero masthead pairs a subtle 48px drafting-sheet grid with an inline metadata bar, poster-scale `Archivo 800` thesis, pinout spec ledger (`aside.hero-facts`), and an unbroken 6-cell telemetry strip (`gap: 1px` on `--border-strong`).
+- Alternating tonal bands (`--bg` ↔ `--surface`) and a reverse-contrast carbon contact/footer band (`--inv-bg` with a `4px` copper top trace).
+- Compact 1-page US Letter résumé (`@page { size: letter; margin: 0.36in 0.46in }`) with a 2-column skills grid, full-width open-source/personal skills row, and side-by-side education and certifications.
 
 ## Components
 
-- **Buttons:** `btn-primary` (one per region), `btn-outline`, `btn-ghost`. Interactive controls are at least 40px tall (primary buttons 44px).
-- **Metrics:** large numeral, label, one line of context, and a self-reported marker. Numbers never animate.
-- **Rows:** title, one-line meta in monospace, summary, tags. Used for projects, articles and ledgers.
-- **Case studies:** sticky table of contents on wide screens, sectioned prose, labelled diagrams.
-- **Diagrams:** HTML/CSS (lane and flow diagrams) with a text alternative, labelled illustrative or synthetic where they abstract real systems.
-- **Topology (lab):** buttons for nodes, links and planes with an inspector panel and a full text version in a `<details>`. Fully keyboard-operable; Escape clears the selection.
-- **Command palette:** Ctrl+K / Cmd+K, `dialog` with combobox and listbox semantics, Escape to close, focus returns to the trigger.
-- **Gallery and lightbox:** real links to the images (work without JS), arrow keys and Escape in the lightbox.
-
-## Motion
-
-Only short colour and opacity transitions (150ms). No scroll hijacking. Smooth scrolling applies only when the user has not requested reduced motion.
+- **Masthead & section rails:** `.masthead-bar` and `.section-rail` pair a `12×12` geometric SVG pinout mark (`.spec-mark`) with mono index labels and action links — no stacked eyebrow kickers above section headings.
+- **Buttons:** `.btn-primary` (copper solid), `.btn-outline` (hairline ink border), `.btn-ghost`, plus inverse footer variants (`.btn-outline-inv`, `.btn-ghost-inv`). Header icon controls stay `>= 40px` (`2.5rem`).
+- **Ledger tables:** `.data-table.ledger-table` inside `.table-wrap` powers additional builds, the merged PR matrix, and the capabilities matrix.
+- **Diagrams, topology, palette, lightbox:** Sharp-cornered (`0–2px`) bordered plates retaining full keyboard navigation and no-JS fallbacks.
 
 ## Images
 
-Self-made WebP screenshots of the public Porchlight demo (synthetic data), explicit width and height, `loading="lazy"` except the first visible image. A 1200×630 social image is generated by `scripts/og.mjs`.
+- Eight `1440×900` WebP screenshots of the public Porchlight demo (synthetic data) in `assets/img/porchlight/`.
+- Social preview image (`1200×630` PNG) generated by `scripts/og.mjs` using the Hardware Datasheet masthead and telemetry strip.
 
 ## Do
 
-- Add facts in `content/`, not in templates.
+- Edit facts in `content/`, not in templates.
 - Keep one `h1` per page and do not skip heading levels.
-- Give every new interactive pattern a no-JavaScript fallback and a keyboard path.
-- Run `npm test` before committing.
+- Keep `.resume` fitting cleanly on **1 US Letter page** via `npm run build:pdf`.
+- Run `npm run check:build`, unit/privacy/link tests, HTML validation, and Playwright checks before committing.
 
 ## Don't
 
-- Add external fonts, scripts, images or analytics.
-- Use inline styles or event-handler attributes (the CSP blocks them).
-- Show proficiency percentages, star or fork counts as achievements, or unverifiable metrics.
+- Add external fonts, scripts, images, or analytics.
+- Use inline styles or event-handler attributes (blocked by CSP).
+- Show proficiency percentages, invented metrics, or unverifiable claims.

@@ -113,7 +113,7 @@ export function layout(page) {
   const scripts = ['/assets/js/main.js', ...modules];
 
   const document = html`<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -121,9 +121,9 @@ export function layout(page) {
   <meta name="description" content="${description}">
   <link rel="canonical" href="${url}">
   ${robots ? html`<meta name="robots" content="${robots}">` : ''}
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090a0d">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f0">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111315">
   <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:site_name" content="${site.name}">
@@ -137,6 +137,7 @@ export function layout(page) {
   <meta property="og:image:alt" content="${site.name}, ${site.title}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script>${raw(THEME_INIT)}</script>
