@@ -87,7 +87,7 @@ export function experiencePage() {
             <p class="muted">${education.degree} · ${education.detail}</p>
           </header>
         </article>
-        <p class="footnote">Achievements marked “self-reported” come from my résumé. Where the work was done by a team, I describe my role in it and do not claim the outcome alone.</p>
+        <p class="footnote">Achievements marked “self-reported” come from my resume and describe team-operated platforms where relevant.</p>
       </div>
     </section>`,
   };
@@ -251,7 +251,7 @@ function mcpLabBlocks(p) {
         <li>${ext(p.repo, 'Source repository')}</li>
         <li>${link('/writing/', 'Related writing: governed MCP servers and AI tool interfaces')}</li>
       </ul>
-      <p class="footnote">There are no download, adoption or enterprise-usage figures here because I do not have verified numbers to share.</p>
+      <p class="footnote">Download and adoption figures are omitted until independently verifiable.</p>
     </section>`,
   });
   return blocks;
@@ -355,7 +355,7 @@ export function openSourcePage() {
           </section>`,
         )}
         <p class="footnote">${ossNote}</p>
-        <h2 class="tier-title">Projects I maintain myself</h2>
+        <h2 class="tier-title">Independent projects</h2>
         <ul class="rows">
           ${ownRepos.map(
             (r) => html`<li class="row"><div class="row-main"><h3>${r.href.startsWith('/') ? link(r.href, r.name) : ext(r.href, r.name)}</h3><p>${r.note}</p></div></li>`,

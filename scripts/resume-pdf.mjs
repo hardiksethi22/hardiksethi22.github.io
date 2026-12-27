@@ -32,7 +32,7 @@ try {
   if (emails.some((e) => e !== site.email.toLowerCase())) throw new Error(`Résumé text contains an unexpected email: ${emails.join(', ')}`);
 
   mkdirSync(dirname(out), { recursive: true });
-  await page.evaluate((title) => { document.title = title; }, `${site.name} - ${site.title} - Résumé`);
+  await page.evaluate((title) => { document.title = title; }, `${site.name} - ${site.title} - Resume`);
   await page.pdf({ path: out, tagged: true, format: 'Letter', printBackground: true, preferCSSPageSize: false, margin: { top: '0.36in', bottom: '0.36in', left: '0.46in', right: '0.46in' } });
 } finally {
   await browser.close();

@@ -48,7 +48,7 @@ export const experience = [
         resumeText: 'Built daily SoD and sensitive-access risk reporting delivering recurring, reviewable evidence for audit readiness.',
         basis: 'self-reported',
       },
-      { text: 'Security Ninja: embedded product-security champion on my team (internal program), taking part in STRIDE threat modelling for the team’s services.', resumeText: 'Security Ninja: embedded product-security champion on my team (internal program), participating in STRIDE threat modelling.', basis: 'self-reported' },
+      { text: 'Security Ninja: embedded product-security champion on my team (internal program), taking part in STRIDE threat modeling for the team’s services.', resumeText: 'Security Ninja: embedded product-security champion on my team (internal program), participating in STRIDE threat modeling.', basis: 'self-reported' },
     ],
     stack: ['Java', 'Spring Boot', 'Temporal', 'Kafka', 'PostgreSQL', 'Oracle', 'REST', 'Docker', 'Kubernetes'],
   },
@@ -101,7 +101,7 @@ export const recognition = [
   {
     title: 'Security Ninja',
     org: 'Target Corporation',
-    text: 'An embedded product-security champion role within an internal program, including threat modelling for my team’s services. It is a responsibility, not an industry award.',
+    text: 'An embedded product-security champion role within an internal program, including threat modeling for my team’s services. It is a responsibility, not an industry award.',
     basis: 'self-reported',
   },
   {
@@ -157,7 +157,7 @@ export const caseStudies = {
       },
       {
         heading: 'Ownership',
-        body: 'Beyond building features, I own architecture decisions for the identity management engine, review code, and mentor engineers on the team. Operating the platform shapes how I design it: failure visibility and runbook-friendly behaviour are design requirements, not afterthoughts.',
+        body: 'Beyond building features, I own architecture decisions for the identity management engine, review code, and mentor engineers on the team. Operating the platform shapes how I design it: failure visibility and runbook-friendly behavior are design requirements, not afterthoughts.',
       },
       {
         heading: 'What I do not publish',
@@ -181,7 +181,7 @@ export const caseStudies = {
         items: [
           'ISO 20022 message transformation between channel formats and scheme formats, preserving meaning.',
           'Schema validation against scheme XSDs, so malformed messages fail early with a useful reason.',
-          'Rail-specific behaviour for rails such as Zelle, TCH, NPP, STET, Nedbank and PayNet.',
+          'Rail-specific behavior for rails such as Zelle, TCH, NPP, STET, Nedbank and PayNet.',
           'Transaction correctness: a message is processed once, acknowledged accurately and reconcilable later.',
         ],
       },

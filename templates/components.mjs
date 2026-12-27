@@ -1,7 +1,7 @@
 import { html, raw } from '../scripts/lib/html.mjs';
 import { site, yearsOfExperience } from '../content/site.mjs';
 
-// Icon paths follow the Lucide set (ISC licence).
+// Icon paths follow the Lucide set (ISC license).
 const ICONS = {
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',

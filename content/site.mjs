@@ -85,7 +85,7 @@ export const metrics = [
 ];
 
 export const metricsNote =
-  'Self-reported platform metrics from my résumé (team-operated enterprise platforms, not independently audited). Open-source pull requests link directly to GitHub.';
+  'Self-reported platform metrics from my resume (team-operated enterprise platforms, not independently audited). Open-source pull requests link directly to GitHub.';
 
 // Compact unbroken strip rendered directly under the opening hero thesis.
 export const telemetry = [

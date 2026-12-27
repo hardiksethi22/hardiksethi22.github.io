@@ -73,7 +73,7 @@ export const projects = {
           heading: 'Security boundaries',
           body: 'It is an administration tool: anyone who can use it can open SSH sessions as the configured users, so access is treated like SSH access.',
           items: [
-            'Binds to 127.0.0.1 by default and refuses to run in live mode on another address unless authentication is configured.',
+            'Binds to loopback (127.0.0.1 and ::1) and runs read-only by default (READ_ONLY=true), refusing to run in live mode on another address unless authentication is configured.',
             'Host and Origin checks, rate-limited logins, strict SSH host-key verification and a strict Content Security Policy.',
             'File access is confined, with sensitive files refused by default.',
             'The container runs as non-root on a read-only filesystem, and Docker access goes through a read-only socket proxy.',

@@ -54,7 +54,7 @@ export function searchIndex() {
   add('Pages', 'Engineering lab', '/lab/', 'Abstracted homelab architecture', 'homelab infrastructure network topology');
   add('Pages', 'Writing', '/writing/', 'Articles on systems, trade-offs and AI tooling', 'articles blog posts');
   add('Pages', 'About', '/about/', 'Background, capabilities, credentials and recognition', 'bio skills certifications');
-  add('Pages', 'Résumé', '/resume/', 'Plain, printable résumé', 'resume cv pdf print');
+  add('Pages', 'Resume', '/resume/', 'Plain, printable resume', 'resume cv pdf print');
   add('Pages', 'Contact', '/contact/', 'Email, LinkedIn and GitHub', 'email hire reach');
 
   add('Experience', 'Identity lifecycle case study (Target)', '/experience/#target', 'Engineering reliable identity lifecycle systems at enterprise scale', 'temporal kafka provisioning iam');

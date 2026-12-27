@@ -107,20 +107,20 @@ export function resumePage() {
   const ml = projects['mcp-label'];
   return {
     path: '/resume/',
-    title: 'Résumé',
-    description: `One-page résumé of Hardik Sethi, Senior Software Engineer with ${y}+ years in backend engineering, distributed systems, enterprise identity and real-time payments.`,
+    title: 'Resume',
+    description: `Resume of Hardik Sethi, Senior Software Engineer with ${y}+ years in backend engineering, distributed systems, enterprise identity and real-time payments.`,
     bodyClass: 'page-resume',
     body: html`<section class="page-head no-print">
       <div class="container">
         ${sectionHead({
-          eyebrow: 'Résumé · US Letter · 1 page',
-          title: 'Résumé',
-          lede: 'Text-first, ATS-readable, generated directly into a crisp one-page US Letter PDF with identical content.',
+          eyebrow: 'Resume · US Letter',
+          title: 'Resume',
+          lede: 'Text-first, ATS-readable, matching the downloadable PDF.',
           id: 'page-title',
           level: 1,
         })}
         <div class="cta-row">
-          <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download PDF</a>
+          <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download resume</a>
           <button type="button" class="btn btn-outline" data-print hidden>${icon('print')} Print this page</button>
           <a class="btn btn-outline" href="/contact/">Contact</a>
         </div>
@@ -128,7 +128,7 @@ export function resumePage() {
     </section>
     <section class="section section-flush">
       <div class="container">
-        <article class="resume" aria-label="Résumé of ${site.name}">
+        <article class="resume" aria-label="Resume of ${site.name}">
           <header class="resume-head">
             <div class="resume-id">
               <h2 class="resume-name">${site.name}</h2>
@@ -210,8 +210,8 @@ function recruiterSnapshot() {
     <h2 class="facts-title" id="snapshot-title">Recruiter snapshot</h2>
     <dl>${rows.map((r) => html`<div class="fact"><dt>${r.label}</dt><dd>${r.value}${r.note ? html`<span class="fact-note">${r.note}</span>` : ''}</dd></div>`)}</dl>
     <p class="cta-row">
-      <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Résumé (PDF)</a>
-      <a class="btn btn-outline" href="/resume/">Web résumé</a>
+      <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download resume</a>
+      <a class="btn btn-outline" href="/resume/">Web resume</a>
       <a class="btn btn-outline" href="/experience/">Experience</a>
     </p>
   </aside>`;
@@ -243,7 +243,7 @@ export function contactPage() {
           'The team, product area and the problem the role works on.',
           'Level and scope of the role, and the location or remote arrangement.',
           'Interview process and timeline, if you already know them.',
-          'Anything you need from me, such as a résumé, links or a call.',
+          'Anything you need from me, such as a resume, links or a call.',
         ])}
         <h2 class="tier-title">Other good reasons to write</h2>
         ${bulletList([
@@ -276,7 +276,7 @@ export function notFoundPage() {
           <li><a href="/work/">Selected work</a></li>
           <li><a href="/open-source/">Open source</a></li>
           <li><a href="/writing/">Writing</a></li>
-          <li><a href="/resume/">Résumé</a></li>
+          <li><a href="/resume/">Resume</a></li>
         </ul>
       </div>
     </section>`,

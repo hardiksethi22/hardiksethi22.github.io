@@ -13,7 +13,7 @@ test('the résumé PDF is served as a PDF', async ({ request }) => {
 test('the résumé page offers the PDF as the primary action', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/resume/', { waitUntil: 'networkidle' });
-  const link = page.getByRole('link', { name: 'Download PDF' });
+  const link = page.getByRole('link', { name: 'Download resume' });
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('download', '');
   expect(new URL(await link.getAttribute('href'), page.url()).pathname).toBe(PDF);
@@ -29,7 +29,7 @@ test('the contact page gives recruiters a scannable snapshot', async ({ page }) 
   }
   await expect(snapshot).toContainText('IST (UTC+5:30)');
   await expect(snapshot).toContainText('Self-reported');
-  await expect(snapshot.getByRole('link', { name: /Résumé \(PDF\)/ })).toHaveAttribute('href', /Hardik-Sethi-Resume\.pdf$/);
+  await expect(snapshot.getByRole('link', { name: /Download resume/ })).toHaveAttribute('href', /Hardik-Sethi-Resume\.pdf$/);
 });
 
 test('the snapshot stays readable on a narrow screen', async ({ page }) => {

@@ -102,12 +102,14 @@ async function copyText(text) {
   }
 }
 
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
 document.querySelectorAll('[data-copy]').forEach((button) => {
   const label = button.querySelector('[data-copy-text]');
   const original = label?.textContent ?? '';
   button.addEventListener('click', async () => {
     const ok = await copyText(button.dataset.copy);
-    if (label) label.textContent = ok ? 'Copied' : 'Press Ctrl+C to copy';
+    if (label) label.textContent = ok ? 'Copied' : (isMac ? 'Press ⌘C to copy' : 'Press Ctrl+C to copy');
     liveRegion.textContent = ok ? 'Email address copied to clipboard' : 'Copy failed. Select the address and copy it manually.';
     setTimeout(() => {
       if (label) label.textContent = original;
@@ -122,7 +124,6 @@ document.querySelectorAll('[data-print]').forEach((button) => {
 });
 
 /* Command palette (Ctrl+K / Cmd+K), loaded on first use */
-const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 document.querySelectorAll('[data-kbd]').forEach((el) => {
   el.textContent = isMac ? '⌘ K' : 'Ctrl K';
 });

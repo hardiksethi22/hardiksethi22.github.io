@@ -30,7 +30,7 @@ function hero() {
           <ul class="social-row" aria-label="Profiles and contact">
             <li>${ext(site.links.github, [icon('github'), 'GitHub'], { className: 'social-link' })}</li>
             <li>${ext(site.links.linkedin, [icon('linkedin'), 'LinkedIn'], { className: 'social-link' })}</li>
-            <li>${link('/resume/', [icon('print'), 'Web résumé'], 'social-link')}</li>
+            <li>${link('/resume/', [icon('print'), 'Web resume'], 'social-link')}</li>
             <li>${link('/contact/', [icon('mail'), site.email], 'social-link')}</li>
           </ul>
           <p class="hero-location">Based in ${site.location} (${site.timezone}) · Hard backend and platform problems, in any domain.</p>
@@ -298,7 +298,7 @@ function contact() {
     <div class="container contact-block">
       <div>
         <h2 class="section-title" id="contact-title">${specMark()} Ready to ship reliable backend systems.</h2>
-        <p class="lede">Glad to talk about Senior and Staff Backend, Distributed Systems or Platform engineering roles, open source, or technical collaboration in any domain. Email gets the fastest reply.</p>
+        <p class="lede">Glad to talk about Senior and Staff Backend, Distributed Systems or Platform engineering roles, open source or technical collaboration in any domain. Email gets the fastest reply.</p>
       </div>
       <div class="contact-actions">
         <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download resume</a>
