@@ -1,4 +1,4 @@
-import { html } from '../scripts/lib/html.mjs';
+import { html, rich } from '../scripts/lib/html.mjs';
 import { site, yearsOfExperience, heroFacts, metrics, leadership } from '../content/site.mjs';
 import { experience, education, recognition, community } from '../content/experience.mjs';
 import { skillGroups, experienceClasses } from '../content/skills.mjs';
@@ -44,7 +44,7 @@ export function aboutPage() {
   return {
     path: '/about/',
     title: 'About',
-    description: `About Hardik Sethi: ${yearsOfExperience()}+ years of backend and distributed systems engineering, plus open-source developer tools and self-hosted infrastructure.`,
+    description: `About Hardik Sethi: ${yearsOfExperience()}+ years of backend and distributed systems engineering, plus AI and MCP developer tooling, open source and self-hosted infrastructure.`,
     body: html`${pageHead({
       eyebrow: 'About',
       title: 'Engineering for the moment complexity shows up',
@@ -53,9 +53,9 @@ export function aboutPage() {
     <section class="section section-flush">
       <div class="container prose-wide">
         <div class="prose">
-          <p>I am a backend and distributed-systems engineer. The domain has changed over my career, from real-time payments to enterprise identity and cybersecurity, but the engineering problems have stayed the same: durable workflows, partial failure and operational visibility. At Target I lead a team of ${leadership.teamSize} engineers working on the identity lifecycle platform and on services that detect and remediate risky access, and I have mentored about ${leadership.mentored} engineers. Before that, at ACI Worldwide, I built Java payment gateways and owned production support for a major banking customer.</p>
-          <p>I am particularly interested in distributed workflows, event-driven architecture, operational reliability and making complex systems easier to understand, and I am keen to apply that to new problem domains.</p>
-          <p>Outside work, I build open-source developer tools, experiment with self-hosted infrastructure and explore security-conscious AI integrations. I contribute upstream to Vega and SCIM Gateway, and I write about the trade-offs I run into.</p>
+          <p>${rich(`I am a backend and distributed-systems engineer. The domain has changed, from real-time payments at ACI Worldwide to enterprise identity at Target, but the problems have not: durable workflows, partial failure and operational visibility. At Target I lead a team of **${leadership.teamSize}** engineers on the identity lifecycle platform and have mentored about **${leadership.mentored}** engineers.`)}</p>
+          <p>I also build AI developer tooling at Target: MCP Hub, an internal portal where engineers discover, test and register Model Context Protocol (MCP) servers, and a prototype MCP server in Kotlin and Spring AI that gives AI assistants bounded, auditable access to identity-platform operations. ${link('/work/mcp-hub/', 'Read the MCP Hub case study')}.</p>
+          <p>Outside work I build open-source developer tools such as Porchlight and MCP Label, experiment with self-hosted infrastructure, contribute upstream to Vega and SCIM Gateway, and write about the trade-offs I run into.</p>
           <p class="muted">Based in ${site.location}. Interested in hard backend and platform problems, in any domain.</p>
           <p class="muted aside">${humour.aboutAside}</p>
         </div>
@@ -84,7 +84,7 @@ export function aboutPage() {
         <ul class="rows">${recognition.map((r) => html`<li class="row"><div class="row-main"><h3>${r.title} <span class="muted">· ${r.org}</span></h3><p>${r.text} ${basisBadge(r.basis)}</p></div></li>`)}</ul>
 
         <h2 class="tier-title" id="community">Community</h2>
-        <ul class="rows">${community.map((c) => html`<li class="row"><div class="row-main"><h3>${c.title}</h3><p>${c.text}</p></div></li>`)}</ul>
+        <ul class="rows">${community.map((c) => html`<li class="row"><div class="row-main"><h3>${c.title}</h3><p>${rich(c.text)}</p></div></li>`)}</ul>
 
         <h2 class="tier-title" id="education">Education</h2>
         <p><strong>${education.school}</strong><br>${education.degree}, ${education.period} · ${education.detail}</p>
@@ -105,23 +105,25 @@ export function resumePage() {
   const oca = credentialGroups.find((g) => g.id === 'professional').items[0];
   const pl = projects['porchlight'];
   const ml = projects['mcp-label'];
+  // Two deliberate contact lines; the PDF script adds the phone to the first one. Spaces keep the text readable for scrapers.
+  const contactLine = (...items) => html`<p>${items.flatMap((item, i) => (i ? [' ', html`<span class="resume-sep" aria-hidden="true">·</span>`, ' ', item] : [item]))}</p>`;
   return {
     path: '/resume/',
     title: 'Resume',
-    description: `Resume of Hardik Sethi, Senior Software Engineer with ${y}+ years in backend engineering, distributed systems, enterprise identity and real-time payments.`,
+    description: `Resume of Hardik Sethi, Senior Software Engineer: ${y}+ years in backend and distributed systems, enterprise identity, payments, and MCP and AI tooling.`,
     bodyClass: 'page-resume',
     body: html`<section class="page-head no-print">
       <div class="container">
         ${sectionHead({
           eyebrow: 'Resume · US Letter',
           title: 'Resume',
-          lede: 'Text-first, ATS-readable, matching the downloadable PDF.',
+          lede: 'Text-first and ATS-readable. The downloadable PDF is the same résumé with a phone number added.',
           id: 'page-title',
           level: 1,
         })}
         <div class="cta-row">
           <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download resume</a>
-          <button type="button" class="btn btn-outline" data-print hidden>${icon('print')} Print this page</button>
+          <button type="button" class="btn btn-outline" data-print>${icon('print')} Print this page</button>
           <a class="btn btn-outline" href="/contact/">Contact</a>
         </div>
       </div>
@@ -134,21 +136,24 @@ export function resumePage() {
               <h2 class="resume-name">${site.name}</h2>
               <p class="resume-title">${site.title} · ${site.specialization}</p>
             </div>
-            <p class="resume-contact">${site.location} · <a href="mailto:${site.email}">${site.email}</a> · <a href="${site.url}">${site.url.replace('https://', '')}</a> · <a href="${site.links.github}">github.com/hardiksethi22</a> · <a href="${site.links.linkedin}">linkedin.com/in/hardiksethi22</a></p>
+            <div class="resume-contact">
+              ${contactLine(html`<span>${site.location}</span>`, html`<a href="mailto:${site.email}">${site.email}</a>`)}
+              ${contactLine(html`<a href="${site.url}">${site.url.replace('https://', '')}</a>`, html`<a href="${site.links.github}">github.com/hardiksethi22</a>`, html`<a href="${site.links.linkedin}">linkedin.com/in/hardiksethi22</a>`)}
+            </div>
           </header>
 
           <section aria-labelledby="r-summary"><h3 id="r-summary">Summary</h3>
-            <p>Senior Software Engineer with ${yearsSpan()} years building distributed backend systems for enterprise identity, cybersecurity and real-time payments using Java, Spring Boot, Kafka and Temporal. Leads production-facing teams, designs durable workflows and ships open-source tooling.</p>
+            <p>Senior Software Engineer with <strong class="metric">${yearsSpan()}</strong> years building distributed backend systems for enterprise identity, cybersecurity and real-time payments using Java, Spring Boot, Kafka and Temporal. Builds AI developer tooling on the Model Context Protocol (MCP), leads production-facing teams, designs durable workflows and ships open-source tools.</p>
           </section>
 
           <section aria-labelledby="r-exp"><h3 id="r-exp">Experience</h3>
             ${experience.map((job) => {
               const items = job.resumeBullets ?? [
-                ...job.achievements.filter((a) => a.resume !== false).slice(0, 5).map((a) => a.resumeText ?? a.text),
+                ...job.achievements.filter((a) => a.resume !== false).slice(0, 8).map((a) => a.resumeText ?? a.text),
                 ...job.responsibilities.slice(0, job.resumeResponsibilities ?? 3),
               ];
               return html`<div class="resume-job">
-                <div class="resume-job-head"><p><strong>${job.role}</strong>, ${job.company} <span class="resume-domain">· ${job.domain}</span></p><p class="resume-dates">${job.start} – ${job.end}</p></div>
+                <div class="resume-job-head"><p><strong>${job.role}</strong>, ${job.company} <span class="resume-domain">· ${job.domain}</span></p> <p class="resume-dates">${job.start} – ${job.end}</p></div>
                 ${bulletList(items)}
               </div>`;
             })}
@@ -156,28 +161,22 @@ export function resumePage() {
 
           <section aria-labelledby="r-proj"><h3 id="r-proj">Selected Projects &amp; Open Source</h3>
             <ul class="bullets">
-              <li><strong>${pl.name}</strong> (${pl.repo.replace('https://', '')}): Agentless, YAML-configured ops console streaming SSH/Docker telemetry over SSE with Tailscale ACL reachability, read-only security audits and Privacy Mode.</li>
+              <li><strong>${pl.name}</strong> (${pl.repo.replace('https://', '')}): Agentless, YAML-configured ops console streaming SSH/Docker telemetry over SSE, with Tailscale ACL reachability and read-only security audits; benchmarked in demo mode (up to 25 synthetic hosts) at <strong class="metric">p95 ≤ 7 ms</strong> on the overview endpoint and <strong class="metric">80–134 MB</strong> server RSS.</li>
               <li><strong>${ml.name}</strong> (${ml.npm.replace('https://', '')}): Local-first static analyzer turning MCP server configs into permission and install-risk labels for CI and review.</li>
-              ${upstreams.map((up) => html`<li><strong>${up.name}</strong> (${up.repo}): ${up.contributions.length} merged pull requests as an ${up.role}${up.id === 'vega' ? ' (Android TV focus & D-pad, downloads, Library search, player seekbar)' : up.id === 'scimgateway' ? ' (async group-membership fixes in SOAP & Loki plugins)' : ''}.</li>`)}
+              ${upstreams.map((up) => html`<li><strong>${up.name}</strong> (${up.repo}): <strong class="metric">${up.contributions.length}</strong> merged pull requests as an ${up.role}${up.id === 'vega' ? ' (Android TV focus & D-pad, downloads, Library search, player seekbar)' : up.id === 'scimgateway' ? ' (async group-membership fixes in SOAP & Loki plugins)' : ''}.</li>`)}
             </ul>
           </section>
 
           <section aria-labelledby="r-skills"><h3 id="r-skills">Skills</h3>
             <dl class="resume-skills">
               ${production.map((g) => html`<div><dt>${g.title}</dt><dd>${g.items.join(', ')}</dd></div>`)}
-              <div class="resume-skills-full"><dt>Open source &amp; personal</dt><dd>${other.join(', ')}</dd></div>
+              <div class="resume-skills-full"><dt>Web and mobile (personal and open source)</dt><dd>${other.join(', ')}</dd></div>
             </dl>
           </section>
 
-          <section class="resume-bottom" aria-labelledby="r-edu">
-            <div>
-              <h3 id="r-edu">Education</h3>
-              <p><strong>${education.school}</strong> · ${education.degree}, ${education.period}</p>
-            </div>
-            <div>
-              <h3 id="r-cert">Certifications &amp; Selected Courses</h3>
-              <p><strong>${oca.name}</strong>, ${oca.issuer} (${oca.date}) · ${courses.map((c) => `${c.name}, ${c.issuer} (${c.date})`).join('; ')} · Full list: <a href="${site.url}/about/#credentials">${site.url.replace('https://', '')}/about/#credentials</a></p>
-            </div>
+          <section aria-labelledby="r-edu"><h3 id="r-edu">Education &amp; Certifications</h3>
+            <div class="resume-job-head"><p><strong>${education.school}</strong> · ${education.degree}</p> <p class="resume-dates">${education.period}</p></div>
+            <p class="resume-certs"><strong>Certifications and selected courses:</strong> ${courses.map((c) => `${c.name}, ${c.issuer} (${c.date})`).join('; ')}; ${oca.name}, ${oca.issuer} (${oca.date}) · Full list: <a href="${site.url}/about/#credentials">${site.url.replace('https://', '')}/about/#credentials</a></p>
           </section>
         </article>
       </div>
@@ -191,24 +190,25 @@ export function resumePage() {
 // the shared content modules so it cannot drift from the rest of the site.
 function recruiterSnapshot() {
   const fact = (label) => heroFacts.find((f) => f.label === label).value;
-  const scale = ['identities', 'events', 'throughput']
+  const scale = ['identities', 'records', 'throughput']
     .map((id) => metrics.find((m) => m.id === id))
-    .map((m) => `${m.value} ${m.label}`)
+    .map((m) => `**${m.value}** ${m.label}`)
     .join(' · ');
   const rows = [
     { label: 'Role', value: site.title, note: site.specialization },
     { label: 'Experience', value: html`${yearsSpan()} years`, note: 'Backend engineering since July 2018' },
-    { label: 'Leadership', value: fact('Leadership'), note: `Mentored about ${leadership.mentored} engineers; self-reported` },
+    { label: 'Leadership', value: fact('Leadership'), note: `Mentored about **${leadership.mentored}** engineers; self-reported` },
     { label: 'Location', value: `${site.location} · ${site.timezone}` },
     { label: 'Core stack', value: fact('Core stack') },
+    { label: 'AI & MCP', value: fact('AI & MCP'), note: 'MCP Hub and an MCP server prototype; details on the work page' },
     { label: 'Applied in', value: fact('Applied in') },
-    { label: 'Scale', value: scale, note: 'Self-reported; team-operated enterprise platforms' },
+    { label: 'Scale', value: scale, note: 'Self-reported; throughput is from load tests, not production' },
     { label: 'Open source', value: fact('Open source'), note: 'Merged upstream pull requests, linked from the ledger' },
     { label: 'Education', value: `${education.degree}, ${education.school}` },
   ];
   return html`<aside class="hero-facts snapshot" aria-labelledby="snapshot-title">
     <h2 class="facts-title" id="snapshot-title">Recruiter snapshot</h2>
-    <dl>${rows.map((r) => html`<div class="fact"><dt>${r.label}</dt><dd>${r.value}${r.note ? html`<span class="fact-note">${r.note}</span>` : ''}</dd></div>`)}</dl>
+    <dl>${rows.map((r) => html`<div class="fact"><dt>${r.label}</dt><dd>${rich(r.value)}${r.note ? html`<span class="fact-note">${rich(r.note)}</span>` : ''}</dd></div>`)}</dl>
     <p class="cta-row">
       <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download resume</a>
       <a class="btn btn-outline" href="/resume/">Web resume</a>
@@ -221,7 +221,7 @@ export function contactPage() {
   return {
     path: '/contact/',
     title: 'Contact',
-    description: 'Contact Hardik Sethi about distributed systems, identity and security engineering, open-source collaboration or engineering work.',
+    description: 'Contact Hardik Sethi about distributed systems, identity and security engineering, AI and MCP tooling, open-source collaboration or engineering work.',
     body: html`${pageHead({
       eyebrow: 'Contact',
       title: 'Let’s build reliable systems.',
@@ -248,6 +248,7 @@ export function contactPage() {
         <h2 class="tier-title">Other good reasons to write</h2>
         ${bulletList([
           'Backend, distributed systems or platform engineering, in any domain.',
+          'AI and MCP developer tooling: MCP servers, agent tool integration and governed AI access to real systems.',
           'Open-source collaboration, including Vega, SCIM Gateway, Porchlight and MCP Label.',
           'Questions about a project, a case study or an article.',
           'Engineering collaboration with teams anywhere in the world.',

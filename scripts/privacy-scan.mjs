@@ -18,7 +18,8 @@ const ALLOWED_EMAILS = new Set([site.email.toLowerCase(), 'noreply@github.com', 
 
 const rules = [
   ...phoneRules,
-  { name: 'Target-internal system name', pattern: /\b(?:SAFER|NIDA|MCP Hub)\b/g },
+  // "MCP Hub" is named on purpose (described conceptually, with no internal figures); other internal names stay blocked.
+  { name: 'Target-internal system name', pattern: /\b(?:SAFER|NIDA)\b/g },
   { name: 'Target internal host or wiki', pattern: /\b(?:confluence|jira|git|bullseye)[\w.-]*\.target\.com\b|\.tgt\b/gi },
   { name: 'private homelab repository', pattern: /homelab-toolkit/gi },
   { name: 'Tailscale MagicDNS hostname', pattern: /\b[\w-]+\.[\w-]+\.ts\.net\b/gi },

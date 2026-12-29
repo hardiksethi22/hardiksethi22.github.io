@@ -26,7 +26,7 @@ Light default (`#f4f4f0`) and dark mode (`#111315`), OS preference + `localStora
 - **Masthead & rails:** `.masthead-bar`, `.section-rail`, `12×12` SVG `.spec-mark` (no stacked kickers).
 - **Telemetry strip:** 6-cell `.telemetry` (`gap: 1px` on `--border-strong`).
 - **Buttons:** `.btn-primary`, `.btn-outline`, `.btn-ghost`, inverse footer buttons; header `.icon-btn` `>= 40px`.
-- **Ledger tables:** `.data-table.ledger-table` inside `.table-wrap` for additional builds, merged PRs, and capabilities.
+- **Data tables:** `.data-table` inside `.table-wrap` for the MCP Label example-report table. The home page lists merged open-source contributions as a plain `.rows-compact` list.
 - **Case studies & résumé:** Porchlight full-width plate, MCP Label terminal readout, keyboard/no-JS palette, lightbox, and topology. Exact **1-page US Letter** PDF (`@page { size: letter; margin: 0.36in 0.46in }`).
 
 ## Images

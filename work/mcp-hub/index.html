@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Hub: internal MCP developer portal · Hardik Sethi</title>
+  <meta name="description" content="Case study of MCP Hub, an internal portal for discovering, testing and registering Model Context Protocol servers, and of a Kotlin MCP server prototype.">
+  <link rel="canonical" href="https://hardiksethi22.github.io/work/mcp-hub/">
+  
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f0">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111315">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-vEOEIkBqre5PqsMyNe5bIkl8HmTSioXA3ZxP0htixsU=&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:site_name" content="Hardik Sethi">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MCP Hub: internal MCP developer portal · Hardik Sethi">
+  <meta property="og:description" content="Case study of MCP Hub, an internal portal for discovering, testing and registering Model Context Protocol servers, and of a Kotlin MCP server prototype.">
+  <meta property="og:url" content="https://hardiksethi22.github.io/work/mcp-hub/">
+  <meta property="og:image" content="https://hardiksethi22.github.io/assets/og/default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hardik Sethi, Senior Software Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;if(location.protocol!=='file:')d.classList.add('js');var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t)})();</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"MCP Hub: internal MCP developer portal","description":"An internal developer portal where engineers find, try and register Model Context Protocol (MCP) servers: a searchable catalog, a live tool playground, registration through pull requests and latency and error analytics.","about":"Model Context Protocol","author":{"@type":"Person","name":"Hardik Sethi","url":"https://hardiksethi22.github.io"}}</script>
+</head>
+<body class="">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../../" aria-label="Hardik Sethi, home">
+        <img src="../../assets/images/favicon.svg" alt="" width="28" height="28">
+        <span class="wordmark-name">Hardik Sethi</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a class="nav-link" href="../../experience/">Experience</a></li><li><a class="nav-link" href="../../work/" aria-current="page">Work</a></li><li><a class="nav-link" href="../../open-source/">Open Source</a></li><li><a class="nav-link" href="../../writing/">Writing</a></li><li><a class="nav-link" href="../../about/">About</a></li>
+          <li class="nav-resume"><a class="btn btn-outline btn-sm" href="../../resume/">Resume</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn palette-trigger" data-palette-open aria-keyshortcuts="Control+K Meta+K">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="visually-hidden">Open command menu</span> <kbd class="kbd" data-kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <span class="theme-icon theme-icon-sun"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="theme-icon theme-icon-moon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span class="nav-toggle-open"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></span><span class="nav-toggle-close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+<section class="page-head">
+      <div class="container">
+        <p class="eyebrow"><a href="../../work/">Selected work</a> · Flagship project · Internal to Target</p>
+        <h1 class="section-title" id="page-title">MCP Hub</h1>
+        <p class="subtitle">A developer portal for discovering, testing and registering MCP servers</p>
+        <p class="lede">An internal developer portal where engineers find, try and register Model Context Protocol (MCP) servers: a searchable catalog, a live tool playground, registration through pull requests and latency and error analytics.</p>
+        <p class="row-meta mono">Internal at Target · primary author · Next.js and TypeScript</p>
+        <div class="cta-row"><a class="btn btn-primary" href="../../work/mcp-label/">Public companion: MCP Label <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-outline" href="../../experience/#target">Role at Target</a></div>
+      </div>
+    </section>
+    
+    <section class="section section-flush">
+      <div class="container cs-layout">
+        <aside class="cs-aside">
+          <nav class="toc" aria-label="On this page">
+    <h2 class="toc-title">On this page</h2>
+    <ol><li><a href="#the-engineering-problem">The engineering problem</a></li><li><a href="#what-mcp-hub-does">What MCP Hub does</a></li><li><a href="#design-decisions">Design decisions</a></li><li><a href="#origin-and-reception">Origin and reception</a></li><li><a href="#identity-operations-mcp-server">Identity-operations MCP server</a></li><li><a href="#my-role">My role</a></li><li><a href="#limits-and-what-i-do-not-publish">Limits and what I do not publish</a></li><li><a href="#related">Related</a></li></ol>
+  </nav>
+          <div class="aside-block">
+            <h2 class="toc-title">Stack</h2>
+            <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Model Context Protocol</li><li>Kotlin</li><li>Spring AI</li></ul>
+          </div>
+        </aside>
+        <div class="cs-main">
+          <p class="lead">An internal developer portal that makes MCP servers discoverable, inspectable and testable, and a prototype MCP server that gives AI assistants bounded access to identity-platform operations.</p>
+          <section class="cs-section" id="the-engineering-problem" aria-labelledby="the-engineering-problem-h">
+    <h2 id="the-engineering-problem-h">The engineering problem</h2>
+    <p>As teams expose internal systems to AI assistants through Model Context Protocol (MCP) servers, the servers multiply quickly. Engineers need to know which servers exist, what tools each one offers, who owns it, whether it is healthy and how to connect a client to it. Without one place to look, that knowledge lives in people’s heads and AI integrations are hard to review.</p>
+    
+    
+  </section><section class="cs-section" id="what-mcp-hub-does" aria-labelledby="what-mcp-hub-does-h">
+    <h2 id="what-mcp-hub-does-h">What MCP Hub does</h2>
+    
+    <ul class="bullets"><li>A searchable catalog of MCP servers, using Git as the source of truth and a repository crawler to find servers automatically.</li><li>Server pages that show each server’s tools, health and ownership, with quick-connect snippets for common clients.</li><li>A playground that builds a form from each tool’s schema and calls the live server, with request history and cURL export.</li><li>A registration wizard that opens a pull request, so adding or changing a server goes through review.</li><li>Latency and error analytics per server, and search across the tools of every server.</li></ul>
+    
+  </section><section class="cs-section" id="design-decisions" aria-labelledby="design-decisions-h">
+    <h2 id="design-decisions-h">Design decisions</h2>
+    
+    <ul class="bullets"><li>Git is the source of truth for the catalog, so every change to it is reviewable, attributable and reversible.</li><li>Registration is a pull request rather than a form that writes directly, so governance reuses the review process engineers already trust.</li><li>Forms are generated from tool schemas, so the playground works with any MCP server without hand-built screens.</li><li>Crawling and explicit registration work together: the crawler finds servers nobody registered, and registration adds the ownership and context a crawler cannot infer.</li></ul>
+    <figure class="diagram diagram-flow" aria-labelledby="diagram-mcp-hub-title">
+    <figcaption id="diagram-mcp-hub-title" class="diagram-title">
+      <span class="badge-illustrative">Illustrative</span> Illustrative pattern: from discovery to a working connection
+    </figcaption>
+    <p class="visually-hidden">Illustrative flow: an engineer finds an MCP server in the catalog, inspects its tools and owner, tries a tool in the playground, connects a client and registers or updates the server through a reviewed pull request.</p>
+    <ol class="flow" aria-hidden="false">
+      <li class="flow-step"><span class="flow-index" aria-hidden="true">01</span><span class="flow-name">Discover in the catalog</span></li><li class="flow-step"><span class="flow-index" aria-hidden="true">02</span><span class="flow-name">Inspect tools and ownership</span></li><li class="flow-step"><span class="flow-index" aria-hidden="true">03</span><span class="flow-name">Try a tool in the playground</span></li><li class="flow-step"><span class="flow-index" aria-hidden="true">04</span><span class="flow-name">Connect a client</span></li><li class="flow-step"><span class="flow-index" aria-hidden="true">05</span><span class="flow-name">Register or update by pull request</span></li>
+    </ol>
+    <p class="diagram-note">A generic pattern for illustration. It is not an architecture diagram of any Target system.</p>
+  </figure>
+  </section><section class="cs-section" id="origin-and-reception" aria-labelledby="origin-and-reception-h">
+    <h2 id="origin-and-reception-h">Origin and reception</h2>
+    <p>MCP Hub began as a hackathon project and kept earning positive feedback from many teams after the hackathon. That feedback is qualitative and self-reported, and I do not publish usage numbers.</p>
+    
+    
+  </section><section class="cs-section" id="identity-operations-mcp-server" aria-labelledby="identity-operations-mcp-server-h">
+    <h2 id="identity-operations-mcp-server-h">Identity-operations MCP server</h2>
+    <p>Alongside the portal I designed and built a prototype MCP server, in Kotlin and Spring AI, that lets AI assistants work with identity-platform operations. It began at an internal hackathon and was hardened afterwards for operational use, with caching, metrics and audit logging. It is a prototype and has not been rolled out as a deployed production service.</p>
+    <ul class="bullets"><li>Tools are grouped by domain (provisioning, connector health, audit and compliance, reconciliation and user identity), so each tool has a narrow, explainable purpose.</li><li>A triage tool chains individual checks into a single root-cause diagnosis.</li></ul>
+    
+  </section><section class="cs-section" id="my-role" aria-labelledby="my-role-h">
+    <h2 id="my-role-h">My role</h2>
+    <p>I am the primary author of MCP Hub and built it with a small team. I designed and built the identity-operations MCP server myself. Both are internal to Target.</p>
+    
+    
+  </section><section class="cs-section" id="limits-and-what-i-do-not-publish" aria-labelledby="limits-and-what-i-do-not-publish-h">
+    <h2 id="limits-and-what-i-do-not-publish-h">Limits and what I do not publish</h2>
+    
+    <ul class="bullets"><li>Both projects are internal, so there is no public repository, demo or screenshot.</li><li>Internal names, endpoints, counts, adoption figures and security controls are omitted. I do not claim usage numbers for either project.</li></ul>
+    
+  </section><section class="cs-section" id="related" aria-labelledby="related-h">
+      <h2 id="related-h">Related</h2>
+      <ul class="bullets">
+        <li><a href="../../work/mcp-label/">MCP Label: an open-source CLI that explains what an MCP server config can do before you install it</a></li>
+        <li><a href="../../writing/">Writing: building a governed MCP server with Spring AI and Kotlin</a></li>
+        <li><a href="../../experience/#target">My role and the wider identity platform work at Target</a></li>
+      </ul>
+    </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <p class="footer-name">Hardik Sethi</p>
+        <p>Senior Software Engineer. Backend, Distributed Systems &amp; Infrastructure.</p>
+        <p class="footer-small">Views are my own and do not represent my employer.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2 class="footer-heading">Explore</h2>
+        <ul>
+          <li><a href="../../experience/">Experience</a></li><li><a href="../../work/">Work</a></li><li><a href="../../open-source/">Open Source</a></li><li><a href="../../writing/">Writing</a></li><li><a href="../../about/">About</a></li>
+          <li><a href="../../lab/">Engineering Lab</a></li><li><a href="../../resume/">Resume</a></li><li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Elsewhere">
+        <h2 class="footer-heading">Elsewhere</h2>
+        <ul>
+          <li><a href="https://github.com/hardiksethi22" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/hardiksethi22/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.npmjs.com/package/@mcp-label/cli" target="_blank" rel="noopener noreferrer">npm: @mcp-label/cli<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="mailto:hardiksethi893@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container">
+      <div class="footer-base">
+        <p>Plain HTML, CSS and a little JavaScript. No analytics, cookies or trackers.</p>
+        <p><a href="https://github.com/hardiksethi22/hardiksethi22.github.io" target="_blank" rel="noopener noreferrer">Source<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../../assets/js/main.js"></script>
+</body>
+</html>

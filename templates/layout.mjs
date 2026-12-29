@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { html, raw, esc, toString } from '../scripts/lib/html.mjs';
+import { html, raw, esc, plain, toString } from '../scripts/lib/html.mjs';
 import { site, nav, footerNav } from '../content/site.mjs';
 import { icon } from './components.mjs';
 
@@ -106,7 +106,10 @@ export function relativizeUrls(markup, path) {
 }
 
 export function layout(page) {
-  const { path, title, description, body, jsonld = [], modules = [], bodyClass = '', ogImage = '/assets/og/default.png', robots, type = 'website' } = page;
+  const { path, body, jsonld = [], modules = [], bodyClass = '', ogImage = '/assets/og/default.png', robots, type = 'website' } = page;
+  // Meta tags cannot hold markup, so any **bold** marker in a title or description is stripped.
+  const title = plain(page.title);
+  const description = plain(page.description);
   const fullTitle = title === site.name ? `${site.name} · ${site.title}` : `${title} · ${site.name}`;
   const url = absolute(path);
   const ld = (Array.isArray(jsonld) ? jsonld : [jsonld]).filter(Boolean);

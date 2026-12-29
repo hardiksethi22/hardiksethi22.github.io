@@ -3,6 +3,7 @@
 .impeccable/
 *.pdf
 !assets/resume/*.pdf
+.resume-phone
 *.swp
 *~
 node_modules/

@@ -22,7 +22,7 @@ test('every page has a unique path, a title and a description', () => {
 
 test('the homepage and the planned sections all exist', () => {
   const paths = new Set(collectPages().map((p) => p.path));
-  for (const expected of ['/', '/experience/', '/work/', '/work/porchlight/', '/work/mcp-label/', '/open-source/', '/lab/', '/writing/', '/about/', '/resume/', '/contact/', '/404.html']) {
+  for (const expected of ['/', '/experience/', '/work/', '/work/mcp-hub/', '/work/porchlight/', '/work/mcp-label/', '/open-source/', '/lab/', '/writing/', '/about/', '/resume/', '/contact/', '/404.html']) {
     assert.ok(paths.has(expected), `missing ${expected}`);
   }
 });

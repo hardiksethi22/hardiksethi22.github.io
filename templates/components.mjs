@@ -1,4 +1,4 @@
-import { html, raw } from '../scripts/lib/html.mjs';
+import { html, raw, rich } from '../scripts/lib/html.mjs';
 import { site, yearsOfExperience } from '../content/site.mjs';
 
 // Icon paths follow the Lucide set (ISC license).
@@ -64,6 +64,13 @@ export function sectionHead({ eyebrow, title, lede, id, level = 2, action }) {
 
 export function tags(items, { label = 'Technologies' } = {}) {
   return html`<ul class="tags" aria-label="${label}">${items.map((item) => html`<li>${item}</li>`)}</ul>`;
+}
+
+// "A · B · C" as parts that wrap whole; CSS clips a separator that would start a line.
+export function dotted(value) {
+  const parts = String(value).split(' · ');
+  if (parts.length < 2) return rich(value);
+  return html`<span class="dotted">${parts.map((part, i) => html`<span>${i ? html`<span class="dot" aria-hidden="true">·</span> ` : ''}${rich(part)}</span> `)}</span>`;
 }
 
 export function basisBadge(basis) {

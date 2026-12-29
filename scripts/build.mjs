@@ -9,7 +9,7 @@ import { site, nav, yearsOfExperience } from '../content/site.mjs';
 import { projects } from '../content/projects.mjs';
 import { upstreams } from '../content/opensource.mjs';
 import { allArticles } from '../content/articles.mjs';
-import { toString } from './lib/html.mjs';
+import { plain, toString } from './lib/html.mjs';
 import { layout } from '../templates/layout.mjs';
 import { homePage } from '../templates/home.mjs';
 import { experiencePage, workPage, caseStudyPage, openSourcePage, labPage } from '../templates/pages.mjs';
@@ -24,6 +24,7 @@ export function collectPages() {
     homePage(),
     experiencePage(),
     workPage(),
+    caseStudyPage('mcp-hub'),
     caseStudyPage('porchlight'),
     caseStudyPage('mcp-label'),
     openSourcePage(),
@@ -45,7 +46,8 @@ export function outputPath(urlPath) {
 
 export function searchIndex() {
   const entries = [];
-  const add = (group, title, url, desc, keywords = '', external = false) => entries.push({ group, title, url, desc, keywords, ...(external ? { external: true } : {}) });
+  const add = (group, title, url, desc, keywords = '', external = false) =>
+    entries.push({ group, title: plain(title), url, desc: plain(desc), keywords, ...(external ? { external: true } : {}) });
 
   add('Pages', 'Home', '/', site.tagline, 'overview start');
   add('Pages', 'Experience', '/experience/', 'Target and ACI Worldwide, with case studies', 'career jobs identity payments');
@@ -58,9 +60,10 @@ export function searchIndex() {
   add('Pages', 'Contact', '/contact/', 'Email, LinkedIn and GitHub', 'email hire reach');
 
   add('Experience', 'Identity lifecycle case study (Target)', '/experience/#target', 'Engineering reliable identity lifecycle systems at enterprise scale', 'temporal kafka provisioning iam');
+  add('Experience', 'MCP and AI tooling at Target', '/work/mcp-hub/', 'MCP Hub and an identity-operations MCP server prototype', 'mcp model context protocol ai agents spring ai kotlin developer portal');
   add('Experience', 'Payments case study (ACI Worldwide)', '/experience/#aci', 'Building and operating real-time payment infrastructure', 'iso 20022 zelle gateway');
 
-  for (const key of ['porchlight', 'mcp-label']) {
+  for (const key of ['mcp-hub', 'porchlight', 'mcp-label']) {
     const p = projects[key];
     add('Work', p.name, `/work/${p.slug}/`, p.headline, p.stack.join(' '));
   }

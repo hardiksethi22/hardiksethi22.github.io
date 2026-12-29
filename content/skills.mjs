@@ -21,7 +21,21 @@ export const skillGroups = [
     items: {
       production: ['Java 8, 11, 17 and 21', 'Spring Boot', 'Hibernate/JPA', 'REST APIs', 'GraphQL', 'Microservices', 'Temporal', 'Kafka', 'Event-driven architecture', 'Redis'],
       personal: ['TypeScript and Node.js (Porchlight, MCP Label)'],
-      exploring: ['Spring AI', 'Kotlin'],
+    },
+  },
+  {
+    id: 'ai',
+    title: 'AI and agentic tooling',
+    outcome: 'Giving AI assistants safe, inspectable access to real systems, and making AI tool permissions understandable.',
+    proof: [
+      { label: 'MCP Hub', href: '/work/mcp-hub/' },
+      { label: 'MCP Label', href: '/work/mcp-label/' },
+      { label: 'Writing', href: '/writing/' },
+    ],
+    items: {
+      production: ['Model Context Protocol (MCP)', 'MCP Hub (Next.js, React, TypeScript)', 'MCP server prototype (Kotlin, Spring AI)', 'AI-assistant tool integration'],
+      personal: ['MCP security analysis (MCP Label)', 'Gemini API (AI Photo Selector)'],
+      exploring: ['Google Agent Development Kit'],
     },
   },
   {
@@ -85,10 +99,8 @@ export const skillGroups = [
       { label: 'TagTrail', href: '/work/#tagtrail' },
     ],
     items: {
-      production: ['Model Context Protocol (internal developer tooling)'],
       opensource: ['TypeScript', 'React Native'],
       personal: ['React', 'Swift and SwiftUI'],
-      exploring: ['AI agent frameworks (Spring AI, Google ADK)'],
     },
   },
 ];

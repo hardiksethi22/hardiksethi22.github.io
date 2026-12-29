@@ -73,7 +73,7 @@
         <aside class="cs-aside">
           <nav class="toc" aria-label="On this page">
     <h2 class="toc-title">On this page</h2>
-    <ol><li><a href="#the-problem">The problem</a></li><li><a href="#why-existing-tools-were-not-enough">Why existing tools were not enough</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#technology-choices">Technology choices</a></li><li><a href="#real-time-communication">Real-time communication</a></li><li><a href="#failure-isolation">Failure isolation</a></li><li><a href="#security-boundaries">Security boundaries</a></li><li><a href="#privacy-considerations">Privacy considerations</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#trade-offs-i-made">Trade-offs I made</a></li><li><a href="#engineering-lessons">Engineering lessons</a></li><li><a href="#documented-open-items">Documented open items</a></li><li><a href="#demo-and-source">Demo and source</a></li></ol>
+    <ol><li><a href="#the-problem">The problem</a></li><li><a href="#why-existing-tools-were-not-enough">Why existing tools were not enough</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#real-time-communication">Real-time communication</a></li><li><a href="#failure-isolation">Failure isolation</a></li><li><a href="#security-boundaries">Security boundaries</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#trade-offs-i-made">Trade-offs I made</a></li><li><a href="#engineering-lessons">Engineering lessons</a></li><li><a href="#documented-open-items">Documented open items</a></li><li><a href="#demo-and-source">Demo and source</a></li></ol>
   </nav>
           <div class="aside-block">
             <h2 class="toc-title">Stack</h2>
@@ -90,11 +90,11 @@
   </section><section class="cs-section" id="why-existing-tools-were-not-enough" aria-labelledby="why-existing-tools-were-not-enough-h">
     <h2 id="why-existing-tools-were-not-enough-h">Why existing tools were not enough</h2>
     <p>Homelab tools tend to cover one layer each: launchers, container managers, host monitors, log viewers. The project’s own README is explicit that it does not replace them. What it adds is the connection between the layers.</p>
-    <ul class="bullets"><li>Network-aware: Tailscale is a first-class data source, so you see direct versus relayed connections and what your ACL policy says should be reachable.</li><li>Security posture next to health: findings link to the host and service they affect.</li><li>Administration in context: logs, terminals, files and findings are one click from where a problem shows up.</li><li>One YAML file and no agents: it uses SSH, the Docker API and the Tailscale CLI that already exist, with no telemetry.</li></ul>
+    <ul class="bullets"><li>Network-aware: Tailscale is a first-class data source, so you see direct versus relayed connections and what your ACL policy says should be reachable.</li><li>Security posture next to health: findings link to the host and service they affect.</li><li>Administration in context: logs, terminals, files and findings are one click from where a problem shows up.</li><li>One YAML file, no agents and no telemetry: it uses the SSH, Docker API and Tailscale CLI that already exist.</li></ul>
     
   </section><section class="cs-section" id="architecture" aria-labelledby="architecture-h">
     <h2 id="architecture-h">Architecture</h2>
-    <p>One Node.js process serves a React single-page app and a JSON and streaming API. There is no database, message broker or worker process. That keeps it small enough to run beside the services it watches.</p>
+    <p>One Node.js process serves a React single-page app and a JSON and streaming API. There is no database, message broker or worker process, and the server has eight runtime dependencies. That keeps it small enough to run beside the services it watches.</p>
     
     <figure class="diagram diagram-lanes" aria-labelledby="diagram-porchlight-title">
     <figcaption id="diagram-porchlight-title" class="diagram-title">High-level architecture (from the repository’s ARCHITECTURE.md)</figcaption>
@@ -111,44 +111,28 @@
       
       <ul class="lane-boxes"><li><strong>Hosts</strong><span>over SSH</span></li><li><strong>Containers</strong><span>Docker API via read-only socket proxy</span></li><li><strong>Tailnet</strong><span>Tailscale CLI or API</span></li><li><strong>Services</strong><span>health endpoints</span></li></ul>
     </li></ol>
-    <p class="diagram-note">In demo mode the same interface runs on synthetic data and opens no connections. The public demo is a static build that simulates the server in the browser.</p>
+    
   </figure>
-  </section><section class="cs-section" id="technology-choices" aria-labelledby="technology-choices-h">
-    <h2 id="technology-choices-h">Technology choices</h2>
-    <p>TypeScript on both sides. The server has eight runtime dependencies (express, express-rate-limit, ws, ssh2, dockerode, js-yaml, zod and bcryptjs). The client uses React, React Flow for topology graphs, xterm.js for terminals and Tailwind. The container image is a two-stage build on a digest-pinned Node base, runs as a non-root user and has a health check.</p>
-    
-    
   </section><section class="cs-section" id="real-time-communication" aria-labelledby="real-time-communication-h">
     <h2 id="real-time-communication-h">Real-time communication</h2>
-    <p>Telemetry reaches the browser over Server-Sent Events, which fits one-way streams and reconnects cleanly. WebSockets are used only where the traffic is genuinely bidirectional or high-volume: interactive terminals and log streaming. The server polls hosts only while at least one client is subscribed, and sequence numbers stop a slow poll from overwriting a newer snapshot. If the stream drops, the UI keeps the last data, shows its age and reconnects with backoff.</p>
+    <p>Telemetry reaches the browser over Server-Sent Events, which fits one-way streams and reconnects cleanly. WebSockets are used only where the traffic is genuinely bidirectional or high-volume: interactive terminals and log streaming. Sequence numbers stop a slow poll from overwriting a newer snapshot, and if the stream drops the UI keeps the last data, shows its age and reconnects with backoff.</p>
     
     
   </section><section class="cs-section" id="failure-isolation" aria-labelledby="failure-isolation-h">
     <h2 id="failure-isolation-h">Failure isolation</h2>
     <p>Each host is collected with its own deadline, so one slow or unreachable machine cannot stall the rest.</p>
-    <ul class="bullets"><li>An offline or slow host is marked unavailable with the reason and last-seen time; other hosts are collected normally.</li><li>A failed Docker endpoint falls back to Docker over SSH where configured.</li><li>If the Tailscale CLI or API fails, the policy becomes unknown and the UI says so.</li><li>A failing audit check reports its own error and the run completes.</li><li>A malformed WebSocket frame closes that socket and nothing else.</li></ul>
+    <ul class="bullets"><li>An offline or slow host is marked unavailable with the reason and last-seen time; other hosts are collected normally.</li><li>A failed Docker endpoint falls back to Docker over SSH where configured.</li><li>If the Tailscale CLI or API fails, the policy becomes unknown and the UI says so.</li><li>A failing audit check reports its own error and the run completes.</li></ul>
     
   </section><section class="cs-section" id="security-boundaries" aria-labelledby="security-boundaries-h">
     <h2 id="security-boundaries-h">Security boundaries</h2>
     <p>It is an administration tool: anyone who can use it can open SSH sessions as the configured users, so access is treated like SSH access.</p>
-    <ul class="bullets"><li>Binds to loopback (127.0.0.1 and ::1) and runs read-only by default (READ_ONLY=true), refusing to run in live mode on another address unless authentication is configured.</li><li>Host and Origin checks, rate-limited logins, strict SSH host-key verification and a strict Content Security Policy.</li><li>File access is confined, with sensitive files refused by default.</li><li>The container runs as non-root on a read-only filesystem, and Docker access goes through a read-only socket proxy.</li></ul>
-    
-  </section><section class="cs-section" id="privacy-considerations" aria-labelledby="privacy-considerations-h">
-    <h2 id="privacy-considerations-h">Privacy considerations</h2>
-    <p>Privacy Mode is visual redaction for sharing screenshots; it is not an access control. The public demo runs entirely in the browser on simulated data, so nothing it shows is real infrastructure. Every screenshot on this site comes from that demo.</p>
-    
+    <ul class="bullets"><li>Binds to loopback (127.0.0.1 and ::1) and runs read-only by default (READ_ONLY=true), refusing to run in live mode on another address unless authentication is configured.</li><li>Host and Origin checks, rate-limited logins, strict SSH host-key verification and a strict Content Security Policy.</li><li>File access is confined, with sensitive files refused by default.</li><li>The container is a two-stage build on a digest-pinned base and runs as non-root on a read-only filesystem, and Docker access goes through a read-only socket proxy.</li><li>Privacy Mode is visual redaction for sharing screenshots; it is not an access control.</li></ul>
     
   </section><section class="cs-section" id="screenshots" aria-labelledby="screenshots-h">
     <h2 id="screenshots-h">Screenshots</h2>
-    <p>All screenshots come from the built-in demo mode and use synthetic data. A container-details capture is not included.</p>
+    <p>All screenshots come from the built-in demo mode and use synthetic data.</p>
     <ul class="gallery">
       <li>
-          <a href="../../assets/img/porchlight/overview.webp" data-gallery data-title="Infrastructure overview" data-caption="Cluster health, per-host CPU, memory and disk, and a triage bar of what needs attention.">
-            <img src="../../assets/img/porchlight/overview.webp" width="1440" height="900" loading="lazy" decoding="async"
-              alt="Infrastructure overview: Cluster health, per-host CPU, memory and disk, and a triage bar of what needs attention. Synthetic demo data.">
-          </a>
-          <p class="gallery-caption"><strong>Infrastructure overview.</strong> Cluster health, per-host CPU, memory and disk, and a triage bar of what needs attention.</p>
-        </li><li>
           <a href="../../assets/img/porchlight/tailmesh.webp" data-gallery data-title="Tailmesh" data-caption="A Tailscale graph with direct and relayed paths, subnet routers and ACL-derived reachability.">
             <img src="../../assets/img/porchlight/tailmesh.webp" width="1440" height="900" loading="lazy" decoding="async"
               alt="Tailmesh: A Tailscale graph with direct and relayed paths, subnet routers and ACL-derived reachability. Synthetic demo data.">
@@ -184,23 +168,17 @@
               alt="Flows: Interactive diagrams of how stacks fit together. Synthetic demo data.">
           </a>
           <p class="gallery-caption"><strong>Flows.</strong> Interactive diagrams of how stacks fit together.</p>
-        </li><li>
-          <a href="../../assets/img/porchlight/servers.webp" data-gallery data-title="Servers and disks" data-caption="Per-host hardware, disk and mount health.">
-            <img src="../../assets/img/porchlight/servers.webp" width="1440" height="900" loading="lazy" decoding="async"
-              alt="Servers and disks: Per-host hardware, disk and mount health. Synthetic demo data.">
-          </a>
-          <p class="gallery-caption"><strong>Servers and disks.</strong> Per-host hardware, disk and mount health.</p>
         </li>
     </ul>
   </section><section class="cs-section" id="trade-offs-i-made" aria-labelledby="trade-offs-i-made-h">
     <h2 id="trade-offs-i-made-h">Trade-offs I made</h2>
     
-    <ul class="bullets"><li>SSH-based collection means nothing to install on monitored hosts, at the cost of depending on SSH reachability and per-host timeouts.</li><li>A single process with no database keeps operations simple, but it is a single point of failure by design.</li><li>A single admin role keeps the model simple. Per-user authorization does not exist, and the threat model lists that as an accepted risk.</li><li>The audit is read-only. Remediation is a copyable command, not an automated change.</li></ul>
+    <ul class="bullets"><li>SSH-based collection means nothing to install on monitored hosts, at the cost of depending on SSH reachability and per-host timeouts.</li><li>A single process with no database keeps operations simple, but it is a single point of failure by design.</li><li>A single admin role keeps the model simple, at the cost of per-user authorization.</li><li>The audit is read-only. Remediation is a copyable command, not an automated change.</li></ul>
     
   </section><section class="cs-section" id="engineering-lessons" aria-labelledby="engineering-lessons-h">
     <h2 id="engineering-lessons-h">Engineering lessons</h2>
     <p>The project’s own invariants capture what building it reinforced.</p>
-    <ul class="bullets"><li>Unknown stays unknown: a missing metric is never shown as 0, and an unknown policy result is never shown as allowed or denied.</li><li>Data from monitored hosts is data, never interpolated into shell commands.</li><li>Document the residual risks. The threat model lists them, including that there has been no independent third-party security review.</li><li>Measure before claiming. In demo mode with up to 25 synthetic hosts, the repository’s benchmarks recorded 80–134 MB server RSS and a p95 of 7 ms or less for the overview endpoint. These numbers exclude the cost of real SSH and Docker collection, which has not been measured.</li></ul>
+    <ul class="bullets"><li>Unknown stays unknown: a missing metric is never shown as 0, and an unknown policy result is never shown as allowed or denied.</li><li>Data from monitored hosts is data, never interpolated into shell commands.</li><li>Document the residual risks, in the threat model and in the open items below.</li><li>Measure before claiming. In demo mode with up to 25 synthetic hosts, the repository’s benchmarks recorded 80–134 MB server RSS and a p95 of 7 ms or less for the overview endpoint; the cost of real SSH and Docker collection has not been measured.</li></ul>
     
   </section><section class="cs-section" id="documented-open-items" aria-labelledby="documented-open-items-h">
     <h2 id="documented-open-items-h">Documented open items</h2>
@@ -209,7 +187,7 @@
     
   </section><section class="cs-section" id="demo-and-source" aria-labelledby="demo-and-source-h">
       <h2 id="demo-and-source-h">Demo and source</h2>
-      <p>The demo is a static build that simulates the server in your browser using synthetic data. It opens no connections to real infrastructure.</p>
+      <p>The demo runs in your browser on synthetic data and opens no connections to real infrastructure.</p>
       <ul class="bullets">
         <li><a href="https://hardiksethi22.github.io/porchlight/" target="_blank" rel="noopener noreferrer">Live demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/hardiksethi22/porchlight" target="_blank" rel="noopener noreferrer">Source repository<span class="visually-hidden"> (opens in a new tab)</span></a></li>

@@ -1,7 +1,88 @@
 // Project content. Every capability listed here was checked against the
 // repository or package at the time of writing; see README for the process.
+// `internal: true` marks work done at an employer: it has no public repository,
+// demo or screenshots, and is described conceptually with no internal figures.
 
 export const projects = {
+  'mcp-hub': {
+    tier: 1,
+    slug: 'mcp-hub',
+    name: 'MCP Hub',
+    headline: 'A developer portal for discovering, testing and registering MCP servers',
+    metaTitle: 'MCP Hub: internal MCP developer portal',
+    metaDescription:
+      'Case study of MCP Hub, an internal portal for discovering, testing and registering Model Context Protocol servers, and of a Kotlin MCP server prototype.',
+    summary:
+      'An internal developer portal where engineers find, try and register Model Context Protocol (MCP) servers: a searchable catalog, a live tool playground, registration through pull requests and latency and error analytics.',
+    status: 'Internal at Target · primary author · Next.js and TypeScript',
+    internal: true,
+    stack: ['Next.js', 'React', 'TypeScript', 'Model Context Protocol', 'Kotlin', 'Spring AI'],
+    highlights: [
+      'Searchable catalog of MCP servers, with Git as the source of truth and a crawler that finds servers automatically.',
+      'Server pages with tools, health, ownership and quick-connect snippets.',
+      'Live playground: forms generated from each tool’s schema, request history and cURL export.',
+      'Registration through pull requests, so adding a server is reviewed like code.',
+      'Latency and error analytics, and search across the tools of every server.',
+    ],
+    caseStudy: {
+      lead: 'An internal developer portal that makes MCP servers discoverable, inspectable and testable, and a prototype MCP server that gives AI assistants bounded access to identity-platform operations.',
+      sections: [
+        {
+          heading: 'The engineering problem',
+          body: 'As teams expose internal systems to AI assistants through Model Context Protocol (MCP) servers, the servers multiply quickly. Engineers need to know which servers exist, what tools each one offers, who owns it, whether it is healthy and how to connect a client to it. Without one place to look, that knowledge lives in people’s heads and AI integrations are hard to review.',
+        },
+        {
+          heading: 'What MCP Hub does',
+          items: [
+            'A searchable catalog of MCP servers, using Git as the source of truth and a repository crawler to find servers automatically.',
+            'Server pages that show each server’s tools, health and ownership, with quick-connect snippets for common clients.',
+            'A playground that builds a form from each tool’s schema and calls the live server, with request history and cURL export.',
+            'A registration wizard that opens a pull request, so adding or changing a server goes through review.',
+            'Latency and error analytics per server, and search across the tools of every server.',
+          ],
+        },
+        {
+          heading: 'Design decisions',
+          items: [
+            'Git is the source of truth for the catalog, so every change to it is reviewable, attributable and reversible.',
+            'Registration is a pull request rather than a form that writes directly, so governance reuses the review process engineers already trust.',
+            'Forms are generated from tool schemas, so the playground works with any MCP server without hand-built screens.',
+            'Crawling and explicit registration work together: the crawler finds servers nobody registered, and registration adds the ownership and context a crawler cannot infer.',
+          ],
+        },
+        {
+          heading: 'Origin and reception',
+          body: 'MCP Hub began as a hackathon project and kept earning positive feedback from many teams after the hackathon. That feedback is qualitative and self-reported, and I do not publish usage numbers.',
+        },
+        {
+          heading: 'Identity-operations MCP server',
+          body: 'Alongside the portal I designed and built a prototype MCP server, in Kotlin and Spring AI, that lets AI assistants work with identity-platform operations. It began at an internal hackathon and was hardened afterwards for operational use, with caching, metrics and audit logging. It is a prototype and has not been rolled out as a deployed production service.',
+          items: [
+            'Tools are grouped by domain (provisioning, connector health, audit and compliance, reconciliation and user identity), so each tool has a narrow, explainable purpose.',
+            'A triage tool chains individual checks into a single root-cause diagnosis.',
+          ],
+        },
+        {
+          heading: 'My role',
+          body: 'I am the primary author of MCP Hub and built it with a small team. I designed and built the identity-operations MCP server myself. Both are internal to Target.',
+        },
+        {
+          heading: 'Limits and what I do not publish',
+          items: [
+            'Both projects are internal, so there is no public repository, demo or screenshot.',
+            'Internal names, endpoints, counts, adoption figures and security controls are omitted. I do not claim usage numbers for either project.',
+          ],
+        },
+      ],
+    },
+    diagram: {
+      id: 'diagram-mcp-hub',
+      title: 'Illustrative pattern: from discovery to a working connection',
+      alt: 'Illustrative flow: an engineer finds an MCP server in the catalog, inspects its tools and owner, tries a tool in the playground, connects a client and registers or updates the server through a reviewed pull request.',
+      nodes: ['Discover in the catalog', 'Inspect tools and ownership', 'Try a tool in the playground', 'Connect a client', 'Register or update by pull request'],
+      note: 'A generic pattern for illustration. It is not an architecture diagram of any Target system.',
+    },
+  },
   'porchlight': {
     tier: 1,
     slug: 'porchlight',
@@ -43,20 +124,16 @@ export const projects = {
             'Network-aware: Tailscale is a first-class data source, so you see direct versus relayed connections and what your ACL policy says should be reachable.',
             'Security posture next to health: findings link to the host and service they affect.',
             'Administration in context: logs, terminals, files and findings are one click from where a problem shows up.',
-            'One YAML file and no agents: it uses SSH, the Docker API and the Tailscale CLI that already exist, with no telemetry.',
+            'One YAML file, no agents and no telemetry: it uses the SSH, Docker API and Tailscale CLI that already exist.',
           ],
         },
         {
           heading: 'Architecture',
-          body: 'One Node.js process serves a React single-page app and a JSON and streaming API. There is no database, message broker or worker process. That keeps it small enough to run beside the services it watches.',
-        },
-        {
-          heading: 'Technology choices',
-          body: 'TypeScript on both sides. The server has eight runtime dependencies (express, express-rate-limit, ws, ssh2, dockerode, js-yaml, zod and bcryptjs). The client uses React, React Flow for topology graphs, xterm.js for terminals and Tailwind. The container image is a two-stage build on a digest-pinned Node base, runs as a non-root user and has a health check.',
+          body: 'One Node.js process serves a React single-page app and a JSON and streaming API. There is no database, message broker or worker process, and the server has eight runtime dependencies. That keeps it small enough to run beside the services it watches.',
         },
         {
           heading: 'Real-time communication',
-          body: 'Telemetry reaches the browser over Server-Sent Events, which fits one-way streams and reconnects cleanly. WebSockets are used only where the traffic is genuinely bidirectional or high-volume: interactive terminals and log streaming. The server polls hosts only while at least one client is subscribed, and sequence numbers stop a slow poll from overwriting a newer snapshot. If the stream drops, the UI keeps the last data, shows its age and reconnects with backoff.',
+          body: 'Telemetry reaches the browser over Server-Sent Events, which fits one-way streams and reconnects cleanly. WebSockets are used only where the traffic is genuinely bidirectional or high-volume: interactive terminals and log streaming. Sequence numbers stop a slow poll from overwriting a newer snapshot, and if the stream drops the UI keeps the last data, shows its age and reconnects with backoff.',
         },
         {
           heading: 'Failure isolation',
@@ -66,7 +143,6 @@ export const projects = {
             'A failed Docker endpoint falls back to Docker over SSH where configured.',
             'If the Tailscale CLI or API fails, the policy becomes unknown and the UI says so.',
             'A failing audit check reports its own error and the run completes.',
-            'A malformed WebSocket frame closes that socket and nothing else.',
           ],
         },
         {
@@ -76,19 +152,16 @@ export const projects = {
             'Binds to loopback (127.0.0.1 and ::1) and runs read-only by default (READ_ONLY=true), refusing to run in live mode on another address unless authentication is configured.',
             'Host and Origin checks, rate-limited logins, strict SSH host-key verification and a strict Content Security Policy.',
             'File access is confined, with sensitive files refused by default.',
-            'The container runs as non-root on a read-only filesystem, and Docker access goes through a read-only socket proxy.',
+            'The container is a two-stage build on a digest-pinned base and runs as non-root on a read-only filesystem, and Docker access goes through a read-only socket proxy.',
+            'Privacy Mode is visual redaction for sharing screenshots; it is not an access control.',
           ],
-        },
-        {
-          heading: 'Privacy considerations',
-          body: 'Privacy Mode is visual redaction for sharing screenshots; it is not an access control. The public demo runs entirely in the browser on simulated data, so nothing it shows is real infrastructure. Every screenshot on this site comes from that demo.',
         },
         {
           heading: 'Trade-offs I made',
           items: [
             'SSH-based collection means nothing to install on monitored hosts, at the cost of depending on SSH reachability and per-host timeouts.',
             'A single process with no database keeps operations simple, but it is a single point of failure by design.',
-            'A single admin role keeps the model simple. Per-user authorization does not exist, and the threat model lists that as an accepted risk.',
+            'A single admin role keeps the model simple, at the cost of per-user authorization.',
             'The audit is read-only. Remediation is a copyable command, not an automated change.',
           ],
         },
@@ -98,8 +171,8 @@ export const projects = {
           items: [
             'Unknown stays unknown: a missing metric is never shown as 0, and an unknown policy result is never shown as allowed or denied.',
             'Data from monitored hosts is data, never interpolated into shell commands.',
-            'Document the residual risks. The threat model lists them, including that there has been no independent third-party security review.',
-            'Measure before claiming. In demo mode with up to 25 synthetic hosts, the repository’s benchmarks recorded 80–134 MB server RSS and a p95 of 7 ms or less for the overview endpoint. These numbers exclude the cost of real SSH and Docker collection, which has not been measured.',
+            'Document the residual risks, in the threat model and in the open items below.',
+            'Measure before claiming. In demo mode with up to 25 synthetic hosts, the repository’s benchmarks recorded 80–134 MB server RSS and a p95 of 7 ms or less for the overview endpoint; the cost of real SSH and Docker collection has not been measured.',
           ],
         },
         {
@@ -146,19 +219,17 @@ export const projects = {
         },
       ],
       links: ['JSON API · SSE telemetry · WebSocket terminals and logs', 'SSH · Docker API · Tailscale · HTTP'],
-      note: 'In demo mode the same interface runs on synthetic data and opens no connections. The public demo is a static build that simulates the server in the browser.',
     },
+    // The overview screenshot is the page hero, so it is not repeated here.
     screenshots: [
-      { file: 'overview', title: 'Infrastructure overview', caption: 'Cluster health, per-host CPU, memory and disk, and a triage bar of what needs attention.' },
       { file: 'tailmesh', title: 'Tailmesh', caption: 'A Tailscale graph with direct and relayed paths, subnet routers and ACL-derived reachability.' },
       { file: 'audit', title: 'Security Audit', caption: 'Read-only posture checks with evidence, severity and remediation guidance.' },
       { file: 'host-details', title: 'Host details', caption: 'A slide-over with status, load, memory, thermals, health checks and mounted storage.' },
       { file: 'privacy', title: 'Privacy Mode', caption: 'The overview with identifying names and addresses masked, ready to share.' },
       { file: 'apps', title: 'Apps', caption: 'Services by category with five-state health checks and update tracking.' },
       { file: 'flows', title: 'Flows', caption: 'Interactive diagrams of how stacks fit together.' },
-      { file: 'servers', title: 'Servers and disks', caption: 'Per-host hardware, disk and mount health.' },
     ],
-    screenshotNote: 'All screenshots come from the built-in demo mode and use synthetic data. A container-details capture is not included.',
+    screenshotNote: 'All screenshots come from the built-in demo mode and use synthetic data.',
   },
 
   'mcp-label': {
@@ -312,12 +383,6 @@ mcp-label is a heuristic analyzer. It does not prove safety. High impact ≠ mal
     stack: ['Swift', 'SwiftUI', 'MapKit', 'SQLite', 'Keychain', 'Python worker'],
     repo: 'https://github.com/hardiksethi22/tagtrail',
     site: 'https://hardiksethi22.github.io/tagtrail/',
-    facts: [
-      'Three-column SwiftUI workspace with MapKit breadcrumb trails, time-window filters and a demo workspace with synthetic data.',
-      'Evidence-preserving SQLite history in the user’s Application Support folder with owner-only permissions; unknown timestamps are never fabricated.',
-      'Credentials live in the macOS Keychain and reach an isolated Python worker over stdin rather than via files.',
-      'A shared 60-second cooldown limits polling. Sightings are deduplicated using a SHA-256 identity.',
-    ],
     note: 'Public releases are ad-hoc signed, not notarized. The repository currently has no license file and vendors GPLv3 upstream code. No tracker identifiers or location history are shown here.',
     category: 'macOS',
   },
@@ -331,10 +396,6 @@ mcp-label is a heuristic analyzer. It does not prove safety. High impact ≠ mal
       'A private macOS storage diagnostics app focused on read-only analysis, storage growth insights and a native experience.',
     stack: ['Swift 6', 'SwiftUI', 'Swift Package Manager', 'SQLite'],
     private: true,
-    facts: [
-      'Strictly read-only filesystem scanning with baseline comparisons and growth trends.',
-      'Built as a pure Swift package with an automated test suite and a benchmark tool.',
-    ],
     note: 'The source code is private and there is no public link. Details are self-reported, including an automated suite of roughly 80 tests.',
     category: 'macOS',
   },
@@ -348,13 +409,6 @@ mcp-label is a heuristic analyzer. It does not prove safety. High impact ≠ mal
       'A practical automation project that scores large photo collections with Gemini and picks the best images per category, entirely inside Google Workspace.',
     stack: ['Google Apps Script', 'Google Drive', 'Google Sheets', 'Gemini', 'JavaScript'],
     repo: 'https://github.com/hardiksethi22/ai-photo-selector',
-    facts: [
-      'Reads photos from Google Drive and scores them with Gemini in batches.',
-      'Checkpoints every score to a Google Sheet, so a run can be paused and resumed exactly where it stopped.',
-      'Handles the 6-minute Apps Script execution limit by saving progress and continuing from a time-based trigger.',
-      'Retries transient API errors with exponential backoff and throttles requests to respect rate limits.',
-      'Selects the top images per category from configurable quotas.',
-    ],
     note: 'Public demonstrations should use synthetic or approved photographs.',
     category: 'Automation',
   },

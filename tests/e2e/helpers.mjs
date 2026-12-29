@@ -2,6 +2,7 @@ export const PAGES = [
   '/',
   '/experience/',
   '/work/',
+  '/work/mcp-hub/',
   '/work/porchlight/',
   '/work/mcp-label/',
   '/open-source/',

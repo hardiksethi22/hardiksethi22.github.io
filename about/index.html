@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Hardik Sethi</title>
-  <meta name="description" content="About Hardik Sethi: 8+ years of backend and distributed systems engineering, plus open-source developer tools and self-hosted infrastructure.">
+  <meta name="description" content="About Hardik Sethi: 8+ years of backend and distributed systems engineering, plus AI and MCP developer tooling, open source and self-hosted infrastructure.">
   <link rel="canonical" href="https://hardiksethi22.github.io/about/">
   
   <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Hardik Sethi">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About · Hardik Sethi">
-  <meta property="og:description" content="About Hardik Sethi: 8+ years of backend and distributed systems engineering, plus open-source developer tools and self-hosted infrastructure.">
+  <meta property="og:description" content="About Hardik Sethi: 8+ years of backend and distributed systems engineering, plus AI and MCP developer tooling, open source and self-hosted infrastructure.">
   <meta property="og:url" content="https://hardiksethi22.github.io/about/">
   <meta property="og:image" content="https://hardiksethi22.github.io/assets/og/default.png">
   <meta property="og:image:width" content="1200">
@@ -75,9 +75,9 @@
     <section class="section section-flush">
       <div class="container prose-wide">
         <div class="prose">
-          <p>I am a backend and distributed-systems engineer. The domain has changed over my career, from real-time payments to enterprise identity and cybersecurity, but the engineering problems have stayed the same: durable workflows, partial failure and operational visibility. At Target I lead a team of 3–5 engineers working on the identity lifecycle platform and on services that detect and remediate risky access, and I have mentored about 10–15 engineers. Before that, at ACI Worldwide, I built Java payment gateways and owned production support for a major banking customer.</p>
-          <p>I am particularly interested in distributed workflows, event-driven architecture, operational reliability and making complex systems easier to understand, and I am keen to apply that to new problem domains.</p>
-          <p>Outside work, I build open-source developer tools, experiment with self-hosted infrastructure and explore security-conscious AI integrations. I contribute upstream to Vega and SCIM Gateway, and I write about the trade-offs I run into.</p>
+          <p>I am a backend and distributed-systems engineer. The domain has changed, from real-time payments at ACI Worldwide to enterprise identity at Target, but the problems have not: durable workflows, partial failure and operational visibility. At Target I lead a team of <strong class="metric">3–5</strong> engineers on the identity lifecycle platform and have mentored about <strong class="metric">10–15</strong> engineers.</p>
+          <p>I also build AI developer tooling at Target: MCP Hub, an internal portal where engineers discover, test and register Model Context Protocol (MCP) servers, and a prototype MCP server in Kotlin and Spring AI that gives AI assistants bounded, auditable access to identity-platform operations. <a href="../work/mcp-hub/">Read the MCP Hub case study</a>.</p>
+          <p>Outside work I build open-source developer tools such as Porchlight and MCP Label, experiment with self-hosted infrastructure, contribute upstream to Vega and SCIM Gateway, and write about the trade-offs I run into.</p>
           <p class="muted">Based in India. Interested in hard backend and platform problems, in any domain.</p>
           <p class="muted aside">Strong opinions, loosely held: idempotency keys, retry budgets and meetings that could have been a design doc.</p>
         </div>
@@ -91,9 +91,16 @@
     <h3 id="cap-backend-h">Backend and distributed systems</h3>
     <p class="muted">Services and workflows that keep working when dependencies are slow or failing.</p>
     <dl class="cap-classes">
-      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">Java 8, 11, 17 and 21 · Spring Boot · Hibernate/JPA · REST APIs · GraphQL · Microservices · Temporal · Kafka · Event-driven architecture · Redis</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">TypeScript and Node.js (Porchlight, MCP Label)</dd></div><div class="cap-class cap-exploring"><dt>Currently exploring</dt><dd class="mono">Spring AI · Kotlin</dd></div>
+      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">Java 8, 11, 17 and 21 · Spring Boot · Hibernate/JPA · REST APIs · GraphQL · Microservices · Temporal · Kafka · Event-driven architecture · Redis</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">TypeScript and Node.js (Porchlight, MCP Label)</dd></div>
     </dl>
     <p class="cap-proof">Evidence: <a href="../experience/#target">Identity platform</a> · <a href="../experience/#aci">Payment gateways</a></p>
+  </article><article class="capability-group" id="cap-ai" aria-labelledby="cap-ai-h">
+    <h3 id="cap-ai-h">AI and agentic tooling</h3>
+    <p class="muted">Giving AI assistants safe, inspectable access to real systems, and making AI tool permissions understandable.</p>
+    <dl class="cap-classes">
+      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">Model Context Protocol (MCP) · MCP Hub (Next.js, React, TypeScript) · MCP server prototype (Kotlin, Spring AI) · AI-assistant tool integration</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">MCP security analysis (MCP Label) · Gemini API (AI Photo Selector)</dd></div><div class="cap-class cap-exploring"><dt>Currently exploring</dt><dd class="mono">Google Agent Development Kit</dd></div>
+    </dl>
+    <p class="cap-proof">Evidence: <a href="../work/mcp-hub/">MCP Hub</a> · <a href="../work/mcp-label/">MCP Label</a> · <a href="../writing/">Writing</a></p>
   </article><article class="capability-group" id="cap-data" aria-labelledby="cap-data-h">
     <h3 id="cap-data-h">Data and persistence</h3>
     <p class="muted">Choosing storage that matches the access pattern and the failure model.</p>
@@ -126,7 +133,7 @@
     <h3 id="cap-tooling-h">Product and developer tooling</h3>
     <p class="muted">Tools that make complex systems easier to understand.</p>
     <dl class="cap-classes">
-      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">Model Context Protocol (internal developer tooling)</dd></div><div class="cap-class cap-opensource"><dt>Open source</dt><dd class="mono">TypeScript · React Native</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">React · Swift and SwiftUI</dd></div><div class="cap-class cap-exploring"><dt>Currently exploring</dt><dd class="mono">AI agent frameworks (Spring AI, Google ADK)</dd></div>
+      <div class="cap-class cap-opensource"><dt>Open source</dt><dd class="mono">TypeScript · React Native</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">React · Swift and SwiftUI</dd></div>
     </dl>
     <p class="cap-proof">Evidence: <a href="../open-source/#vega">Vega contributions</a> · <a href="../work/mcp-label/">MCP Label</a> · <a href="../work/#tagtrail">TagTrail</a></p>
   </article></div>
@@ -156,7 +163,7 @@
         <ul class="rows"><li class="row"><div class="row-main"><h3>Security Ninja <span class="muted">· Target Corporation</span></h3><p>An embedded product-security champion role within an internal program, including threat modeling for my team’s services. It is a responsibility, not an industry award. <span class="basis" title="Not independently verified">self-reported</span></p></div></li><li class="row"><div class="row-main"><h3>SPOT and Team Awards <span class="muted">· Target Corporation</span></h3><p>Internal peer and team recognition. <span class="basis" title="Not independently verified">self-reported</span></p></div></li><li class="row"><div class="row-main"><h3>Think-a-thon winner <span class="muted">· ACI Worldwide</span></h3><p>Internal innovation event. <span class="basis" title="Not independently verified">self-reported</span></p></div></li><li class="row"><div class="row-main"><h3>Best Team, Ideas in Action <span class="muted">· ACI Worldwide</span></h3><p>Internal innovation event. <span class="basis" title="Not independently verified">self-reported</span></p></div></li></ul>
 
         <h2 class="tier-title" id="community">Community</h2>
-        <ul class="rows"><li class="row"><div class="row-main"><h3>Target CSR school revitalization</h3><p>Led a volunteer effort to repaint classrooms and shared spaces, benefiting 300+ students.</p></div></li><li class="row"><div class="row-main"><h3>DSCI peer learning</h3><p>Ongoing learning and peer exchange on cybersecurity frameworks, since December 2022.</p></div></li></ul>
+        <ul class="rows"><li class="row"><div class="row-main"><h3>Target CSR school revitalization</h3><p>Led a volunteer effort to repaint classrooms and shared spaces, benefiting <strong class="metric">300+</strong> students.</p></div></li><li class="row"><div class="row-main"><h3>DSCI peer learning</h3><p>Ongoing learning and peer exchange on cybersecurity frameworks, since December 2022.</p></div></li></ul>
 
         <h2 class="tier-title" id="education">Education</h2>
         <p><strong>Vellore Institute of Technology</strong><br>Bachelor of Technology, Information Technology, 2014 – 2018 · CGPA 8.55 out of 10</p>

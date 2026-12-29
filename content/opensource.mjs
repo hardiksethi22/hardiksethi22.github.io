@@ -24,7 +24,7 @@ export const upstreams = [
           'Android TV had broken focus scaling, layout-shifting focus borders, D-pad routing gaps, untrapped modals, screen remounts on focus changes and double-firing remote key presses.',
         contribution:
           'Fixed Reanimated spring damping coefficients and native-driver focus/press motion while keeping mobile paths free of TV focus hooks. Repaired D-pad focus routing across Home, Search, Library, Settings and Downloads, added 4-direction modal focus traps with a UIManager device-focus fallback, and ignored Android TV ACTION_UP key-release events so playback and seek controls no longer double-fire, backed by unit tests.',
-        impact: 'Merged by the maintainer. Diff size +2,520 / −842 across 38 files.',
+        impact: 'Merged by the maintainer. Diff size **+2,520 / −842** across 38 files.',
       },
       {
         number: 740,
@@ -36,7 +36,7 @@ export const upstreams = [
         problem: 'Managing a long list of downloads and following new episodes required manual steps.',
         contribution:
           'Added swipe actions on downloads, ten sort options and an opt-in, per-show auto-download setting for followed shows. Auto-download reuses the existing download pipeline, so concurrency limits, queue ordering and Wi-Fi-only settings still apply.',
-        impact: 'Merged by the maintainer. Diff size +1,073 / −190 across 9 files.',
+        impact: 'Merged by the maintainer. Diff size **+1,073 / −190** across 9 files.',
       },
       {
         number: 733,
@@ -47,7 +47,7 @@ export const upstreams = [
         areas: ['Downloads'],
         problem: 'Pausing or resuming many downloads meant acting on each one.',
         contribution: 'Added bulk pause and resume actions. The pause action also covers queued downloads, so the queue does not start new work while paused.',
-        impact: 'Merged by the maintainer. Diff size +193 / −16 across 3 files.',
+        impact: 'Merged by the maintainer. Diff size **+193 / −16** across 3 files.',
       },
       {
         number: 732,
@@ -58,7 +58,7 @@ export const upstreams = [
         areas: ['Library', 'Search'],
         problem: 'Finding a title in a large library required scrolling.',
         contribution: 'Added Library search that ignores case and accents and matches all typed words in any order, with tests.',
-        impact: 'Merged by the maintainer. Diff size +168 / −7 across 3 files.',
+        impact: 'Merged by the maintainer. Diff size **+168 / −7** across 3 files.',
       },
       {
         number: 619,
@@ -70,7 +70,7 @@ export const upstreams = [
         problem: 'Viewers could not switch the player between remaining and total playback time.',
         contribution:
           'Added a tap-to-toggle between remaining and total time, consistent HH:MM:SS formatting, a seek-delta preview and a persisted “Show remaining time” setting. The change covers the mobile player, TV and Cast controls and the remote scrubber, and includes unit tests.',
-        impact: 'Merged by the maintainer. Diff size +771 / −284 across 9 files.',
+        impact: 'Merged by the maintainer. Diff size **+771 / −284** across 9 files.',
       },
     ],
   },
@@ -93,7 +93,7 @@ export const upstreams = [
         areas: ['SOAP plugin', 'Group membership'],
         problem: 'An await inside Array.forEach is not awaited by the caller, so the surrounding code can continue before the asynchronous work has finished.',
         contribution: 'Replaced the forEach with a for…of loop in the SOAP plugin’s group modification path so each member operation completes in order, and returned an explicit value.',
-        impact: 'Merged by the maintainer. Diff size +3 / −4 in one file, lib/plugin-soap.ts.',
+        impact: 'Merged by the maintainer. Diff size **+3 / −4** in one file, lib/plugin-soap.ts.',
       },
       {
         number: 153,
@@ -104,7 +104,7 @@ export const upstreams = [
         areas: ['Loki plugin', 'Group membership'],
         problem: 'The same forEach-with-await pattern in the Loki plugin’s group modification path.',
         contribution: 'Replaced the forEach with a for…of loop so member additions and removals run sequentially and are awaited.',
-        impact: 'Merged by the maintainer. Diff size +3 / −3 in one file, lib/plugin-loki.ts.',
+        impact: 'Merged by the maintainer. Diff size **+3 / −3** in one file, lib/plugin-loki.ts.',
       },
     ],
     why: 'SCIM is the interoperability protocol behind much automated identity provisioning, so correctness bugs in group handling directly affect who ends up with which access. It connects to my professional work on identity lifecycle systems.',

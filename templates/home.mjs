@@ -1,12 +1,10 @@
-import { html } from '../scripts/lib/html.mjs';
-import { site, yearsOfExperience, heroFacts, telemetry, metricsNote, pillars } from '../content/site.mjs';
+import { html, rich } from '../scripts/lib/html.mjs';
+import { site, yearsOfExperience, heroFacts, telemetry, metricsNote } from '../content/site.mjs';
 import { experience } from '../content/experience.mjs';
 import { projects } from '../content/projects.mjs';
 import { upstreams } from '../content/opensource.mjs';
-import { lab } from '../content/lab.mjs';
-import { skillGroups } from '../content/skills.mjs';
-import { icon, ext, link, sectionHead, tags, copyEmail, formatDate, yearsSpan, specMark } from './components.mjs';
-import { articleCards } from './writing.mjs';
+import { aiWork, aiIntro, aiProjectCount } from '../content/ai.mjs';
+import { icon, ext, link, sectionHead, dotted, copyEmail, yearsSpan, specMark } from './components.mjs';
 
 const years = yearsSpan;
 
@@ -21,7 +19,7 @@ function hero() {
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">${site.tagline}</h1>
-          <p class="lead">I design and operate distributed backend systems — durable workflows, event-driven services and production reliability. Over ${years()} years I have applied them to enterprise identity, cybersecurity and real-time payments, while shipping open-source infrastructure and AI security tooling.</p>
+          <p class="lead">I design and operate distributed backend systems — durable workflows, event-driven services and production reliability. For ${years()} years I have applied them to enterprise identity, cybersecurity and real-time payments. Today I also build MCP and AI developer tooling at Target, and ship open-source infrastructure and AI security tools.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="${site.resumePdf}" download>${icon('download')} Download resume</a>
             <a class="btn btn-outline" href="/work/">Explore my work ${icon('arrow')}</a>
@@ -33,44 +31,28 @@ function hero() {
             <li>${link('/resume/', [icon('print'), 'Web resume'], 'social-link')}</li>
             <li>${link('/contact/', [icon('mail'), site.email], 'social-link')}</li>
           </ul>
-          <p class="hero-location">Based in ${site.location} (${site.timezone}) · Hard backend and platform problems, in any domain.</p>
+          <p class="hero-location">Based in ${site.location} · ${site.timezone} · Hard backend and platform problems, in any domain.</p>
         </div>
         <aside class="hero-facts" aria-labelledby="facts-title">
           <h2 class="facts-title" id="facts-title"><span>System profile</span><span class="mono">PINOUT</span></h2>
           <dl>
-            ${heroFacts.map((fact) => html`<div class="fact"><dt>${fact.label}</dt><dd>${fact.value}${fact.note ? html`<span class="fact-note">${fact.note}</span>` : ''}</dd></div>`)}
+            ${heroFacts.map((fact) => html`<div class="fact"><dt>${fact.label}</dt><dd>${dotted(fact.value)}${fact.note ? html`<span class="fact-note">${rich(fact.note)}</span>` : ''}</dd></div>`)}
           </dl>
         </aside>
       </div>
       <div class="telemetry-wrap" id="impact">
         <ul class="telemetry" aria-label="Key engineering metrics">
           ${telemetry.map((item) => {
-            const val = item.value.includes('{years}') ? years() : item.value.replace('{prs}', String(totalPrs));
+            const val = item.value.includes('{years}') ? years() : item.value.replace('{prs}', String(totalPrs)).replace('{mcp}', String(aiProjectCount));
             return html`<li class="telemetry-cell">
               <p class="telemetry-value">${val}</p>
               <p class="telemetry-label">${item.label}</p>
-              <p class="telemetry-note mono">${item.note}</p>
+              <p class="telemetry-note mono">${dotted(item.note)}</p>
             </li>`;
           })}
         </ul>
         <p class="footnote">${metricsNote}</p>
       </div>
-    </div>
-  </section>`;
-}
-
-function focus() {
-  return html`<section class="section section-band" aria-labelledby="focus-title">
-    <div class="container">
-      ${sectionHead({ eyebrow: 'Core discipline', title: 'What I deliver', id: 'focus-title' })}
-      <ol class="spec-grid">
-        ${pillars.map((pillar, i) => html`<li class="spec-col">
-          <span class="spec-idx mono">D${i + 1}</span>
-          <h3>${pillar.title}</h3>
-          <p>${pillar.text}</p>
-          ${link(pillar.href, [pillar.cta, ' ', icon('arrow', { size: 16 })], 'text-link')}
-        </li>`)}
-      </ol>
     </div>
   </section>`;
 }
@@ -93,13 +75,35 @@ function experienceSummary() {
           <div class="timeline-body">
             <h3>${job.role}, ${job.company}</h3>
             <p class="muted">${job.domain}</p>
-            <p>${job.summary}</p>
-            <ul class="bullets">${job.achievements.slice(0, 3).map((item) => html`<li>${item.text}</li>`)}</ul>
-            ${tags(job.stack.slice(0, 6))}
+            <p>${rich(job.summary)}</p>
             <p>${link(`/experience/#${job.id}`, ['Read the case study ', icon('arrow', { size: 16 })], 'text-link')}</p>
           </div>
         </li>`)}
       </ol>
+    </div>
+  </section>`;
+}
+
+function aiSection() {
+  return html`<section class="section" id="ai" aria-labelledby="ai-title">
+    <div class="container">
+      ${sectionHead({
+        eyebrow: 'AI & MCP engineering',
+        title: 'MCP servers and AI tooling, built for real systems',
+        lede: aiIntro,
+        id: 'ai-title',
+        action: link('/work/mcp-hub/', ['MCP Hub case study ', icon('arrow', { size: 16 })], 'text-link'),
+      })}
+      <ul class="rows">
+        ${aiWork.map((item) => html`<li class="row">
+          <div class="row-main">
+            <p class="row-meta mono">${item.kind}</p>
+            <h3>${link(item.href, item.name)}</h3>
+            <p>${item.text}</p>
+            <p>${link(item.href, [item.cta, ' ', icon('arrow', { size: 16 })], 'text-link')}</p>
+          </div>
+        </li>`)}
+      </ul>
     </div>
   </section>`;
 }
@@ -113,7 +117,6 @@ function spotlight() {
       ${sectionHead({
         eyebrow: 'Selected work',
         title: 'Shipped systems & developer tooling',
-        lede: 'Two flagship projects with full architecture write-ups and trade-offs, followed by compact independent builds.',
         id: 'spotlight-title',
         action: link('/work/', ['All work ', icon('arrow', { size: 16 })], 'text-link'),
       })}
@@ -137,8 +140,6 @@ function spotlight() {
         </figure>
         <div class="feature-lead-body">
           <p class="lead">${pl.summary}</p>
-          <ul class="bullets bullets-2col">${pl.highlights.slice(0, 4).map((item) => html`<li>${item}</li>`)}</ul>
-          ${tags(pl.stack.slice(0, 8))}
         </div>
       </article>
 
@@ -147,8 +148,6 @@ function spotlight() {
           <p class="feature-meta mono"><span class="status">Flagship · npm</span> · ${ml.status}</p>
           <h3>${ml.name}: ${ml.headline}</h3>
           <p>${ml.summary}</p>
-          <ul class="bullets">${ml.highlights.slice(0, 4).map((item) => html`<li>${item}</li>`)}</ul>
-          ${tags(ml.stack)}
           <div class="cta-row">
             <a class="btn btn-primary" href="/work/${ml.slug}/">Case study ${icon('arrow')}</a>
             ${ext(ml.npm, [icon('package'), 'npm'], { className: 'btn btn-outline' })}
@@ -164,131 +163,16 @@ function spotlight() {
         </figure>
       </article>
 
-      <div class="subhead" id="projects">
-        <h3>Additional builds</h3>
+      <div class="subhead" id="opensource">
+        <h3>Merged open-source contributions</h3>
       </div>
-      <div class="table-wrap" tabindex="0" role="group" aria-label="Additional independent projects">
-        <table class="data-table ledger-table">
-          <thead>
-            <tr>
-              <th scope="col">Project</th>
-              <th scope="col">Status</th>
-              <th scope="col">Summary</th>
-              <th scope="col">Stack</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${['tagtrail', 'storage-compass', 'ai-photo-selector'].map((key) => {
-              const p = projects[key];
-              return html`<tr>
-                <th scope="row"><a href="/work/#${p.slug}">${p.name}</a></th>
-                <td><span class="status${p.private ? '' : ' status-ok'}">${p.private ? 'Private' : 'Public'}</span></td>
-                <td>${p.summary}</td>
-                <td class="mono small">${p.stack.slice(0, 4).join(' · ')}</td>
-              </tr>`;
-            })}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>`;
-}
-
-function openSourceSummary() {
-  return html`<section class="section" id="opensource" aria-labelledby="oss-title">
-    <div class="container">
-      ${sectionHead({
-        eyebrow: 'Open source ledger',
-        title: 'Merged upstream contributions',
-        lede: 'Every entry links straight to its merged pull request. Closed and unmerged PRs are excluded.',
-        id: 'oss-title',
-        action: link('/open-source/', ['Full ledger ', icon('arrow', { size: 16 })], 'text-link'),
-      })}
-      <div class="table-wrap" tabindex="0" role="group" aria-label="Merged open-source pull requests">
-        <table class="data-table ledger-table">
-          <thead>
-            <tr>
-              <th scope="col">PR</th>
-              <th scope="col">Repository</th>
-              <th scope="col">Change</th>
-              <th scope="col">Status</th>
-              <th scope="col">Merged</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${upstreams.flatMap((up) =>
-              up.contributions.map((pr) => html`<tr>
-                <th scope="row" class="mono">${ext(`${up.url}/pull/${pr.number}`, `#${pr.number}`)}</th>
-                <td class="mono small"><a href="/open-source/#${up.id}">${up.repo}</a></td>
-                <td>${pr.title}</td>
-                <td><span class="status status-ok">${pr.status}</span></td>
-                <td class="mono small nowrap">${formatDate(pr.date, { month: 'short' })}</td>
-              </tr>`),
-            )}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>`;
-}
-
-function labTeaser() {
-  return html`<section class="section section-band" id="homelab" aria-labelledby="lab-title">
-    <div class="container">
-      ${sectionHead({
-        eyebrow: 'Engineering lab',
-        title: lab.headline,
-        lede: lab.intro,
-        id: 'lab-title',
-        action: link('/lab/', ['Explore topology ', icon('arrow', { size: 16 })], 'text-link'),
-      })}
-      <ul class="chips-inline" aria-label="Lab topics">${lab.topics.slice(0, 6).map((t) => html`<li>${t}</li>`)}</ul>
-    </div>
-  </section>`;
-}
-
-function writingSummary() {
-  return html`<section class="section" id="writing" aria-labelledby="writing-title">
-    <div class="container">
-      ${sectionHead({
-        eyebrow: 'Technical writing',
-        title: 'Notes on systems, trade-offs and AI tooling',
-        id: 'writing-title',
-        action: link('/writing/', ['All writing ', icon('arrow', { size: 16 })], 'text-link'),
-      })}
-      ${articleCards({ limit: 3 })}
-    </div>
-  </section>`;
-}
-
-function capabilities() {
-  return html`<section class="section section-band" id="stack" aria-labelledby="stack-title">
-    <div class="container">
-      ${sectionHead({
-        eyebrow: 'Capabilities matrix',
-        title: 'Production stack, grouped by outcome',
-        lede: 'The About page separates professional, open-source, personal and exploratory experience.',
-        id: 'stack-title',
-        action: link('/about/#capabilities', ['Full breakdown ', icon('arrow', { size: 16 })], 'text-link'),
-      })}
-      <div class="table-wrap" tabindex="0" role="group" aria-label="Capabilities and technologies">
-        <table class="data-table ledger-table">
-          <thead>
-            <tr>
-              <th scope="col">Domain</th>
-              <th scope="col">Outcome</th>
-              <th scope="col">Primary technologies</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${skillGroups.map((group) => html`<tr>
-              <th scope="row">${group.title}</th>
-              <td>${group.outcome}</td>
-              <td class="mono small">${(group.items.production ?? group.items.personal).slice(0, 7).join(' · ')}</td>
-            </tr>`)}
-          </tbody>
-        </table>
-      </div>
+      <ul class="rows rows-compact" aria-label="Open-source projects with merged pull requests">
+        ${upstreams.map((up) => html`<li class="row row-compact">
+          <span class="row-main"><a href="/open-source/#${up.id}">${up.repo}</a><span class="muted"> · ${up.description}</span></span>
+          <span class="mono muted nowrap">${up.contributions.length} merged</span>
+        </li>`)}
+      </ul>
+      <p class="footnote">${link('/open-source/', ['Every merged pull request, with links ', icon('arrow', { size: 16 })], 'text-link')}</p>
     </div>
   </section>`;
 }
@@ -328,14 +212,14 @@ export function homePage() {
       worksFor: { '@type': 'Organization', name: 'Target Corporation' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Vellore Institute of Technology' },
       address: { '@type': 'PostalAddress', addressCountry: 'IN' },
-      knowsAbout: ['Distributed systems', 'Backend engineering', 'Workflow orchestration', 'Event-driven architecture', 'Platform engineering', 'Identity and access management', 'Real-time payments', 'ISO 20022', 'Java', 'Spring Boot', 'Apache Kafka', 'Temporal', 'Model Context Protocol'],
+      knowsAbout: ['Distributed systems', 'Backend engineering', 'Workflow orchestration', 'Event-driven architecture', 'Platform engineering', 'Identity and access management', 'Real-time payments', 'ISO 20022', 'Java', 'Spring Boot', 'Apache Kafka', 'Temporal', 'Model Context Protocol', 'AI agent tooling', 'Spring AI', 'Kotlin'],
     },
   };
   return {
     path: '/',
     title: site.name,
-    description: `Senior Software Engineer with ${yearsOfExperience()}+ years building reliable backend and distributed systems, applied to enterprise identity, cybersecurity and payments.`,
+    description: `Senior Software Engineer with ${yearsOfExperience()}+ years in backend and distributed systems, applied to identity, cybersecurity and payments, now building MCP and AI tooling.`,
     jsonld: person,
-    body: html`${hero()}${focus()}${experienceSummary()}${spotlight()}${openSourceSummary()}${labTeaser()}${writingSummary()}${capabilities()}${contact()}`,
+    body: html`${hero()}${experienceSummary()}${aiSection()}${spotlight()}${contact()}`,
   };
 }

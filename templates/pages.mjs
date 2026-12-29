@@ -1,4 +1,4 @@
-import { html, raw } from '../scripts/lib/html.mjs';
+import { html, raw, rich } from '../scripts/lib/html.mjs';
 import { site, yearsOfExperience } from '../content/site.mjs';
 import { experience, education, caseStudies } from '../content/experience.mjs';
 import { projects, tierLabels } from '../content/projects.mjs';
@@ -18,14 +18,14 @@ function pageHead({ eyebrow, title, lede, id = 'page-title', actions }) {
 }
 
 function bulletList(items) {
-  return html`<ul class="bullets">${items.map((item) => html`<li>${item}</li>`)}</ul>`;
+  return html`<ul class="bullets">${items.map((item) => html`<li>${rich(item)}</li>`)}</ul>`;
 }
 
 function csSection(section, extra = '') {
   const id = slugify(section.heading);
   return html`<section class="cs-section" id="${id}" aria-labelledby="${id}-h">
     <h2 id="${id}-h">${section.heading}</h2>
-    ${section.body ? html`<p>${section.body}</p>` : ''}
+    ${section.body ? html`<p>${rich(section.body)}</p>` : ''}
     ${section.items ? bulletList(section.items) : ''}
     ${extra}
   </section>`;
@@ -41,26 +41,18 @@ function jobArticle(job) {
       <h2 id="${job.id}-h">${job.role}, ${job.company}</h2>
       <p class="muted">${job.domain}</p>
     </header>
-    <p class="lead">${job.summary}</p>
-    <div class="two-col">
-      <div>
-        <h3>What I do</h3>
-        ${bulletList(job.responsibilities)}
-      </div>
-      <div>
-        <h3>Engineering challenges</h3>
-        ${bulletList(job.challenges)}
-      </div>
-    </div>
+    <p class="lead">${rich(job.summary)}</p>
+    <h3>What I do</h3>
+    ${bulletList(job.responsibilities)}
     <h3>Selected achievements ${basisBadge('self-reported')}</h3>
-    <ul class="bullets">${job.achievements.map((a) => html`<li>${a.text}</li>`)}</ul>
+    <ul class="bullets">${job.achievements.map((a) => html`<li>${rich(a.text)}</li>`)}</ul>
     ${tags(job.stack)}
     <div class="case-study" id="${job.id}-case-study">
       <p class="eyebrow">Case study</p>
       <h3 class="case-title">${study.title}</h3>
-      <p>${study.intro}</p>
+      <p>${rich(study.intro)}</p>
       ${study.sections.map(
-        (s) => html`<section class="cs-sub"><h4>${s.heading}</h4>${s.body ? html`<p>${s.body}</p>` : ''}${s.items ? bulletList(s.items) : ''}</section>`,
+        (s) => html`<section class="cs-sub"><h4>${s.heading}</h4>${s.body ? html`<p>${rich(s.body)}</p>` : ''}${s.items ? bulletList(s.items) : ''}</section>`,
       )}
       ${flowDiagram({ ...study.diagram, note: 'A generic pattern for illustration. It is not an architecture diagram of any employer’s or customer’s system.' })}
     </div>
@@ -75,7 +67,7 @@ export function experiencePage() {
     body: html`${pageHead({
       eyebrow: 'Experience',
       title: 'Building systems that have to be correct',
-      lede: 'Two employers, two domains and one habit: designing for partial failure and being able to explain what happened afterwards. Employer details are described at a public-safe level of abstraction.',
+      lede: 'Two employers, two domains and one habit: designing for partial failure and being able to explain what happened afterwards. Employer details are kept at a public-safe level: internal service names, topology and security controls are omitted.',
     })}
     <section class="section section-flush">
       <div class="container prose-wide">
@@ -96,23 +88,24 @@ export function experiencePage() {
 /* ---------- Work ---------- */
 
 export function workPage() {
+  const mh = projects['mcp-hub'];
   const ht = projects['porchlight'];
   const ml = projects['mcp-label'];
   const independents = ['tagtrail', 'storage-compass', 'ai-photo-selector'].map((k) => projects[k]);
   return {
     path: '/work/',
     title: 'Selected work',
-    description: 'Independent engineering projects by Hardik Sethi: Porchlight, MCP Label, TagTrail, Storage Compass and AI Photo Selector.',
+    description: 'Selected engineering work by Hardik Sethi: MCP Hub, Porchlight, MCP Label, TagTrail, Storage Compass and AI Photo Selector.',
     body: html`${pageHead({
       eyebrow: 'Selected work',
       title: 'Projects I built, and what I learned building them',
-      lede: 'Two flagship projects with full case studies, then smaller independent experiments. Open-source contributions to other people’s projects are on their own page.',
+      lede: 'Three flagship projects with case studies, then smaller independent experiments. MCP Hub is internal to Target, so it is described conceptually. Open-source contributions to other people’s projects are on their own page.',
     })}
     <section class="section section-flush" id="flagship">
       <div class="container prose-wide">
         <h2 class="tier-title">${tierLabels[1]}</h2>
         <ul class="rows">
-          ${[ht, ml].map((p) => html`<li class="row">
+          ${[mh, ht, ml].map((p) => html`<li class="row">
             <div class="row-main">
               <h3><a href="/work/${p.slug}/">${p.name}: ${p.headline}</a></h3>
               <p>${p.summary}</p>
@@ -134,7 +127,6 @@ export function workPage() {
               <p class="eyebrow">${p.category}${p.private ? ' · Private repository' : ''}</p>
               <h3 id="${p.slug}-h">${p.name}: ${p.headline}</h3>
               <p>${p.summary}</p>
-              ${bulletList(p.facts)}
               <p class="footnote">${p.note}</p>
               ${tags(p.stack)}
               <div class="cta-row">
@@ -198,14 +190,14 @@ function porchlightBlocks(p) {
     let extra = '';
     if (s.heading === 'Architecture') extra = laneDiagram(p.architecture);
     blocks.push({ id, title: s.heading, html: csSection(s, extra) });
-    if (s.heading === 'Privacy considerations') blocks.push({ id: 'screenshots', title: 'Screenshots', html: gallery(p) });
+    if (s.heading === 'Security boundaries') blocks.push({ id: 'screenshots', title: 'Screenshots', html: gallery(p) });
   }
   blocks.push({
     id: 'demo-and-source',
     title: 'Demo and source',
     html: html`<section class="cs-section" id="demo-and-source" aria-labelledby="demo-and-source-h">
       <h2 id="demo-and-source-h">Demo and source</h2>
-      <p>The demo is a static build that simulates the server in your browser using synthetic data. It opens no connections to real infrastructure.</p>
+      <p>The demo runs in your browser on synthetic data and opens no connections to real infrastructure.</p>
       <ul class="bullets">
         <li>${ext(p.demo, 'Live demo')}</li>
         <li>${ext(p.repo, 'Source repository')}</li>
@@ -257,36 +249,75 @@ function mcpLabBlocks(p) {
   return blocks;
 }
 
+function mcpHubBlocks(p) {
+  const blocks = [];
+  for (const s of p.caseStudy.sections) {
+    const id = slugify(s.heading);
+    const extra = s.heading === 'Design decisions' ? flowDiagram(p.diagram) : '';
+    blocks.push({ id, title: s.heading, html: csSection(s, extra) });
+  }
+  blocks.push({
+    id: 'related',
+    title: 'Related',
+    html: html`<section class="cs-section" id="related" aria-labelledby="related-h">
+      <h2 id="related-h">Related</h2>
+      <ul class="bullets">
+        <li>${link('/work/mcp-label/', 'MCP Label: an open-source CLI that explains what an MCP server config can do before you install it')}</li>
+        <li>${link('/writing/', 'Writing: building a governed MCP server with Spring AI and Kotlin')}</li>
+        <li>${link('/experience/#target', 'My role and the wider identity platform work at Target')}</li>
+      </ul>
+    </section>`,
+  });
+  return blocks;
+}
+
+const caseStudyBlocks = { porchlight: porchlightBlocks, 'mcp-label': mcpLabBlocks, 'mcp-hub': mcpHubBlocks };
+
+function caseStudyActions(p) {
+  if (p.slug === 'porchlight') {
+    return html`${ext(p.demo, ['Live demo ', icon('external', { size: 16 })], { className: 'btn btn-primary' })}${ext(p.repo, [icon('github'), 'GitHub'], { className: 'btn btn-outline' })}`;
+  }
+  if (p.slug === 'mcp-label') {
+    return html`${ext(p.npm, [icon('package'), 'npm'], { className: 'btn btn-primary' })}${ext(p.repo, [icon('github'), 'GitHub'], { className: 'btn btn-outline' })}`;
+  }
+  return html`${link('/work/mcp-label/', ['Public companion: MCP Label ', icon('arrow', { size: 16 })], 'btn btn-primary')}${link('/experience/#target', 'Role at Target', 'btn btn-outline')}`;
+}
+
+// Internal (employer) work has no repository to point at, so it is described as an article.
+function caseStudyJsonLd(p) {
+  const author = { '@type': 'Person', name: site.name, url: site.url };
+  if (p.internal) {
+    return { '@context': 'https://schema.org', '@type': 'TechArticle', headline: p.metaTitle ?? p.name, description: p.summary, about: 'Model Context Protocol', author };
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: p.name,
+    description: p.summary,
+    codeRepository: p.repo,
+    programmingLanguage: 'TypeScript',
+    license: 'https://opensource.org/licenses/MIT',
+    author,
+  };
+}
+
 export function caseStudyPage(slug) {
   const p = projects[slug];
-  const blocks = slug === 'porchlight' ? porchlightBlocks(p) : mcpLabBlocks(p);
-  const actions =
-    slug === 'porchlight'
-      ? html`${ext(p.demo, ['Live demo ', icon('external', { size: 16 })], { className: 'btn btn-primary' })}${ext(p.repo, [icon('github'), 'GitHub'], { className: 'btn btn-outline' })}`
-      : html`${ext(p.npm, [icon('package'), 'npm'], { className: 'btn btn-primary' })}${ext(p.repo, [icon('github'), 'GitHub'], { className: 'btn btn-outline' })}`;
+  const blocks = caseStudyBlocks[slug](p);
   return {
     path: `/work/${slug}/`,
     title: p.metaTitle ?? `${p.name}: ${p.headline}`,
     description: p.metaDescription ?? p.summary,
     modules: slug === 'porchlight' ? ['/assets/js/gallery.js'] : [],
-    jsonld: {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareSourceCode',
-      name: p.name,
-      description: p.summary,
-      codeRepository: p.repo,
-      programmingLanguage: 'TypeScript',
-      license: 'https://opensource.org/licenses/MIT',
-      author: { '@type': 'Person', name: site.name, url: site.url },
-    },
+    jsonld: caseStudyJsonLd(p),
     body: html`<section class="page-head">
       <div class="container">
-        <p class="eyebrow"><a href="/work/">Selected work</a> · Flagship project</p>
+        <p class="eyebrow"><a href="/work/">Selected work</a> · Flagship project${p.internal ? ' · Internal to Target' : ''}</p>
         <h1 class="section-title" id="page-title">${p.name}</h1>
         <p class="subtitle">${p.headline}</p>
         <p class="lede">${p.summary}</p>
         <p class="row-meta mono">${p.status}</p>
-        <div class="cta-row">${actions}</div>
+        <div class="cta-row">${caseStudyActions(p)}</div>
       </div>
     </section>
     ${slug === 'porchlight'
@@ -322,7 +353,7 @@ function prArticle(up, pr) {
     <dl class="pr-facts">
       <div><dt>The problem</dt><dd>${pr.problem}</dd></div>
       <div><dt>My contribution</dt><dd>${pr.contribution}</dd></div>
-      <div><dt>Outcome</dt><dd>${pr.impact}</dd></div>
+      <div><dt>Outcome</dt><dd>${rich(pr.impact)}</dd></div>
     </dl>
     ${tags(pr.areas, { label: 'Areas' })}
     <p>${ext(url, [`Pull request #${pr.number} `, icon('external', { size: 16 })], { className: 'text-link' })}</p>

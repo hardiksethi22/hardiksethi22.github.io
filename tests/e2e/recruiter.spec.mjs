@@ -40,7 +40,7 @@ test('the snapshot stays readable on a narrow screen', async ({ page }) => {
 
 test('the résumé lists a short set of certifications and links to the full list', async ({ page }) => {
   await page.goto('/resume/');
-  const section = page.locator('#r-cert').locator('..');
+  const section = page.locator('#r-edu').locator('..');
   await expect(section).toContainText('Oracle Certified Associate');
   await expect(section).toContainText('Cloud Security Fundamentals');
   await expect(section).not.toContainText('Prepare Data for ML APIs');

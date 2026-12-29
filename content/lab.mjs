@@ -143,8 +143,8 @@ export const labExperiments = [
   },
   {
     title: 'Agents and MCP servers',
-    text: 'I am exploring agent frameworks (Spring AI and Google’s Agent Development Kit) and writing about governed MCP servers. This is exploration, not production experience.',
-    href: '/writing/',
-    cta: 'See the writing',
+    text: 'At work I built MCP Hub and a prototype identity-operations MCP server around one question: how do AI assistants get safe, inspectable access to real systems? Alongside that I am exploring Google’s Agent Development Kit and writing about governed MCP servers.',
+    href: '/work/mcp-hub/',
+    cta: 'Read the MCP Hub case study',
   },
 ];

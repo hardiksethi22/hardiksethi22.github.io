@@ -189,6 +189,12 @@ pre {
   margin: 0;
 }
 
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
 p + p {
   margin-top: 0.9rem;
 }
@@ -370,8 +376,13 @@ main:focus {
   font-size: 0.84rem;
 }
 
-.btn[hidden] {
+/* Shown from first paint when JS is on (the `js` class is set in <head>), so revealing it never shifts the layout. */
+.btn[data-print] {
   display: none;
+}
+
+.js .btn[data-print] {
+  display: inline-flex;
 }
 
 .text-link {
@@ -912,6 +923,30 @@ html:not(.js) .theme-toggle {
   font-weight: 400;
 }
 
+/* "A · B · C" lists wrap by whole part; a separator that would start a line lands in the clipped margin. */
+.fact dd,
+.telemetry-note {
+  overflow: hidden;
+}
+
+.dotted {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -1.1em;
+}
+
+.dotted > span {
+  position: relative;
+  padding-left: 1.1em;
+}
+
+.dot {
+  position: absolute;
+  left: 0;
+  width: 1.1em;
+  text-align: center;
+}
+
 .snapshot-wrap {
   margin-block: 2rem;
 }
@@ -998,6 +1033,7 @@ html:not(.js) .theme-toggle {
   font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 .telemetry-note {
@@ -1009,49 +1045,6 @@ html:not(.js) .theme-toggle {
 
 .telemetry-wrap .footnote {
   margin-top: 0.7rem;
-}
-
-/* ---------- Core discipline grid (stepped ledger, zero rounded boxes) ---------- */
-
-.spec-grid {
-  display: grid;
-  gap: 1px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: var(--border);
-  border: 1px solid var(--border);
-}
-
-@media (min-width: 52rem) {
-  .spec-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.spec-col {
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem 1.6rem;
-  background: var(--surface);
-}
-
-.spec-idx {
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-
-.spec-col h3 {
-  margin-top: 0.5rem;
-  font-size: 1.2rem;
-}
-
-.spec-col p {
-  margin: 0.55rem 0 1.1rem;
-  font-size: 0.96rem;
-  flex: 1;
 }
 
 /* ---------- Timeline ---------- */
@@ -1096,11 +1089,6 @@ html:not(.js) .theme-toggle {
   margin-top: 0.45rem;
 }
 
-.timeline-body .tags,
-.timeline-body .bullets {
-  margin-top: 0.85rem;
-}
-
 /* ---------- Lists, tags, status, rows ---------- */
 
 .bullets {
@@ -1115,14 +1103,6 @@ html:not(.js) .theme-toggle {
 
 .bullets li::marker {
   color: var(--accent);
-}
-
-@media (min-width: 52rem) {
-  .bullets-2col {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 2rem;
-  }
 }
 
 .tags {
@@ -1143,25 +1123,6 @@ html:not(.js) .theme-toggle {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   line-height: 1.45;
-}
-
-.chips-inline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chips-inline li {
-  padding: 0.32rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
 }
 
 .rows {
@@ -1262,6 +1223,11 @@ html:not(.js) .theme-toggle {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+/* A bold key figure such as 30–45/s must never wrap mid-number. */
+.metric {
   white-space: nowrap;
 }
 
@@ -1436,15 +1402,6 @@ html:not(.js) .theme-toggle {
 .data-table tbody tr:last-child th,
 .data-table tbody tr:last-child td {
   border-bottom: 0;
-}
-
-.ledger-table a {
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.ledger-table a:hover {
-  text-decoration: underline;
 }
 
 /* ---------- Contact (reverse-contrast carbon anchor band) ---------- */
@@ -1626,17 +1583,6 @@ html:not(.js) .theme-toggle {
 .job h3 {
   margin-top: 1.6rem;
   font-size: 1.05rem;
-}
-
-.two-col {
-  display: grid;
-  gap: 0 3rem;
-}
-
-@media (min-width: 52rem) {
-  .two-col {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .case-study {
@@ -2000,7 +1946,8 @@ html:not(.js) .theme-toggle {
 
 @media (min-width: 62rem) {
   .cs-main .diagram-lanes {
-    width: min(58rem, calc(100vw - 22rem));
+    /* 27rem = aside (15) + column gap (4) + two page gutters (2 × 4), so the wide diagram never overshoots the viewport. */
+    width: min(58rem, calc(100vw - 27rem));
   }
 }
 
@@ -2609,9 +2556,44 @@ dialog.lightbox {
   overflow-wrap: anywhere;
 }
 
+.resume-contact p {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.1rem;
+}
+
+.resume-contact p + p {
+  margin-top: 0;
+}
+
+.resume-sep {
+  display: none;
+}
+
+@media (min-width: 44rem), print {
+  .resume-contact p {
+    column-gap: 0.55rem;
+  }
+
+  .resume-sep {
+    display: inline;
+  }
+}
+
 .resume-contact a {
   color: var(--text-2);
   text-decoration: none;
+}
+
+/* Flex items are not inline links, so on screen they need a 24px touch target (WCAG 2.5.8). */
+@media screen {
+  .resume-contact p {
+    align-items: baseline;
+  }
+
+  .resume-contact a {
+    padding-block: 0.2rem;
+  }
 }
 
 .resume-contact a:hover {
@@ -2649,6 +2631,25 @@ dialog.lightbox {
 
 .resume-job-head p + p {
   margin-top: 0;
+}
+
+.resume-certs {
+  margin-top: 0.3rem;
+}
+
+@media (min-width: 44rem), print {
+  .resume-job-head {
+    flex-wrap: nowrap;
+  }
+
+  .resume-job-head > p:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .resume-dates {
+    flex: none;
+  }
 }
 
 .resume-dates {
@@ -2704,21 +2705,9 @@ dialog.lightbox {
   line-height: 1.38;
 }
 
-.resume-bottom {
-  display: grid;
-  gap: 0.9rem 1.75rem;
-}
-
-.resume-bottom > div,
 .resume-skills > div {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-@media (min-width: 44rem) {
-  .resume-bottom {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  }
 }
 
 /* ---------- Print (Exact 1-Page US Letter PDF) ---------- */
@@ -2749,7 +2738,7 @@ dialog.lightbox {
   body {
     background: #fff;
     color: #111316;
-    font-size: 8.4pt;
+    font-size: 8.8pt;
     line-height: 1.26;
   }
 
@@ -2784,7 +2773,7 @@ dialog.lightbox {
     border: 0;
     border-top: 3pt solid #9c3d0a;
     border-radius: 0;
-    font-size: 8.4pt;
+    font-size: 8.8pt;
     line-height: 1.26;
   }
 
@@ -2794,17 +2783,17 @@ dialog.lightbox {
   }
 
   .resume-name {
-    font-size: 21pt;
+    font-size: 24pt;
   }
 
   .resume-title {
-    font-size: 8.1pt;
+    font-size: 8.6pt;
     color: #9c3d0a;
   }
 
   .resume-contact {
     margin-top: 0.24rem;
-    font-size: 7.3pt;
+    font-size: 8.1pt;
   }
 
   .resume section {
@@ -2814,7 +2803,7 @@ dialog.lightbox {
   .resume h3 {
     margin-bottom: 0.26rem;
     padding-bottom: 0.14rem;
-    font-size: 6.9pt;
+    font-size: 7.5pt;
     border-bottom: 0.9pt solid #171a1f;
   }
 
@@ -2822,13 +2811,8 @@ dialog.lightbox {
     margin-top: 0.44rem;
   }
 
-  .resume-job-head {
-    flex-wrap: nowrap;
-  }
-
   .resume-dates {
-    font-size: 7.2pt;
-    flex: none;
+    font-size: 7.9pt;
   }
 
   .resume .bullets {
@@ -2853,13 +2837,8 @@ dialog.lightbox {
 
   .resume-skills dt,
   .resume-skills dd {
-    font-size: 7.6pt;
+    font-size: 8.3pt;
     line-height: 1.24;
-  }
-
-  .resume-bottom {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
-    gap: 0.6rem 1.2rem;
   }
 
   .resume-job,

@@ -16,7 +16,7 @@ Live site: <https://hardiksethi22.github.io/>
 | `tests/` | Unit tests (`node:test`) and Playwright end-to-end, accessibility and responsive specs. |
 | `PRODUCT.md`, `DESIGN.md` | Purpose, content rules and design system. |
 
-The generated pages (`index.html`, `404.html`, `experience/`, `work/`, `open-source/`, `lab/`, `writing/`, `about/`, `resume/`, `contact/`, `sitemap.xml`, `robots.txt`, `assets/data/search.json`) are **committed**. GitHub Pages serves the repository root directly, so there is no deploy step and no framework or bundler at runtime.
+The generated pages (`index.html`, `404.html`, `experience/`, `work/` (including `work/mcp-hub/`), `open-source/`, `lab/`, `writing/`, `about/`, `resume/`, `contact/`, `sitemap.xml`, `robots.txt`, `assets/data/search.json`) are **committed**. GitHub Pages serves the repository root directly, so there is no deploy step and no framework or bundler at runtime.
 
 ## Stack
 
@@ -39,7 +39,9 @@ npm run serve        # http://localhost:8080 (PORT=3000 npm run serve to change)
 
 Generated pages use document-relative URLs, so they also work from an IDE preview server or any sub-path, and `python3 -m http.server` from the repository root works too. Opening a file directly with `file://` shows the readable no-JavaScript version only, because browsers block ES modules there; use `npm run serve` for the full experience. Only `404.html` keeps root-relative URLs, since GitHub Pages serves it at any depth.
 
-After editing anything in `content/`, `templates/` or `scripts/lib/`, run `npm run build` and commit the generated files together with the source change. If the résumé content changed, run `npm run build:pdf` instead: it also regenerates `assets/resume/Hardik-Sethi-Resume.pdf` (US Letter, two pages) from the résumé page's print stylesheet and refuses to write it if the text contains a phone number or an unexpected email address.
+After editing anything in `content/`, `templates/` or `scripts/lib/`, run `npm run build` and commit the generated files together with the source change. If the résumé content changed, run `npm run build:pdf` instead: it also regenerates `assets/resume/Hardik-Sethi-Resume.pdf` (US Letter, one page) from the résumé page's print stylesheet. It refuses to write the PDF if the résumé page text contains a phone number or an unexpected email address.
+
+The downloadable PDF is the one place a phone number is published. `build:pdf` adds it to the PDF's contact line at generation time, reading it from the untracked, git-ignored `.resume-phone` file (or the `RESUME_PHONE` environment variable, formatted `+CC-NNNNNNNNNN`). The number is never written to the résumé page, any other generated file or tracked source, and `build:pdf` fails if neither source is set so a PDF without it cannot be produced by accident. Recreate `.resume-phone` on a new machine before regenerating the PDF.
 
 ## Verification
 
@@ -65,17 +67,18 @@ npm run audit:lighthouse # mobile and desktop Lighthouse against the local serve
 1. Copy `content/articles/_template.md` to `content/articles/my-article.md`.
 2. Fill in `title`, `date` (`YYYY-MM-DD`), `summary`, `tags`, and remove `draft: true`.
 3. Write the body in Markdown. Raw HTML is never passed through.
-4. Run `npm run build`. The article appears on `/writing/`, in the sitemap, the command palette search and the home page list.
+4. Run `npm run build`. The article appears on `/writing/`, in the sitemap and the command palette search.
 
 To list an article published elsewhere (for example on LinkedIn), add an entry to `content/writing.mjs` with its verified URL. Do not add a URL you have not opened.
 
 ## Content and privacy rules
 
-- Nothing confidential about an employer is published: no internal service names, architecture, access patterns or security controls. Employer work is described at a conceptual level only.
+- Nothing confidential about an employer is published: no internal service names, architecture, access patterns or security controls. Employer work is described at a conceptual level only. The product name "MCP Hub" is named on purpose, described conceptually with no internal counts, usage figures or endpoints; its reception is stated only qualitatively and labelled self-reported.
 - The homelab is shown as an abstract, synthetic topology. No hostnames, addresses, ports, domains or access rules.
-- No phone number, home address, birth date, tracking pixels, analytics or externally hosted resources.
-- Metrics are labelled as self-reported unless they can be verified from a public source, and are never presented as audited.
-- `*.pdf` files are git-ignored so a resume with personal details cannot be committed by accident. The only exception is `assets/resume/*.pdf`, which is generated from the public résumé page by `npm run build:pdf` and contains the same text as that page.
+- No phone number on any web page, no home address or birth date, no tracking pixels, analytics or externally hosted resources. The downloadable résumé PDF alone carries a phone number, by the owner's choice (see above).
+- Metrics are labelled as self-reported unless they can be verified from a public source, and are never presented as audited. Throughput is stated as load-tested, not production.
+- Key metrics are written as `**300K+**` in `content/` and rendered bold by `rich()` in `scripts/lib/html.mjs` (escape first, then bold, so content cannot inject markup). Anything that ends up in a `<title>`, meta tag or search entry is passed through `plain()`, which strips the markers.
+- `*.pdf` files are git-ignored so a resume with personal details cannot be committed by accident. The only exception is `assets/resume/*.pdf`, which is generated from the public résumé page by `npm run build:pdf` and contains the same text as that page plus the owner's phone number.
 
 `npm run test:privacy` enforces the mechanical parts of these rules.
 
