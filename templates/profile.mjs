@@ -41,55 +41,101 @@ function capabilityGroup(group) {
 }
 
 export function aboutPage() {
+  const oca = credentialGroups.find((g) => g.id === 'professional').items[0];
+  const profileRows = [
+    { label: 'Role', value: `${site.title}, Target Corporation` },
+    { label: 'Experience', value: html`${yearsSpan()} years (since Jul 2018)` },
+    { label: 'Leadership', value: `Leads ${leadership.teamSize} · mentored about ${leadership.mentored}` },
+    { label: 'Location', value: `${site.location} · ${site.timezone}` },
+    { label: 'Education', value: `${education.degree}, ${education.school}` },
+    { label: 'Active cert', value: `${oca.name} (${oca.date})` },
+    { label: 'Open source', value: upstreams.map((u) => u.name).join(' · ') },
+  ];
   return {
     path: '/about/',
     title: 'About',
     description: `About Hardik Sethi: ${yearsOfExperience()}+ years of backend and distributed systems engineering, plus AI and MCP developer tooling, open source and self-hosted infrastructure.`,
     body: html`${pageHead({
+      sheet: true,
       eyebrow: 'About',
       title: 'Engineering for the moment complexity shows up',
       lede: 'I am a software engineer who enjoys building systems that remain reliable when real-world complexity increases.',
+      actions: html`<div class="cta-row"><a class="btn btn-primary" href="/resume/">View resume ${icon('arrow')}</a><a class="btn btn-outline" href="/contact/">Get in touch</a></div>`,
+      aside: html`<aside class="hero-facts" aria-labelledby="about-spec-title">
+        <h2 class="facts-title" id="about-spec-title"><span>Profile spec</span><span class="mono">OVERVIEW</span></h2>
+        <dl>${profileRows.map((r) => html`<div class="fact"><dt>${r.label}</dt><dd>${r.value}</dd></div>`)}</dl>
+      </aside>`,
     })}
-    <section class="section section-flush">
-      <div class="container prose-wide">
+    <section class="section">
+      <div class="container about-bio-grid">
         <div class="prose">
           <p>${rich(`I am a backend and distributed-systems engineer. The domain has changed, from real-time payments at ACI Worldwide to enterprise identity at Target, but the problems have not: durable workflows, partial failure and operational visibility. At Target I lead a team of **${leadership.teamSize}** engineers on the identity lifecycle platform and have mentored about **${leadership.mentored}** engineers.`)}</p>
           <p>I also build AI developer tooling at Target: MCP Hub, an internal portal where engineers discover, test and register Model Context Protocol (MCP) servers, and a prototype MCP server in Kotlin and Spring AI that gives AI assistants bounded, auditable access to identity-platform operations. ${link('/work/mcp-hub/', 'Read the MCP Hub case study')}.</p>
-          <p>Outside work I build open-source developer tools such as Porchlight and MCP Label, experiment with self-hosted infrastructure, contribute upstream to TwinDesk, Vega and SCIM Gateway, and write about the trade-offs I run into.</p>
+          <p>Outside work I build open-source developer and infrastructure tools such as Porchlight, MCP Label, tailmesh and tslinks, experiment with self-hosted infrastructure, contribute upstream to TwinDesk, Vega and SCIM Gateway, and write about the trade-offs I run into.</p>
           <p class="muted">Based in ${site.location}. Interested in hard backend and platform problems, in any domain.</p>
           <p class="muted aside">${humour.aboutAside}</p>
         </div>
+        <div>
+          <div class="section-rail">
+            <h2 class="ref-tag ref-heading" id="principles">How I work</h2>
+          </div>
+          <ul class="stepped-grid stepped-2 principles-sheet">${principles.map((p) => html`<li class="stepped-cell"><h3>${p.title}</h3><p>${p.text}</p></li>`)}</ul>
+        </div>
+      </div>
+    </section>
 
-        <h2 class="tier-title" id="principles">How I work</h2>
-        <ul class="principles">${principles.map((p) => html`<li><h3>${p.title}</h3><p>${p.text}</p></li>`)}</ul>
+    <section class="section section-band" aria-labelledby="capabilities">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading" id="capabilities">Capabilities</h2>
+          <span class="mono muted ref-meta">grouped by outcome · no proficiency scores</span>
+        </div>
+        <p class="cap-intro">Each technology is tagged by how I have used it, so a production stack is not confused with something I am still learning.</p>
+        <div class="capability-groups cap-grid">${skillGroups.map(capabilityGroup)}</div>
+      </div>
+    </section>
 
-        <h2 class="tier-title" id="capabilities">Capabilities</h2>
-        <p>Grouped by the outcome they support. Each technology is tagged by how I have used it, so a production stack is not confused with something I am still learning. There are no proficiency scores.</p>
-        <div class="capability-groups">${skillGroups.map(capabilityGroup)}</div>
+    <section class="section" aria-labelledby="credentials">
+      <div class="container about-records-grid">
+        <div>
+          <div class="section-rail">
+            <h2 class="ref-tag ref-heading" id="credentials">Credentials</h2>
+          </div>
+          ${credentialGroups.map(
+            (g) => html`<section class="cred-group" aria-labelledby="cred-${g.id}-h">
+              <h3 id="cred-${g.id}-h">${g.title}</h3>
+              ${g.note ? html`<p class="muted">${g.note}</p>` : ''}
+              <ul class="rows rows-compact">${g.items.map(
+                (item) => html`<li class="row row-compact"><span class="row-main">${item.name}${item.issuer ? html`<span class="muted"> · ${item.issuer}</span>` : ''}${item.status ? html` <span class="status${item.status === 'Active' ? ' status-ok' : ''}">${item.status}</span>` : ''}</span><span class="mono muted">${item.date}</span></li>`,
+              )}</ul>
+            </section>`,
+          )}
+          <p class="footnote">${credentialNote}</p>
+        </div>
 
-        <h2 class="tier-title" id="credentials">Credentials</h2>
-        ${credentialGroups.map(
-          (g) => html`<section class="cred-group" aria-labelledby="cred-${g.id}-h">
-            <h3 id="cred-${g.id}-h">${g.title}</h3>
-            ${g.note ? html`<p class="muted">${g.note}</p>` : ''}
-            <ul class="rows rows-compact">${g.items.map(
-              (item) => html`<li class="row row-compact"><span class="row-main">${item.name}${item.issuer ? html`<span class="muted"> · ${item.issuer}</span>` : ''}${item.status ? html` <span class="status${item.status === 'Active' ? ' status-ok' : ''}">${item.status}</span>` : ''}</span><span class="mono muted">${item.date}</span></li>`,
-            )}</ul>
-          </section>`,
-        )}
-        <p class="footnote">${credentialNote}</p>
+        <div class="about-side-records">
+          <section aria-labelledby="recognition">
+            <div class="section-rail">
+              <h2 class="ref-tag ref-heading" id="recognition">Recognition</h2>
+            </div>
+            <p class="muted">Internal recognition from employers. These are not industry awards.</p>
+            <ul class="rows">${recognition.map((r) => html`<li class="row"><div class="row-main"><h3>${r.title} <span class="muted">· ${r.org}</span></h3><p>${r.text} ${basisBadge(r.basis)}</p></div></li>`)}</ul>
+          </section>
 
-        <h2 class="tier-title" id="recognition">Recognition</h2>
-        <p>Internal recognition from employers. These are not industry awards.</p>
-        <ul class="rows">${recognition.map((r) => html`<li class="row"><div class="row-main"><h3>${r.title} <span class="muted">· ${r.org}</span></h3><p>${r.text} ${basisBadge(r.basis)}</p></div></li>`)}</ul>
+          <section class="about-sub-record" aria-labelledby="community">
+            <div class="section-rail">
+              <h2 class="ref-tag ref-heading" id="community">Community</h2>
+            </div>
+            <ul class="rows">${community.map((c) => html`<li class="row"><div class="row-main"><h3>${c.title}</h3><p>${rich(c.text)}</p></div></li>`)}</ul>
+          </section>
 
-        <h2 class="tier-title" id="community">Community</h2>
-        <ul class="rows">${community.map((c) => html`<li class="row"><div class="row-main"><h3>${c.title}</h3><p>${rich(c.text)}</p></div></li>`)}</ul>
-
-        <h2 class="tier-title" id="education">Education</h2>
-        <p><strong>${education.school}</strong><br>${education.degree}, ${education.period} · ${education.detail}</p>
-
-        <p class="cta-row"><a class="btn btn-primary" href="/resume/">View resume ${icon('arrow')}</a><a class="btn btn-outline" href="/contact/">Get in touch</a></p>
+          <section class="about-sub-record" aria-labelledby="education">
+            <div class="section-rail">
+              <h2 class="ref-tag ref-heading" id="education">Education</h2>
+            </div>
+            <p class="edu-block"><strong>${education.school}</strong><br>${education.degree}, ${education.period} · ${education.detail}</p>
+          </section>
+        </div>
       </div>
     </section>`,
   };
@@ -100,11 +146,20 @@ export function aboutPage() {
 export function resumePage() {
   const y = yearsOfExperience();
   const production = skillGroups.map((g) => ({ title: g.title, items: g.items.production ?? [] })).filter((g) => g.items.length);
-  const other = ['TypeScript', 'Node.js', 'React', 'React Native', 'Swift', 'SwiftUI'];
+  const other = ['Go', 'TypeScript', 'Node.js', 'React', 'React Native', 'Swift', 'SwiftUI'];
   const courses = credentialGroups.find((g) => g.id === 'courses').items.filter((c) => c.resume);
   const oca = credentialGroups.find((g) => g.id === 'professional').items[0];
   const pl = projects['porchlight'];
   const ml = projects['mcp-label'];
+  const tm = projects['tailmesh'];
+  const tl = projects['tslinks'];
+  const ossTotal = upstreams.reduce((sum, up) => sum + up.contributions.length, 0);
+  const ossSummary = upstreams
+    .map((up) => {
+      const scope = up.id === 'twindesk' ? 'WebRTC, RTL' : up.id === 'vega' ? 'TV D-pad, downloads, seekbar' : up.id === 'scimgateway' ? 'async fixes' : '';
+      return html`${up.repo} (${up.contributions.length}${scope ? `: ${scope}` : ''})`;
+    })
+    .flatMap((item, i) => (i === 0 ? [item] : [', ', item]));
   // Two deliberate contact lines; the PDF script adds the phone to the first one. Spaces keep the text readable for scrapers.
   const contactLine = (...items) => html`<p>${items.flatMap((item, i) => (i ? [' ', html`<span class="resume-sep" aria-hidden="true">·</span>`, ' ', item] : [item]))}</p>`;
   return {
@@ -161,16 +216,18 @@ export function resumePage() {
 
           <section aria-labelledby="r-proj"><h3 id="r-proj">Selected Projects &amp; Open Source</h3>
             <ul class="bullets">
-              <li><strong>${pl.name}</strong> (${pl.repo.replace('https://', '')}): Agentless, YAML-configured ops console streaming SSH/Docker telemetry over SSE, with Tailscale ACL reachability and read-only security audits; benchmarked in demo mode (up to 25 synthetic hosts) at <strong class="metric">p95 ≤ 7 ms</strong> on the overview endpoint and <strong class="metric">80–134 MB</strong> server RSS.</li>
+              <li><strong>${pl.name}</strong> (${pl.repo.replace('https://', '')}): Agentless ops console (SSE, Docker, Tailscale ACL, read-only audits); benchmarked in demo mode (up to 25 synthetic hosts): <strong class="metric">p95 ≤ 7 ms</strong>, <strong class="metric">80–134 MB</strong> RSS.</li>
               <li><strong>${ml.name}</strong> (${ml.npm.replace('https://', '')}): Local-first static analyzer turning MCP server configs into permission and install-risk labels for CI and review.</li>
-              ${upstreams.map((up) => html`<li><strong>${up.name}</strong> (${up.repo}): <strong class="metric">${up.contributions.length}</strong> merged pull requests, ${up.role}${up.id === 'twindesk' ? ' (Tailscale WebRTC, sidebar & RTL)' : up.id === 'vega' ? ' (TV focus/D-pad, downloads, search, seekbar)' : up.id === 'scimgateway' ? ' (SOAP & Loki async fixes)' : ''}.</li>`)}
+              <li><strong>${tm.name}</strong> (${tm.repo.replace('https://', '')}): Read-only Go CLI/UI for Tailscale topology, ACL/Grants &amp; PacketFilter drift verification, Serve/Funnel exposure checks and offline doctor; CI enforces zero SSH/exec/mutations.</li>
+              <li><strong>${tl.name}</strong> (${tl.repo.replace('https://', '')}): Multi-namespace Go golink server on tailscale.com/tsnet and pure-Go SQLite (WAL) with server-side WhoIs read/edit policies, dynamic OAuth namespaces and SSRF-safe health probes.</li>
+              <li><strong>Open source</strong> (Open-Source Contributor): <strong class="metric">${ossTotal}</strong> merged PRs — ${ossSummary}.</li>
             </ul>
           </section>
 
           <section aria-labelledby="r-skills"><h3 id="r-skills">Skills</h3>
             <dl class="resume-skills">
               ${production.map((g) => html`<div><dt>${g.title}</dt><dd>${g.items.join(', ')}</dd></div>`)}
-              <div class="resume-skills-full"><dt>Web and mobile (personal and open source)</dt><dd>${other.join(', ')}</dd></div>
+              <div class="resume-skills-full"><dt>Systems, web and mobile (personal and open source)</dt><dd>${other.join(', ')}</dd></div>
             </dl>
           </section>
 
@@ -223,36 +280,48 @@ export function contactPage() {
     title: 'Contact',
     description: 'Contact Hardik Sethi about distributed systems, identity and security engineering, AI and MCP tooling, open-source collaboration or engineering work.',
     body: html`${pageHead({
+      sheet: true,
       eyebrow: 'Contact',
       title: 'Let’s build reliable systems.',
       lede: 'Email is the best way to reach me. I read everything and reply when I can add something useful.',
-    })}
-    <section class="section section-flush">
-      <div class="container prose-wide">
-        <div class="contact-actions contact-actions-lg">
+      actions: html`<div class="contact-hero-actions">
+        <div class="cta-row">
           <a class="btn btn-primary" href="mailto:${site.email}">${icon('mail')} ${site.email}</a>
           ${copyEmail(site.email)}
-          <div class="cta-row">
-            ${ext(site.links.linkedin, [icon('linkedin'), 'LinkedIn'], { className: 'btn btn-outline' })}
-            ${ext(site.links.github, [icon('github'), 'GitHub'], { className: 'btn btn-outline' })}
+        </div>
+        <div class="cta-row">
+          ${ext(site.links.linkedin, [icon('linkedin'), 'LinkedIn'], { className: 'btn btn-outline' })}
+          ${ext(site.links.github, [icon('github'), 'GitHub'], { className: 'btn btn-outline' })}
+        </div>
+      </div>`,
+      aside: recruiterSnapshot(),
+    })}
+    <section class="section section-band">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading">Before you write</h2>
+        </div>
+        <div class="stepped-grid stepped-2">
+          <div class="stepped-cell">
+            <h3>A useful first message</h3>
+            ${bulletList([
+              'The team, product area and the problem the role works on.',
+              'Level and scope of the role, and the location or remote arrangement.',
+              'Interview process and timeline, if you already know them.',
+              'Anything you need from me, such as a resume, links or a call.',
+            ])}
+          </div>
+          <div class="stepped-cell">
+            <h3>Other good reasons to write</h3>
+            ${bulletList([
+              'Backend, distributed systems or platform engineering, in any domain.',
+              'AI and MCP developer tooling: MCP servers, agent tool integration and governed AI access to real systems.',
+              'Open-source collaboration, including TwinDesk, Vega, SCIM Gateway, Porchlight, MCP Label, tailmesh and tslinks.',
+              'Questions about a project, a case study or an article.',
+              'Engineering collaboration with teams anywhere in the world.',
+            ])}
           </div>
         </div>
-        <div class="snapshot-wrap">${recruiterSnapshot()}</div>
-        <h2 class="tier-title">A useful first message</h2>
-        ${bulletList([
-          'The team, product area and the problem the role works on.',
-          'Level and scope of the role, and the location or remote arrangement.',
-          'Interview process and timeline, if you already know them.',
-          'Anything you need from me, such as a resume, links or a call.',
-        ])}
-        <h2 class="tier-title">Other good reasons to write</h2>
-        ${bulletList([
-          'Backend, distributed systems or platform engineering, in any domain.',
-          'AI and MCP developer tooling: MCP servers, agent tool integration and governed AI access to real systems.',
-          'Open-source collaboration, including TwinDesk, Vega, SCIM Gateway, Porchlight and MCP Label.',
-          'Questions about a project, a case study or an article.',
-          'Engineering collaboration with teams anywhere in the world.',
-        ])}
         <p class="footnote">${humour.contactFootnote}</p>
       </div>
     </section>`,

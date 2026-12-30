@@ -19,14 +19,20 @@ export function articleCards({ limit, level = 3 } = {}) {
   const items = allArticles().slice(0, limit ?? undefined);
   const open = raw(`<h${level}>`);
   const close = raw(`</h${level}>`);
-  return html`<ul class="rows rows-articles">
-    ${items.map((article) => html`<li class="row row-article">
+  return html`<ul class="rows rows-articles article-ledger">
+    ${items.map((article) => html`<li class="row row-article article-row">
+      <div class="article-side mono">
+        <time datetime="${article.date}">${formatDate(article.date, { month: 'short' })}</time>
+        <span class="status">${article.venue}</span>
+        ${article.minutes ? html`<span class="muted">${article.minutes} min read</span>` : ''}
+      </div>
       <div class="row-main">
-        <p class="row-meta mono"><time datetime="${article.date}">${formatDate(article.date, { month: 'long' })}</time> · ${article.venue}</p>
         ${open}${article.kind === 'local' ? link(`/writing/${article.slug}/`, article.title) : article.title}${close}
         <p>${article.summary}</p>
-        ${tags(article.tags, { label: 'Topics' })}
-        <p>${articleLink(article)}</p>
+        <div class="article-foot">
+          ${tags(article.tags, { label: 'Topics' })}
+          <p>${articleLink(article)}</p>
+        </div>
       </div>
     </li>`)}
   </ul>`;
@@ -52,7 +58,7 @@ export function writingIndexPage() {
         ...(a.kind === 'local' ? { url: `${site.url}/writing/${a.slug}/` } : a.url ? { url: a.url } : {}),
       })),
     },
-    body: html`<section class="page-head">
+    body: html`<section class="page-head page-head-sheet">
       <div class="container">
         ${sectionHead({
           eyebrow: 'Writing',
@@ -60,13 +66,18 @@ export function writingIndexPage() {
           lede: 'Short, original summaries of what I have written about distributed systems and AI tool governance, with a link to the full piece.',
           id: 'writing-title',
           level: 1,
+          action: ext(site.links.linkedin, [icon('linkedin', { size: 16 }), ' LinkedIn'], { className: 'text-link' }),
         })}
       </div>
     </section>
-    <section class="section section-flush">
-      <div class="container prose-wide">
-        ${articleCards({ level: 2 })}
-        ${pending ? html`<p class="footnote">${writingNote}</p>` : ''}
+    <section class="section">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading">Publications &amp; notes</h2>
+          <span class="mono muted ref-meta">${articles.length} entries · newest first</span>
+        </div>
+        ${articleCards({ level: 3 })}
+        ${pending ? html`<p class="callout writing-note">${writingNote}</p>` : ''}
         <p class="footnote">Summaries are my own. Full articles stay on their original platform.</p>
       </div>
     </section>`,

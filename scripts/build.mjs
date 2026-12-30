@@ -67,7 +67,7 @@ export function searchIndex() {
     const p = projects[key];
     add('Work', p.name, `/work/${p.slug}/`, p.headline, p.stack.join(' '));
   }
-  for (const key of ['tagtrail', 'storage-compass', 'ai-photo-selector']) {
+  for (const key of ['tailmesh', 'tslinks', 'tagtrail', 'storage-compass', 'ai-photo-selector']) {
     const p = projects[key];
     add('Work', p.name, `/work/#${p.slug}`, p.headline, p.stack.join(' '));
   }
@@ -83,6 +83,8 @@ export function searchIndex() {
   add('Links', 'LinkedIn profile', site.links.linkedin, 'linkedin.com/in/hardiksethi22', 'social', true);
   add('Links', 'npm: @mcp-label/cli', site.links.npmMcpLabel, 'Published package', 'package', true);
   add('Links', 'Porchlight live demo', projects['porchlight'].demo, 'Interactive demo, synthetic data', 'demo', true);
+  add('Links', 'tailmesh live demo', projects['tailmesh'].demo, 'Interactive demo, synthetic tailnet data', 'demo go tailscale acl', true);
+  add('Links', 'tslinks live demo', projects['tslinks'].demo, 'Interactive browser demo', 'demo go tsnet golink', true);
   return entries;
 }
 

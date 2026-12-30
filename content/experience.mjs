@@ -30,7 +30,7 @@ export const experience = [
       },
       {
         text: 'Primary author of MCP Hub, an internal developer portal where engineers discover, try and register MCP servers, built with a small team: a searchable catalog, a live tool playground, registration through pull requests and latency and error analytics. It began as a hackathon project and kept earning positive feedback from many teams afterwards.',
-        resumeText: 'Primary author of MCP Hub, an internal Next.js and TypeScript portal that makes MCP servers discoverable and testable: Git-backed catalog, live tool playground, registration through pull requests so changes get code review, and latency and error analytics. Began as a hackathon project and kept earning positive feedback from many teams afterwards.',
+        resumeText: 'Primary author of MCP Hub (Next.js, TypeScript): Git-backed MCP catalog, live tool playground, PR-based registration and latency/error analytics. Began as a hackathon project and kept earning positive feedback from many teams afterwards.',
         basis: 'self-reported',
       },
       {

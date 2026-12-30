@@ -20,7 +20,7 @@ export const skillGroups = [
     ],
     items: {
       production: ['Java 8, 11, 17 and 21', 'Spring Boot', 'Hibernate/JPA', 'REST APIs', 'GraphQL', 'Microservices', 'Temporal', 'Kafka', 'Event-driven architecture', 'Redis'],
-      personal: ['TypeScript and Node.js (Porchlight, MCP Label)'],
+      personal: ['Go (tailmesh, tslinks)', 'TypeScript and Node.js (Porchlight, MCP Label)'],
     },
   },
   {
@@ -45,7 +45,7 @@ export const skillGroups = [
     proof: [{ label: 'Experience', href: '/experience/' }],
     items: {
       production: ['PostgreSQL', 'Oracle', 'MongoDB', 'SQL'],
-      personal: ['SQLite (TagTrail, Storage Compass)'],
+      personal: ['SQLite (tslinks, TagTrail, Storage Compass)'],
     },
   },
   {
@@ -55,10 +55,12 @@ export const skillGroups = [
     proof: [
       { label: 'Engineering lab', href: '/lab/' },
       { label: 'Porchlight', href: '/work/porchlight/' },
+      { label: 'tailmesh', href: '/work/#tailmesh' },
+      { label: 'tslinks', href: '/work/#tslinks' },
     ],
     items: {
       production: ['Docker', 'Kubernetes', 'GCP and GKE', 'CI/CD', 'Git'],
-      personal: ['Linux', 'Docker Compose', 'Tailscale and WireGuard', 'Infrastructure automation', 'Oracle Cloud ARM'],
+      personal: ['Linux', 'Docker Compose', 'Tailscale (tsnet, ACL/Grants) and WireGuard', 'Infrastructure automation', 'Oracle Cloud ARM'],
     },
   },
   {
@@ -69,11 +71,12 @@ export const skillGroups = [
       { label: 'Identity case study', href: '/experience/#target' },
       { label: 'SCIM Gateway', href: '/open-source/#scimgateway' },
       { label: 'MCP Label', href: '/work/mcp-label/' },
+      { label: 'tailmesh', href: '/work/#tailmesh' },
     ],
     items: {
       production: ['IAM', 'Identity provisioning', 'Access governance', 'Cybersecurity engineering', 'Security remediation'],
       opensource: ['SCIM'],
-      personal: ['MCP security'],
+      personal: ['MCP security', 'Tailscale ACL/Grants verification and SSRF guards'],
     },
   },
   {

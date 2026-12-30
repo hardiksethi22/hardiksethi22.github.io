@@ -53,7 +53,7 @@ export const heroFacts = [
   { label: 'Applied in', value: 'Identity & access · Cybersecurity · Real-time payments' },
   { label: 'Core stack', value: 'Java · Spring Boot · Kafka · Temporal' },
   { label: 'AI & MCP', value: 'MCP Hub · MCP servers · Spring AI', note: 'Internal AI developer tooling at Target' },
-  { label: 'Independent', value: 'Porchlight · MCP Label' },
+  { label: 'Independent', value: 'Porchlight · MCP Label · tailmesh · tslinks' },
   { label: 'Open source', value: 'TwinDesk · Vega · SCIM Gateway' },
 ];
 

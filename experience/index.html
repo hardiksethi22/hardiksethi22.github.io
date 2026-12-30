@@ -57,12 +57,12 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-<section class="page-head">
+<section class="page-head page-head-sheet">
     <div class="container">
       <header class="section-head">
     <div class="section-rail">
       <span class="ref-tag"><svg class="spec-mark" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="4" width="4" height="4" fill="currentColor"/></svg><span>Experience</span></span>
-      
+      <div class="section-head-action"><a class="text-link" href="../resume/">View resume <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
     </div>
     <div class="section-head-text">
       <h1 class="section-title" id="page-title">Building systems that have to be correct</h1>
@@ -70,27 +70,77 @@
     </div>
   </header>
       
+      <div class="telemetry-wrap sheet-strip">
+    <ul class="telemetry telemetry-4" aria-label="Career scope metrics">
+      <li class="telemetry-cell">
+        <p class="telemetry-value"><span data-years data-since="2018-07">8</span>+</p>
+        <p class="telemetry-label">years engineering</p>
+        <p class="telemetry-note mono">since Jul 2018</p>
+      </li><li class="telemetry-cell">
+        <p class="telemetry-value">300K+</p>
+        <p class="telemetry-label">employees &amp; store team</p>
+        <p class="telemetry-note mono">8+ downstream systems</p>
+      </li><li class="telemetry-cell">
+        <p class="telemetry-value">30–45/s</p>
+        <p class="telemetry-label">provisioning workflows</p>
+        <p class="telemetry-note mono">load-tested · Temporal · Kafka</p>
+      </li><li class="telemetry-cell">
+        <p class="telemetry-value">99.9%</p>
+        <p class="telemetry-label">uptime (BMO)</p>
+        <p class="telemetry-note mono">ISO 20022 production</p>
+      </li>
+    </ul>
+  </div>
     </div>
   </section>
     <section class="section section-flush">
-      <div class="container prose-wide">
-        <article class="job" id="target" aria-labelledby="target-h">
-    <header class="job-head">
-      <p class="eyebrow">Jul 2022 – Present · India</p>
-      <h2 id="target-h">Senior Software Engineer, Target Corporation</h2>
-      <p class="muted">Enterprise identity, access governance and cybersecurity</p>
+      <div class="container cs-layout exp-layout">
+        <aside class="cs-aside">
+          <nav class="toc" aria-label="On this page">
+            <h2 class="toc-title">On this page</h2>
+            <ol>
+              <li><a href="#target">Target Corporation</a></li><li><a href="#aci">ACI Worldwide</a></li>
+              <li><a href="#education">Education</a></li>
+            </ol>
+          </nav>
+          <div class="aside-block">
+            <h2 class="toc-title">Team scope</h2>
+            <p class="aside-stat">Leads <strong>3–5</strong> engineers and mentored about <strong>10–15</strong> engineers.</p>
+            <p class="footnote">Self-reported from my resume.</p>
+          </div>
+        </aside>
+        <div class="cs-main exp-main">
+          <article class="job job-sheet" id="target" aria-labelledby="target-h">
+    <header class="job-sheet-head">
+      <div>
+        <h2 id="target-h">Senior Software Engineer, Target Corporation</h2>
+        <p class="muted">Enterprise identity, access governance and cybersecurity</p>
+      </div>
+      <div class="job-sheet-meta mono">
+        <span class="status status-ok">Active</span>
+        <span>Jul 2022 – Present</span>
+        <span class="muted">India</span>
+      </div>
     </header>
-    <p class="lead">I work on the identity lifecycle platform that provisions and removes access across a large enterprise, on the services that detect and remediate risky access, and on internal MCP developer tooling for AI-assisted engineering.</p>
-    <h3>What I do</h3>
-    <ul class="bullets"><li>Own architecture and code reviews for the identity management engine.</li><li>Design durable provisioning workflows with Temporal and Kafka, including retry handling, failure visibility and auditable outcomes.</li><li>Automate access provisioning for managed-device (Chromebook) workflows.</li></ul>
-    <h3>Selected achievements <span class="basis" title="Not independently verified">self-reported</span></h3>
-    <ul class="bullets"><li>Led provisioning work for the identity platform that replaced legacy CA identity software for <strong class="metric">300K+</strong> employees and store team members, across <strong class="metric">8+</strong> downstream systems, completing <strong class="metric">30–45</strong> provisioning workflows per second in load tests.</li><li>Primary author of MCP Hub, an internal developer portal where engineers discover, try and register MCP servers, built with a small team: a searchable catalog, a live tool playground, registration through pull requests and latency and error analytics. It began as a hackathon project and kept earning positive feedback from many teams afterwards.</li><li>Designed and built a prototype MCP server in Kotlin and Spring AI that lets AI assistants work with identity-platform operations through bounded, auditable tools. It started at an internal hackathon and was hardened afterwards.</li><li>Authored the architecture and implementation plan for a configuration-driven SCIM 2.0 connector framework, designed so that onboarding a new SaaS provider is a configuration change rather than a code change or deployment.</li><li>Lead a team of <strong class="metric">3–5</strong> engineers and have mentored about <strong class="metric">10–15</strong> engineers.</li><li>Built a rogue-access detection and remediation service designed to evaluate up to <strong class="metric">100K</strong> access records per run.</li><li>Built daily reporting for segregation-of-duties and sensitive-access risk to support audit readiness.</li><li>Security Ninja: embedded product-security champion on my team (internal program), taking part in STRIDE threat modeling for the team’s services.</li></ul>
+    <p class="lead job-lead">I work on the identity lifecycle platform that provisions and removes access across a large enterprise, on the services that detect and remediate risky access, and on internal MCP developer tooling for AI-assisted engineering.</p>
+    <div class="job-columns">
+      <div class="job-col">
+        <h3 id="target-do">What I do</h3>
+        <ul class="bullets"><li>Own architecture and code reviews for the identity management engine.</li><li>Design durable provisioning workflows with Temporal and Kafka, including retry handling, failure visibility and auditable outcomes.</li><li>Automate access provisioning for managed-device (Chromebook) workflows.</li></ul>
+      </div>
+      <div class="job-col">
+        <h3 id="target-ach">Selected achievements <span class="basis" title="Not independently verified">self-reported</span></h3>
+        <ul class="bullets"><li>Led provisioning work for the identity platform that replaced legacy CA identity software for <strong class="metric">300K+</strong> employees and store team members, across <strong class="metric">8+</strong> downstream systems, completing <strong class="metric">30–45</strong> provisioning workflows per second in load tests.</li><li>Primary author of MCP Hub, an internal developer portal where engineers discover, try and register MCP servers, built with a small team: a searchable catalog, a live tool playground, registration through pull requests and latency and error analytics. It began as a hackathon project and kept earning positive feedback from many teams afterwards.</li><li>Designed and built a prototype MCP server in Kotlin and Spring AI that lets AI assistants work with identity-platform operations through bounded, auditable tools. It started at an internal hackathon and was hardened afterwards.</li><li>Authored the architecture and implementation plan for a configuration-driven SCIM 2.0 connector framework, designed so that onboarding a new SaaS provider is a configuration change rather than a code change or deployment.</li><li>Lead a team of <strong class="metric">3–5</strong> engineers and have mentored about <strong class="metric">10–15</strong> engineers.</li><li>Built a rogue-access detection and remediation service designed to evaluate up to <strong class="metric">100K</strong> access records per run.</li><li>Built daily reporting for segregation-of-duties and sensitive-access risk to support audit readiness.</li><li>Security Ninja: embedded product-security champion on my team (internal program), taking part in STRIDE threat modeling for the team’s services.</li></ul>
+      </div>
+    </div>
     <ul class="tags" aria-label="Technologies"><li>Java</li><li>Spring Boot</li><li>Temporal</li><li>Kafka</li><li>Spring AI</li><li>MCP</li><li>Kotlin</li><li>Next.js</li><li>PostgreSQL</li><li>Oracle</li><li>REST</li><li>Docker</li><li>Kubernetes</li></ul>
     <div class="case-study" id="target-case-study">
-      <p class="eyebrow">Case study</p>
+      <p class="row-meta mono">Case study</p>
       <h3 class="case-title">Engineering reliable identity lifecycle systems at enterprise scale</h3>
       <p>Identity lifecycle work looks simple from the outside: someone joins, changes role or leaves, and their access should follow. In practice each of those events fans out into many systems that fail independently.</p>
-      <section class="cs-sub"><h4>The shape of the problem</h4><p>A single lifecycle event can touch <strong class="metric">eight or more</strong> downstream systems, each with its own latency, rate limits and failure modes. The platform has to be correct when systems are slow, partially available or briefly wrong, and it has to be able to explain afterwards what happened.</p></section><section class="cs-sub"><h4>Patterns I rely on</h4><ul class="bullets"><li>Durable execution for long-running provisioning, so a restart resumes work rather than losing it (Temporal).</li><li>Event-driven decoupling between the sources of lifecycle events and the workflows that act on them (Kafka).</li><li>Explicit retry and backoff policies, with failures surfaced to operators instead of retried silently forever.</li><li>An auditable record for every provisioning action, so outcomes can be reviewed after the fact.</li><li>A detect-and-remediate loop for rogue access, where detection quality matters as much as the fix.</li></ul></section>
+      <div class="cs-sub-grid">
+        <section class="cs-sub"><h4>The shape of the problem</h4><p>A single lifecycle event can touch <strong class="metric">eight or more</strong> downstream systems, each with its own latency, rate limits and failure modes. The platform has to be correct when systems are slow, partially available or briefly wrong, and it has to be able to explain afterwards what happened.</p></section><section class="cs-sub"><h4>Patterns I rely on</h4><ul class="bullets"><li>Durable execution for long-running provisioning, so a restart resumes work rather than losing it (Temporal).</li><li>Event-driven decoupling between the sources of lifecycle events and the workflows that act on them (Kafka).</li><li>Explicit retry and backoff policies, with failures surfaced to operators instead of retried silently forever.</li><li>An auditable record for every provisioning action, so outcomes can be reviewed after the fact.</li><li>A detect-and-remediate loop for rogue access, where detection quality matters as much as the fix.</li></ul></section>
+      </div>
       <figure class="diagram diagram-flow" aria-labelledby="diagram-identity-title">
     <figcaption id="diagram-identity-title" class="diagram-title">
       <span class="badge-illustrative">Illustrative</span> Illustrative pattern: durable lifecycle workflow
@@ -102,23 +152,37 @@
     <p class="diagram-note">A generic pattern for illustration. It is not an architecture diagram of any employer’s or customer’s system.</p>
   </figure>
     </div>
-  </article><article class="job" id="aci" aria-labelledby="aci-h">
-    <header class="job-head">
-      <p class="eyebrow">Jul 2018 – Jul 2022 · India</p>
-      <h2 id="aci-h">Software Engineer II, ACI Worldwide</h2>
-      <p class="muted">Real-time payments and payment gateways</p>
+  </article><article class="job job-sheet" id="aci" aria-labelledby="aci-h">
+    <header class="job-sheet-head">
+      <div>
+        <h2 id="aci-h">Software Engineer II, ACI Worldwide</h2>
+        <p class="muted">Real-time payments and payment gateways</p>
+      </div>
+      <div class="job-sheet-meta mono">
+        <span class="status">Completed</span>
+        <span>Jul 2018 – Jul 2022</span>
+        <span class="muted">India</span>
+      </div>
     </header>
-    <p class="lead">I built and operated Java payment gateways that translate between channel messages and payment-scheme formats, and I owned production support for a major banking customer.</p>
-    <h3>What I do</h3>
-    <ul class="bullets"><li>Developed Java ISO 20022 payment gateways for rails including Zelle, NPP, STET, Nedbank and PayNet.</li><li>Owned production incident triage and root-cause analysis for Bank of Montreal.</li><li>Delivered custom integrations for Zelle and TCH.</li><li>Kept message handling compliant with scheme schemas through XSD updates and change management.</li><li>Took part in production deployment and integration testing.</li></ul>
-    <h3>Selected achievements <span class="basis" title="Not independently verified">self-reported</span></h3>
-    <ul class="bullets"><li>Supported <strong class="metric">99.9%</strong> uptime in the Bank of Montreal production context. This figure applies to that customer context only, not to every rail or system.</li><li>Think-a-thon winner: internal innovation recognition.</li><li>Best Team at Ideas in Action: prototyped reusable extensions to core payment frameworks (internal recognition).</li></ul>
+    <p class="lead job-lead">I built and operated Java payment gateways that translate between channel messages and payment-scheme formats, and I owned production support for a major banking customer.</p>
+    <div class="job-columns">
+      <div class="job-col">
+        <h3 id="aci-do">What I do</h3>
+        <ul class="bullets"><li>Developed Java ISO 20022 payment gateways for rails including Zelle, NPP, STET, Nedbank and PayNet.</li><li>Owned production incident triage and root-cause analysis for Bank of Montreal.</li><li>Delivered custom integrations for Zelle and TCH.</li><li>Kept message handling compliant with scheme schemas through XSD updates and change management.</li><li>Took part in production deployment and integration testing.</li></ul>
+      </div>
+      <div class="job-col">
+        <h3 id="aci-ach">Selected achievements <span class="basis" title="Not independently verified">self-reported</span></h3>
+        <ul class="bullets"><li>Supported <strong class="metric">99.9%</strong> uptime in the Bank of Montreal production context. This figure applies to that customer context only, not to every rail or system.</li><li>Think-a-thon winner: internal innovation recognition.</li><li>Best Team at Ideas in Action: prototyped reusable extensions to core payment frameworks (internal recognition).</li></ul>
+      </div>
+    </div>
     <ul class="tags" aria-label="Technologies"><li>Java</li><li>ISO 20022</li><li>XSD</li><li>Payment gateways</li><li>Integration testing</li><li>Production support</li></ul>
     <div class="case-study" id="aci-case-study">
-      <p class="eyebrow">Case study</p>
+      <p class="row-meta mono">Case study</p>
       <h3 class="case-title">Building and operating real-time payment infrastructure</h3>
       <p>Payment gateways sit between channels and payment schemes. Their job is to translate faithfully, reject bad input early and leave a trail that explains every outcome.</p>
-      <section class="cs-sub"><h4>What it taught me</h4><p>Payment systems make correctness concrete. Idempotent handling, precise error reporting and disciplined root-cause analysis are habits I carried into identity engineering, where the same questions (did it happen, did it happen once, can we prove it) apply.</p></section>
+      <div class="cs-sub-grid">
+        <section class="cs-sub"><h4>What it taught me</h4><p>Payment systems make correctness concrete. Idempotent handling, precise error reporting and disciplined root-cause analysis are habits I carried into identity engineering, where the same questions (did it happen, did it happen once, can we prove it) apply.</p></section>
+      </div>
       <figure class="diagram diagram-flow" aria-labelledby="diagram-payments-title">
     <figcaption id="diagram-payments-title" class="diagram-title">
       <span class="badge-illustrative">Illustrative</span> Illustrative pattern: payment gateway message flow
@@ -131,14 +195,15 @@
   </figure>
     </div>
   </article>
-        <article class="job" id="education" aria-labelledby="education-h">
-          <header class="job-head">
-            <p class="eyebrow">2014 – 2018</p>
-            <h2 id="education-h">Vellore Institute of Technology</h2>
-            <p class="muted">Bachelor of Technology, Information Technology · CGPA 8.55 out of 10</p>
-          </header>
-        </article>
-        <p class="footnote">Achievements marked “self-reported” come from my resume and describe team-operated platforms where relevant.</p>
+          <article class="job job-sheet edu-strip" id="education" aria-labelledby="education-h">
+            <div>
+              <h2 id="education-h">Vellore Institute of Technology</h2>
+              <p class="muted">Bachelor of Technology, Information Technology · CGPA 8.55 out of 10</p>
+            </div>
+            <p class="mono muted">2014 – 2018</p>
+          </article>
+          <p class="footnote">Achievements marked “self-reported” come from my resume and describe team-operated platforms where relevant.</p>
+        </div>
       </div>
     </section>
   </main>

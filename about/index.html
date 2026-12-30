@@ -57,41 +57,56 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-<section class="page-head">
-    <div class="container">
-      <header class="section-head">
-    <div class="section-rail">
-      <span class="ref-tag"><svg class="spec-mark" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="4" width="4" height="4" fill="currentColor"/></svg><span>About</span></span>
-      
-    </div>
-    <div class="section-head-text">
-      <h1 class="section-title" id="page-title">Engineering for the moment complexity shows up</h1>
-      <p class="lede">I am a software engineer who enjoys building systems that remain reliable when real-world complexity increases.</p>
-    </div>
-  </header>
-      
-    </div>
-  </section>
-    <section class="section section-flush">
-      <div class="container prose-wide">
+<section class="page-head page-head-sheet">
+      <div class="container">
+        <div class="section-rail">
+              <span class="ref-tag"><svg class="spec-mark" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="4" width="4" height="4" fill="currentColor"/></svg><span>About</span></span>
+              
+            </div>
+        <div class="sheet-hero-grid">
+          <div class="sheet-hero-copy">
+            <h1 class="section-title" id="page-title">Engineering for the moment complexity shows up</h1>
+            <p class="lede">I am a software engineer who enjoys building systems that remain reliable when real-world complexity increases.</p>
+            <div class="cta-row"><a class="btn btn-primary" href="../resume/">View resume <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-outline" href="../contact/">Get in touch</a></div>
+          </div>
+          <div class="sheet-hero-aside"><aside class="hero-facts" aria-labelledby="about-spec-title">
+        <h2 class="facts-title" id="about-spec-title"><span>Profile spec</span><span class="mono">OVERVIEW</span></h2>
+        <dl><div class="fact"><dt>Role</dt><dd>Senior Software Engineer, Target Corporation</dd></div><div class="fact"><dt>Experience</dt><dd><span data-years data-since="2018-07">8</span>+ years (since Jul 2018)</dd></div><div class="fact"><dt>Leadership</dt><dd>Leads 3–5 · mentored about 10–15</dd></div><div class="fact"><dt>Location</dt><dd>India · IST (UTC+5:30)</dd></div><div class="fact"><dt>Education</dt><dd>Bachelor of Technology, Information Technology, Vellore Institute of Technology</dd></div><div class="fact"><dt>Active cert</dt><dd>Oracle Certified Associate, Java SE 8 Programmer (Jul 2021)</dd></div><div class="fact"><dt>Open source</dt><dd>TwinDesk · Vega · SCIM Gateway</dd></div></dl>
+      </aside></div>
+        </div>
+        
+      </div>
+    </section>
+    <section class="section">
+      <div class="container about-bio-grid">
         <div class="prose">
           <p>I am a backend and distributed-systems engineer. The domain has changed, from real-time payments at ACI Worldwide to enterprise identity at Target, but the problems have not: durable workflows, partial failure and operational visibility. At Target I lead a team of <strong class="metric">3–5</strong> engineers on the identity lifecycle platform and have mentored about <strong class="metric">10–15</strong> engineers.</p>
           <p>I also build AI developer tooling at Target: MCP Hub, an internal portal where engineers discover, test and register Model Context Protocol (MCP) servers, and a prototype MCP server in Kotlin and Spring AI that gives AI assistants bounded, auditable access to identity-platform operations. <a href="../work/mcp-hub/">Read the MCP Hub case study</a>.</p>
-          <p>Outside work I build open-source developer tools such as Porchlight and MCP Label, experiment with self-hosted infrastructure, contribute upstream to TwinDesk, Vega and SCIM Gateway, and write about the trade-offs I run into.</p>
+          <p>Outside work I build open-source developer and infrastructure tools such as Porchlight, MCP Label, tailmesh and tslinks, experiment with self-hosted infrastructure, contribute upstream to TwinDesk, Vega and SCIM Gateway, and write about the trade-offs I run into.</p>
           <p class="muted">Based in India. Interested in hard backend and platform problems, in any domain.</p>
           <p class="muted aside">Strong opinions, loosely held: idempotency keys, retry budgets and meetings that could have been a design doc.</p>
         </div>
+        <div>
+          <div class="section-rail">
+            <h2 class="ref-tag ref-heading" id="principles">How I work</h2>
+          </div>
+          <ul class="stepped-grid stepped-2 principles-sheet"><li class="stepped-cell"><h3>Design for partial failure</h3><p>Dependencies are slow, wrong or missing more often than diagrams admit. I want the system to degrade in a way an operator can see and understand.</p></li><li class="stepped-cell"><h3>Unknown stays unknown</h3><p>A missing metric is not zero and an unknown policy result is not “allowed”. Showing uncertainty honestly is part of correctness.</p></li><li class="stepped-cell"><h3>Make outcomes explainable</h3><p>Did it happen, did it happen once, and can we show why? Auditable workflows and precise error reporting come from payments and identity work alike.</p></li><li class="stepped-cell"><h3>State the limits</h3><p>Static analysis does not prove safety. A homelab is not production. Writing down residual risks makes a project more trustworthy, not less.</p></li></ul>
+        </div>
+      </div>
+    </section>
 
-        <h2 class="tier-title" id="principles">How I work</h2>
-        <ul class="principles"><li><h3>Design for partial failure</h3><p>Dependencies are slow, wrong or missing more often than diagrams admit. I want the system to degrade in a way an operator can see and understand.</p></li><li><h3>Unknown stays unknown</h3><p>A missing metric is not zero and an unknown policy result is not “allowed”. Showing uncertainty honestly is part of correctness.</p></li><li><h3>Make outcomes explainable</h3><p>Did it happen, did it happen once, and can we show why? Auditable workflows and precise error reporting come from payments and identity work alike.</p></li><li><h3>State the limits</h3><p>Static analysis does not prove safety. A homelab is not production. Writing down residual risks makes a project more trustworthy, not less.</p></li></ul>
-
-        <h2 class="tier-title" id="capabilities">Capabilities</h2>
-        <p>Grouped by the outcome they support. Each technology is tagged by how I have used it, so a production stack is not confused with something I am still learning. There are no proficiency scores.</p>
-        <div class="capability-groups"><article class="capability-group" id="cap-backend" aria-labelledby="cap-backend-h">
+    <section class="section section-band" aria-labelledby="capabilities">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading" id="capabilities">Capabilities</h2>
+          <span class="mono muted ref-meta">grouped by outcome · no proficiency scores</span>
+        </div>
+        <p class="cap-intro">Each technology is tagged by how I have used it, so a production stack is not confused with something I am still learning.</p>
+        <div class="capability-groups cap-grid"><article class="capability-group" id="cap-backend" aria-labelledby="cap-backend-h">
     <h3 id="cap-backend-h">Backend and distributed systems</h3>
     <p class="muted">Services and workflows that keep working when dependencies are slow or failing.</p>
     <dl class="cap-classes">
-      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">Java 8, 11, 17 and 21 · Spring Boot · Hibernate/JPA · REST APIs · GraphQL · Microservices · Temporal · Kafka · Event-driven architecture · Redis</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">TypeScript and Node.js (Porchlight, MCP Label)</dd></div>
+      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">Java 8, 11, 17 and 21 · Spring Boot · Hibernate/JPA · REST APIs · GraphQL · Microservices · Temporal · Kafka · Event-driven architecture · Redis</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">Go (tailmesh, tslinks) · TypeScript and Node.js (Porchlight, MCP Label)</dd></div>
     </dl>
     <p class="cap-proof">Evidence: <a href="../experience/#target">Identity platform</a> · <a href="../experience/#aci">Payment gateways</a></p>
   </article><article class="capability-group" id="cap-ai" aria-labelledby="cap-ai-h">
@@ -105,23 +120,23 @@
     <h3 id="cap-data-h">Data and persistence</h3>
     <p class="muted">Choosing storage that matches the access pattern and the failure model.</p>
     <dl class="cap-classes">
-      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">PostgreSQL · Oracle · MongoDB · SQL</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">SQLite (TagTrail, Storage Compass)</dd></div>
+      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">PostgreSQL · Oracle · MongoDB · SQL</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">SQLite (tslinks, TagTrail, Storage Compass)</dd></div>
     </dl>
     <p class="cap-proof">Evidence: <a href="../experience/">Experience</a></p>
   </article><article class="capability-group" id="cap-infrastructure" aria-labelledby="cap-infrastructure-h">
     <h3 id="cap-infrastructure-h">Infrastructure and platform</h3>
     <p class="muted">Reproducible deployment and an environment that is safe to experiment in.</p>
     <dl class="cap-classes">
-      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">Docker · Kubernetes · GCP and GKE · CI/CD · Git</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">Linux · Docker Compose · Tailscale and WireGuard · Infrastructure automation · Oracle Cloud ARM</dd></div>
+      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">Docker · Kubernetes · GCP and GKE · CI/CD · Git</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">Linux · Docker Compose · Tailscale (tsnet, ACL/Grants) and WireGuard · Infrastructure automation · Oracle Cloud ARM</dd></div>
     </dl>
-    <p class="cap-proof">Evidence: <a href="../lab/">Engineering lab</a> · <a href="../work/porchlight/">Porchlight</a></p>
+    <p class="cap-proof">Evidence: <a href="../lab/">Engineering lab</a> · <a href="../work/porchlight/">Porchlight</a> · <a href="../work/#tailmesh">tailmesh</a> · <a href="../work/#tslinks">tslinks</a></p>
   </article><article class="capability-group" id="cap-security" aria-labelledby="cap-security-h">
     <h3 id="cap-security-h">Security and identity</h3>
     <p class="muted">Access that is granted correctly, removed reliably and explainable afterwards.</p>
     <dl class="cap-classes">
-      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">IAM · Identity provisioning · Access governance · Cybersecurity engineering · Security remediation</dd></div><div class="cap-class cap-opensource"><dt>Open source</dt><dd class="mono">SCIM</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">MCP security</dd></div>
+      <div class="cap-class cap-production"><dt>Professional production</dt><dd class="mono">IAM · Identity provisioning · Access governance · Cybersecurity engineering · Security remediation</dd></div><div class="cap-class cap-opensource"><dt>Open source</dt><dd class="mono">SCIM</dd></div><div class="cap-class cap-personal"><dt>Personal projects</dt><dd class="mono">MCP security · Tailscale ACL/Grants verification and SSRF guards</dd></div>
     </dl>
-    <p class="cap-proof">Evidence: <a href="../experience/#target">Identity case study</a> · <a href="../open-source/#scimgateway">SCIM Gateway</a> · <a href="../work/mcp-label/">MCP Label</a></p>
+    <p class="cap-proof">Evidence: <a href="../experience/#target">Identity case study</a> · <a href="../open-source/#scimgateway">SCIM Gateway</a> · <a href="../work/mcp-label/">MCP Label</a> · <a href="../work/#tailmesh">tailmesh</a></p>
   </article><article class="capability-group" id="cap-reliability" aria-labelledby="cap-reliability-h">
     <h3 id="cap-reliability-h">Observability and reliability</h3>
     <p class="muted">Systems that show what they are doing and fail in ways operators can understand.</p>
@@ -137,38 +152,58 @@
     </dl>
     <p class="cap-proof">Evidence: <a href="../open-source/#twindesk">TwinDesk contributions</a> · <a href="../open-source/#vega">Vega contributions</a> · <a href="../work/mcp-label/">MCP Label</a> · <a href="../work/#tagtrail">TagTrail</a></p>
   </article></div>
+      </div>
+    </section>
 
-        <h2 class="tier-title" id="credentials">Credentials</h2>
-        <section class="cred-group" aria-labelledby="cred-professional-h">
-            <h3 id="cred-professional-h">Professional certification</h3>
-            <p class="muted">Exam-based vendor certification.</p>
-            <ul class="rows rows-compact"><li class="row row-compact"><span class="row-main">Oracle Certified Associate, Java SE 8 Programmer<span class="muted"> · Oracle</span> <span class="status status-ok">Active</span></span><span class="mono muted">Jul 2021</span></li></ul>
-          </section><section class="cred-group" aria-labelledby="cred-courses-h">
-            <h3 id="cred-courses-h">Vendor courses and skill badges</h3>
-            <p class="muted">Completion credentials for guided courses and labs. They show structured learning, not professional certification.</p>
-            <ul class="rows rows-compact"><li class="row row-compact"><span class="row-main">Model Context Protocol: Advanced Topics<span class="muted"> · Anthropic</span></span><span class="mono muted">May 2026</span></li><li class="row row-compact"><span class="row-main">Build intelligent agents with Agent Development Kit<span class="muted"> · Google</span></span><span class="mono muted">Apr 2026</span></li><li class="row row-compact"><span class="row-main">Implement Cloud Security Fundamentals on Google Cloud<span class="muted"> · Google Cloud</span></span><span class="mono muted">Mar 2026</span></li><li class="row row-compact"><span class="row-main">Develop GenAI Apps with Gemini and Streamlit<span class="muted"> · Google Cloud</span></span><span class="mono muted">Feb 2025</span></li><li class="row row-compact"><span class="row-main">Use Machine Learning APIs on Google Cloud<span class="muted"> · Google Cloud</span></span><span class="mono muted">Feb 2025</span></li><li class="row row-compact"><span class="row-main">Manage Kubernetes in Google Cloud<span class="muted"> · Google Cloud</span></span><span class="mono muted">Dec 2024</span></li><li class="row row-compact"><span class="row-main">Prepare Data for ML APIs on Google Cloud<span class="muted"> · Google Cloud</span></span><span class="mono muted">Dec 2024</span></li></ul>
-          </section><section class="cred-group" aria-labelledby="cred-training-h">
-            <h3 id="cred-training-h">Training courses</h3>
-            
-            <ul class="rows rows-compact"><li class="row row-compact"><span class="row-main">DevOps Certification Training Course</span><span class="mono muted">Sep 2021</span></li></ul>
-          </section><section class="cred-group" aria-labelledby="cred-lapsed-h">
-            <h3 id="cred-lapsed-h">Lapsed</h3>
-            <p class="muted">Listed for completeness and not presented as active.</p>
-            <ul class="rows rows-compact"><li class="row row-compact"><span class="row-main">Certified ScrumMaster (CSM)<span class="muted"> · Scrum Alliance</span> <span class="status">Expired in 2023</span></span><span class="mono muted">Jul 2021</span></li></ul>
+    <section class="section" aria-labelledby="credentials">
+      <div class="container about-records-grid">
+        <div>
+          <div class="section-rail">
+            <h2 class="ref-tag ref-heading" id="credentials">Credentials</h2>
+          </div>
+          <section class="cred-group" aria-labelledby="cred-professional-h">
+              <h3 id="cred-professional-h">Professional certification</h3>
+              <p class="muted">Exam-based vendor certification.</p>
+              <ul class="rows rows-compact"><li class="row row-compact"><span class="row-main">Oracle Certified Associate, Java SE 8 Programmer<span class="muted"> · Oracle</span> <span class="status status-ok">Active</span></span><span class="mono muted">Jul 2021</span></li></ul>
+            </section><section class="cred-group" aria-labelledby="cred-courses-h">
+              <h3 id="cred-courses-h">Vendor courses and skill badges</h3>
+              <p class="muted">Completion credentials for guided courses and labs. They show structured learning, not professional certification.</p>
+              <ul class="rows rows-compact"><li class="row row-compact"><span class="row-main">Model Context Protocol: Advanced Topics<span class="muted"> · Anthropic</span></span><span class="mono muted">May 2026</span></li><li class="row row-compact"><span class="row-main">Build intelligent agents with Agent Development Kit<span class="muted"> · Google</span></span><span class="mono muted">Apr 2026</span></li><li class="row row-compact"><span class="row-main">Implement Cloud Security Fundamentals on Google Cloud<span class="muted"> · Google Cloud</span></span><span class="mono muted">Mar 2026</span></li><li class="row row-compact"><span class="row-main">Develop GenAI Apps with Gemini and Streamlit<span class="muted"> · Google Cloud</span></span><span class="mono muted">Feb 2025</span></li><li class="row row-compact"><span class="row-main">Use Machine Learning APIs on Google Cloud<span class="muted"> · Google Cloud</span></span><span class="mono muted">Feb 2025</span></li><li class="row row-compact"><span class="row-main">Manage Kubernetes in Google Cloud<span class="muted"> · Google Cloud</span></span><span class="mono muted">Dec 2024</span></li><li class="row row-compact"><span class="row-main">Prepare Data for ML APIs on Google Cloud<span class="muted"> · Google Cloud</span></span><span class="mono muted">Dec 2024</span></li></ul>
+            </section><section class="cred-group" aria-labelledby="cred-training-h">
+              <h3 id="cred-training-h">Training courses</h3>
+              
+              <ul class="rows rows-compact"><li class="row row-compact"><span class="row-main">DevOps Certification Training Course</span><span class="mono muted">Sep 2021</span></li></ul>
+            </section><section class="cred-group" aria-labelledby="cred-lapsed-h">
+              <h3 id="cred-lapsed-h">Lapsed</h3>
+              <p class="muted">Listed for completeness and not presented as active.</p>
+              <ul class="rows rows-compact"><li class="row row-compact"><span class="row-main">Certified ScrumMaster (CSM)<span class="muted"> · Scrum Alliance</span> <span class="status">Expired in 2023</span></span><span class="mono muted">Jul 2021</span></li></ul>
+            </section>
+          <p class="footnote">Credentials are self-reported from my public profile and have not been independently verified for this site.</p>
+        </div>
+
+        <div class="about-side-records">
+          <section aria-labelledby="recognition">
+            <div class="section-rail">
+              <h2 class="ref-tag ref-heading" id="recognition">Recognition</h2>
+            </div>
+            <p class="muted">Internal recognition from employers. These are not industry awards.</p>
+            <ul class="rows"><li class="row"><div class="row-main"><h3>Security Ninja <span class="muted">· Target Corporation</span></h3><p>An embedded product-security champion role within an internal program, including threat modeling for my team’s services. It is a responsibility, not an industry award. <span class="basis" title="Not independently verified">self-reported</span></p></div></li><li class="row"><div class="row-main"><h3>SPOT and Team Awards <span class="muted">· Target Corporation</span></h3><p>Internal peer and team recognition. <span class="basis" title="Not independently verified">self-reported</span></p></div></li><li class="row"><div class="row-main"><h3>Think-a-thon winner <span class="muted">· ACI Worldwide</span></h3><p>Internal innovation event. <span class="basis" title="Not independently verified">self-reported</span></p></div></li><li class="row"><div class="row-main"><h3>Best Team, Ideas in Action <span class="muted">· ACI Worldwide</span></h3><p>Internal innovation event. <span class="basis" title="Not independently verified">self-reported</span></p></div></li></ul>
           </section>
-        <p class="footnote">Credentials are self-reported from my public profile and have not been independently verified for this site.</p>
 
-        <h2 class="tier-title" id="recognition">Recognition</h2>
-        <p>Internal recognition from employers. These are not industry awards.</p>
-        <ul class="rows"><li class="row"><div class="row-main"><h3>Security Ninja <span class="muted">· Target Corporation</span></h3><p>An embedded product-security champion role within an internal program, including threat modeling for my team’s services. It is a responsibility, not an industry award. <span class="basis" title="Not independently verified">self-reported</span></p></div></li><li class="row"><div class="row-main"><h3>SPOT and Team Awards <span class="muted">· Target Corporation</span></h3><p>Internal peer and team recognition. <span class="basis" title="Not independently verified">self-reported</span></p></div></li><li class="row"><div class="row-main"><h3>Think-a-thon winner <span class="muted">· ACI Worldwide</span></h3><p>Internal innovation event. <span class="basis" title="Not independently verified">self-reported</span></p></div></li><li class="row"><div class="row-main"><h3>Best Team, Ideas in Action <span class="muted">· ACI Worldwide</span></h3><p>Internal innovation event. <span class="basis" title="Not independently verified">self-reported</span></p></div></li></ul>
+          <section class="about-sub-record" aria-labelledby="community">
+            <div class="section-rail">
+              <h2 class="ref-tag ref-heading" id="community">Community</h2>
+            </div>
+            <ul class="rows"><li class="row"><div class="row-main"><h3>Target CSR school revitalization</h3><p>Led a volunteer effort to repaint classrooms and shared spaces, benefiting <strong class="metric">300+</strong> students.</p></div></li><li class="row"><div class="row-main"><h3>DSCI peer learning</h3><p>Ongoing learning and peer exchange on cybersecurity frameworks, since December 2022.</p></div></li></ul>
+          </section>
 
-        <h2 class="tier-title" id="community">Community</h2>
-        <ul class="rows"><li class="row"><div class="row-main"><h3>Target CSR school revitalization</h3><p>Led a volunteer effort to repaint classrooms and shared spaces, benefiting <strong class="metric">300+</strong> students.</p></div></li><li class="row"><div class="row-main"><h3>DSCI peer learning</h3><p>Ongoing learning and peer exchange on cybersecurity frameworks, since December 2022.</p></div></li></ul>
-
-        <h2 class="tier-title" id="education">Education</h2>
-        <p><strong>Vellore Institute of Technology</strong><br>Bachelor of Technology, Information Technology, 2014 – 2018 · CGPA 8.55 out of 10</p>
-
-        <p class="cta-row"><a class="btn btn-primary" href="../resume/">View resume <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-outline" href="../contact/">Get in touch</a></p>
+          <section class="about-sub-record" aria-labelledby="education">
+            <div class="section-rail">
+              <h2 class="ref-tag ref-heading" id="education">Education</h2>
+            </div>
+            <p class="edu-block"><strong>Vellore Institute of Technology</strong><br>Bachelor of Technology, Information Technology, 2014 – 2018 · CGPA 8.55 out of 10</p>
+          </section>
+        </div>
       </div>
     </section>
   </main>

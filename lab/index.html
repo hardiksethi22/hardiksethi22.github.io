@@ -57,12 +57,12 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-<section class="page-head">
+<section class="page-head page-head-sheet">
     <div class="container">
       <header class="section-head">
     <div class="section-rail">
       <span class="ref-tag"><svg class="spec-mark" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="4" width="4" height="4" fill="currentColor"/></svg><span>Engineering lab</span></span>
-      
+      <div class="section-head-action"><a class="text-link" href="../work/porchlight/">Porchlight case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
     </div>
     <div class="section-head-text">
       <h1 class="section-title" id="page-title">My engineering lab: where infrastructure ideas become working systems</h1>
@@ -70,13 +70,17 @@
     </div>
   </header>
       
+      
     </div>
   </section>
-    <section class="section section-flush">
-      <div class="container prose-wide">
+    <section class="section">
+      <div class="container">
         <p class="callout callout-privacy"><strong>Privacy by design.</strong> This diagram is abstracted on purpose. It shows roles and design decisions, not real hostnames, addresses, ports, domains, access rules or locations.</p>
 
-        <h2 class="tier-title" id="topology">Architecture, abstracted</h2>
+        <div class="section-rail section-rail-spaced">
+          <h2 class="ref-tag ref-heading" id="topology">Architecture, abstracted</h2>
+          <span class="mono muted ref-meta">4 nodes · 3 links · 2 planes</span>
+        </div>
         <p>Select any node, connection or plane to read the design decisions and trade-offs. A full text version follows the diagram.</p>
 
         <div class="topo" role="group" aria-label="Interactive homelab architecture diagram">
@@ -197,16 +201,27 @@
   </section>
           </div>
         </details>
+      </div>
+    </section>
 
-        <h2 class="tier-title">What I use it to explore</h2>
-        <ul class="bullets"><li>Distributed infrastructure across a cloud node and a home node</li><li>Container deployment with Docker Compose</li><li>Private overlay networking with Tailscale and WireGuard</li><li>Observability and update tracking</li><li>Network-attached storage over NFSv4</li><li>Encrypted secrets management and automation</li><li>Self-hosted applications</li></ul>
-
-        <h2 class="tier-title">Where the ideas went</h2>
-        <ul class="rows">
-          <li class="row"><div class="row-main"><h3>Infrastructure observability</h3><p>Porchlight grew out of wanting one place to see hosts, containers, the network and security findings together.</p><p><a class="text-link" href="../work/porchlight/">Read the case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h3>AI tool permissions</h3><p>MCP Label came from asking what an AI tool can actually do on a machine before you install it.</p><p><a class="text-link" href="../work/mcp-label/">Read the case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h3>Agents and MCP servers</h3><p>At work I built MCP Hub and a prototype identity-operations MCP server around one question: how do AI assistants get safe, inspectable access to real systems? Alongside that I am exploring Google’s Agent Development Kit and writing about governed MCP servers.</p><p><a class="text-link" href="../work/mcp-hub/">Read the MCP Hub case study <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li>
-        </ul>
-
-        <p class="callout"><strong>An honest note.</strong> A homelab is not production. It has one operator, no formal security review and no availability commitments. Using a private overlay network reduces exposure, but I do not describe the setup as zero-trust.</p>
+    <section class="section section-band" aria-labelledby="lab-outcomes-h">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading" id="lab-outcomes-h">Topics &amp; outcomes</h2>
+        </div>
+        <div class="stepped-grid stepped-2">
+          <div class="stepped-cell">
+            <h3>What I use it to explore</h3>
+            <ul class="bullets"><li>Distributed infrastructure across a cloud node and a home node</li><li>Container deployment with Docker Compose</li><li>Private overlay networking with Tailscale and WireGuard</li><li>Observability and update tracking</li><li>Network-attached storage over NFSv4</li><li>Encrypted secrets management and automation</li><li>Self-hosted applications</li></ul>
+          </div>
+          <div class="stepped-cell">
+            <h3>Where the ideas went</h3>
+            <ul class="rows rows-tight">
+              <li class="row"><div class="row-main"><h4>Infrastructure observability</h4><p>Porchlight grew out of wanting one place to see hosts, containers, the network and security findings together.</p><p><a class="text-link" href="../work/porchlight/">Read the case study <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h4>AI tool permissions</h4><p>MCP Label came from asking what an AI tool can actually do on a machine before you install it.</p><p><a class="text-link" href="../work/mcp-label/">Read the case study <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li><li class="row"><div class="row-main"><h4>Agents and MCP servers</h4><p>At work I built MCP Hub and a prototype identity-operations MCP server around one question: how do AI assistants get safe, inspectable access to real systems? Alongside that I am exploring Google’s Agent Development Kit and writing about governed MCP servers.</p><p><a class="text-link" href="../work/mcp-hub/">Read the MCP Hub case study <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p></div></li>
+            </ul>
+          </div>
+        </div>
+        <p class="callout lab-disclaimer"><strong>An honest note.</strong> A homelab is not production. It has one operator, no formal security review and no availability commitments. Using a private overlay network reduces exposure, but I do not describe the setup as zero-trust.</p>
       </div>
     </section>
   </main>

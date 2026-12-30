@@ -1,18 +1,55 @@
 import { html, raw, rich } from '../scripts/lib/html.mjs';
-import { site, yearsOfExperience } from '../content/site.mjs';
+import { site, yearsOfExperience, leadership } from '../content/site.mjs';
 import { experience, education, caseStudies } from '../content/experience.mjs';
 import { projects, tierLabels } from '../content/projects.mjs';
-import { upstreams, ossNote, ownRepos } from '../content/opensource.mjs';
+import { upstreams, ossNote, ownRepos, prDiff, upstreamStats, totalOssStats } from '../content/opensource.mjs';
 import { lab, topology, labExperiments } from '../content/lab.mjs';
-import { icon, ext, link, sectionHead, tags, basisBadge, flowDiagram, laneDiagram, formatDate } from './components.mjs';
+import { icon, ext, link, sectionHead, tags, basisBadge, flowDiagram, laneDiagram, formatDate, yearsSpan, specMark } from './components.mjs';
 
 const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const fmtNum = (n) => n.toLocaleString('en-US');
+const fmtDiff = (add, del) => `+${fmtNum(add)} / −${fmtNum(del)}`;
 
-function pageHead({ eyebrow, title, lede, id = 'page-title', actions }) {
-  return html`<section class="page-head">
+function telemetryStrip(items, label) {
+  return html`<div class="telemetry-wrap sheet-strip">
+    <ul class="telemetry telemetry-4" aria-label="${label}">
+      ${items.map((item) => html`<li class="telemetry-cell">
+        <p class="telemetry-value">${item.value}</p>
+        <p class="telemetry-label">${item.label}</p>
+        ${item.note ? html`<p class="telemetry-note mono">${item.note}</p>` : ''}
+      </li>`)}
+    </ul>
+  </div>`;
+}
+
+function pageHead({ eyebrow, title, lede, id = 'page-title', actions, action, aside, strip, sheet = false }) {
+  const headClass = sheet ? 'page-head page-head-sheet' : 'page-head';
+  if (aside) {
+    return html`<section class="${headClass}">
+      <div class="container">
+        ${eyebrow || action
+          ? html`<div class="section-rail">
+              ${eyebrow ? html`<span class="ref-tag">${specMark()}<span>${eyebrow}</span></span>` : html`<span></span>`}
+              ${action ? html`<div class="section-head-action">${action}</div>` : ''}
+            </div>`
+          : ''}
+        <div class="sheet-hero-grid">
+          <div class="sheet-hero-copy">
+            <h1 class="section-title" id="${id}">${title}</h1>
+            ${lede ? html`<p class="lede">${lede}</p>` : ''}
+            ${actions ?? ''}
+          </div>
+          <div class="sheet-hero-aside">${aside}</div>
+        </div>
+        ${strip ?? ''}
+      </div>
+    </section>`;
+  }
+  return html`<section class="${headClass}">
     <div class="container">
-      ${sectionHead({ eyebrow, title, lede, id, level: 1 })}
+      ${sectionHead({ eyebrow, title, lede, id, level: 1, action })}
       ${actions ? html`<div class="cta-row">${actions}</div>` : ''}
+      ${strip ?? ''}
     </div>
   </section>`;
 }
@@ -33,53 +70,93 @@ function csSection(section, extra = '') {
 
 /* ---------- Experience ---------- */
 
-function jobArticle(job) {
+function jobArticle(job, idx) {
   const study = caseStudies[job.id];
-  return html`<article class="job" id="${job.id}" aria-labelledby="${job.id}-h">
-    <header class="job-head">
-      <p class="eyebrow">${job.start} – ${job.end} · ${job.location}</p>
-      <h2 id="${job.id}-h">${job.role}, ${job.company}</h2>
-      <p class="muted">${job.domain}</p>
+  return html`<article class="job job-sheet" id="${job.id}" aria-labelledby="${job.id}-h">
+    <header class="job-sheet-head">
+      <div>
+        <h2 id="${job.id}-h">${job.role}, ${job.company}</h2>
+        <p class="muted">${job.domain}</p>
+      </div>
+      <div class="job-sheet-meta mono">
+        <span class="status${idx === 0 ? ' status-ok' : ''}">${idx === 0 ? 'Active' : 'Completed'}</span>
+        <span>${job.start} – ${job.end}</span>
+        <span class="muted">${job.location}</span>
+      </div>
     </header>
-    <p class="lead">${rich(job.summary)}</p>
-    <h3>What I do</h3>
-    ${bulletList(job.responsibilities)}
-    <h3>Selected achievements ${basisBadge('self-reported')}</h3>
-    <ul class="bullets">${job.achievements.map((a) => html`<li>${rich(a.text)}</li>`)}</ul>
+    <p class="lead job-lead">${rich(job.summary)}</p>
+    <div class="job-columns">
+      <div class="job-col">
+        <h3 id="${job.id}-do">What I do</h3>
+        ${bulletList(job.responsibilities)}
+      </div>
+      <div class="job-col">
+        <h3 id="${job.id}-ach">Selected achievements ${basisBadge('self-reported')}</h3>
+        <ul class="bullets">${job.achievements.map((a) => html`<li>${rich(a.text)}</li>`)}</ul>
+      </div>
+    </div>
     ${tags(job.stack)}
     <div class="case-study" id="${job.id}-case-study">
-      <p class="eyebrow">Case study</p>
+      <p class="row-meta mono">Case study</p>
       <h3 class="case-title">${study.title}</h3>
       <p>${rich(study.intro)}</p>
-      ${study.sections.map(
-        (s) => html`<section class="cs-sub"><h4>${s.heading}</h4>${s.body ? html`<p>${rich(s.body)}</p>` : ''}${s.items ? bulletList(s.items) : ''}</section>`,
-      )}
+      <div class="cs-sub-grid">
+        ${study.sections.map(
+          (s) => html`<section class="cs-sub"><h4>${s.heading}</h4>${s.body ? html`<p>${rich(s.body)}</p>` : ''}${s.items ? bulletList(s.items) : ''}</section>`,
+        )}
+      </div>
       ${flowDiagram({ ...study.diagram, note: 'A generic pattern for illustration. It is not an architecture diagram of any employer’s or customer’s system.' })}
     </div>
   </article>`;
 }
 
 export function experiencePage() {
+  const strip = telemetryStrip([
+    { value: yearsSpan(), label: 'years engineering', note: 'since Jul 2018' },
+    { value: '300K+', label: 'employees & store team', note: '8+ downstream systems' },
+    { value: '30–45/s', label: 'provisioning workflows', note: 'load-tested · Temporal · Kafka' },
+    { value: '99.9%', label: 'uptime (BMO)', note: 'ISO 20022 production' },
+  ], 'Career scope metrics');
+
   return {
     path: '/experience/',
     title: 'Experience',
     description: `${yearsOfExperience()}+ years of backend engineering: enterprise identity and cybersecurity at Target, and real-time payment gateways at ACI Worldwide.`,
     body: html`${pageHead({
+      sheet: true,
       eyebrow: 'Experience',
       title: 'Building systems that have to be correct',
       lede: 'Two employers, two domains and one habit: designing for partial failure and being able to explain what happened afterwards. Employer details are kept at a public-safe level: internal service names, topology and security controls are omitted.',
+      action: link('/resume/', ['View resume ', icon('arrow', { size: 16 })], 'text-link'),
+      strip,
     })}
     <section class="section section-flush">
-      <div class="container prose-wide">
-        ${experience.map(jobArticle)}
-        <article class="job" id="education" aria-labelledby="education-h">
-          <header class="job-head">
-            <p class="eyebrow">${education.period}</p>
-            <h2 id="education-h">${education.school}</h2>
-            <p class="muted">${education.degree} · ${education.detail}</p>
-          </header>
-        </article>
-        <p class="footnote">Achievements marked “self-reported” come from my resume and describe team-operated platforms where relevant.</p>
+      <div class="container cs-layout exp-layout">
+        <aside class="cs-aside">
+          <nav class="toc" aria-label="On this page">
+            <h2 class="toc-title">On this page</h2>
+            <ol>
+              ${experience.map((job) => html`<li><a href="#${job.id}">${job.company}</a></li>`)}
+              <li><a href="#education">Education</a></li>
+            </ol>
+          </nav>
+          <div class="aside-block">
+            <h2 class="toc-title">Team scope</h2>
+            <p class="aside-stat">Leads <strong>${leadership.teamSize}</strong> engineers and mentored about <strong>${leadership.mentored}</strong> engineers.</p>
+            <p class="footnote">Self-reported from my resume.</p>
+          </div>
+        </aside>
+        <div class="cs-main exp-main">
+          ${experience.map(jobArticle)}
+          <article class="job job-sheet edu-strip" id="education" aria-labelledby="education-h">
+            <div>
+              <h2 id="education-h">${education.school}</h2>
+              <p class="muted">${education.degree} · ${education.detail}</p>
+            </div>
+            <p class="mono muted">${education.period}</p>
+          </article>
+          <p class="footnote">Achievements marked “self-reported” come from my resume and describe team-operated platforms where relevant.</p>
+        </div>
       </div>
     </section>`,
   };
@@ -87,59 +164,155 @@ export function experiencePage() {
 
 /* ---------- Work ---------- */
 
+function workPreview(p) {
+  if (p.slug === 'porchlight') {
+    return html`<figure class="work-plate">
+      <img src="/assets/img/porchlight/overview.webp" width="1440" height="900" loading="lazy" decoding="async"
+        alt="Porchlight overview showing three hosts with CPU, memory and disk gauges, a service health summary and a cluster attention bar. Synthetic demo data.">
+      <figcaption class="mono">FIG · Porchlight overview (synthetic demo data)</figcaption>
+    </figure>`;
+  }
+  if (p.slug === 'mcp-label') {
+    const excerpt = p.output.split('\n').slice(0, 10).join('\n');
+    return html`<figure class="work-plate">
+      <div class="terminal terminal-compact" role="img" aria-label="Excerpt of real MCP Label terminal output showing a Critical capability impact and a D hardening grade for a deliberately risky example config.">
+        <p class="terminal-bar mono"><span>$ ${p.command}</span></p>
+        <pre class="mono" aria-hidden="true">${excerpt}</pre>
+      </div>
+      <figcaption class="mono">FIG · Real heuristic scan on synthetic risky config</figcaption>
+    </figure>`;
+  }
+  return html`<figure class="work-plate work-pattern" aria-labelledby="work-mh-pat">
+    <p class="work-pattern-title mono" id="work-mh-pat"><span class="badge-illustrative">Illustrative</span> Discovery-to-connection pattern</p>
+    <ol class="work-pattern-steps">
+      ${p.diagram.nodes.map((node, i) => html`<li><span class="mono muted">${String(i + 1).padStart(2, '0')}</span><span>${node}</span></li>`)}
+    </ol>
+    <figcaption class="mono">No internal screenshots or repository published.</figcaption>
+  </figure>`;
+}
+
 export function workPage() {
   const mh = projects['mcp-hub'];
   const ht = projects['porchlight'];
   const ml = projects['mcp-label'];
+  const goTools = ['tailmesh', 'tslinks'].map((k) => projects[k]);
   const independents = ['tagtrail', 'storage-compass', 'ai-photo-selector'].map((k) => projects[k]);
+  const ossTotals = totalOssStats();
+  const strip = telemetryStrip([
+    { value: '3', label: 'flagship case studies', note: 'MCP Hub · Porchlight · MCP Label' },
+    { value: String(goTools.length), label: 'Go networking tools', note: 'tailmesh · tslinks · MIT' },
+    { value: String(independents.length), label: 'independent apps', note: 'macOS · automation' },
+    { value: String(ossTotals.prs), label: 'merged OSS PRs', note: `${ossTotals.repos} upstream repos` },
+  ], 'Selected work overview');
+
   return {
     path: '/work/',
     title: 'Selected work',
-    description: 'Selected engineering work by Hardik Sethi: MCP Hub, Porchlight, MCP Label, TagTrail, Storage Compass and AI Photo Selector.',
+    description: 'Selected engineering work by Hardik Sethi: MCP Hub, Porchlight, MCP Label, tailmesh, tslinks, TagTrail, Storage Compass and AI Photo Selector.',
     body: html`${pageHead({
+      sheet: true,
       eyebrow: 'Selected work',
       title: 'Projects I built, and what I learned building them',
-      lede: 'Three flagship projects with case studies, then smaller independent experiments. MCP Hub is internal to Target, so it is described conceptually. Open-source contributions to other people’s projects are on their own page.',
+      lede: 'Three flagship projects with case studies, two shipped Go networking tools, and three smaller independent experiments. MCP Hub is internal to Target, so it is described conceptually. Open-source contributions to other people’s projects are on their own page.',
+      action: link('/open-source/', ['Open-source ledger ', icon('arrow', { size: 16 })], 'text-link'),
+      strip,
     })}
     <section class="section section-flush" id="flagship">
-      <div class="container prose-wide">
-        <h2 class="tier-title">${tierLabels[1]}</h2>
-        <ul class="rows">
-          ${[mh, ht, ml].map((p) => html`<li class="row">
-            <div class="row-main">
+      <div class="container">
+        <div class="section-rail section-rail-spaced">
+          <h2 class="ref-tag ref-heading">${tierLabels[1]}</h2>
+        </div>
+        <div class="work-flagship-list">
+          ${[mh, ht, ml].map((p) => html`<article class="work-flagship">
+            <div class="work-flagship-copy">
+              <p class="row-meta mono"><span class="status${p.slug === 'porchlight' ? ' status-ok' : ''}">${p.internal ? 'Internal' : 'Open source'}</span> · ${p.status}</p>
               <h3><a href="/work/${p.slug}/">${p.name}: ${p.headline}</a></h3>
               <p>${p.summary}</p>
-              <p class="row-meta mono">${p.status}</p>
-              ${tags(p.stack)}
-              <p><a class="text-link" href="/work/${p.slug}/">Read the case study ${icon('arrow', { size: 16 })}</a></p>
-            </div>
-          </li>`)}
-        </ul>
-
-        <h2 class="tier-title" id="open-source-work">${tierLabels[2]}</h2>
-        <p>Merged contributions to TwinDesk, Vega and SCIM Gateway, with the problem, my change and a link to each pull request.</p>
-        <p><a class="text-link" href="/open-source/">Open-source ledger ${icon('arrow', { size: 16 })}</a></p>
-
-        <h2 class="tier-title" id="experiments">${tierLabels[3]}</h2>
-        <div class="stack-articles">
-          ${independents.map(
-            (p) => html`<article class="experiment" id="${p.slug}" aria-labelledby="${p.slug}-h">
-              <p class="eyebrow">${p.category}${p.private ? ' · Private repository' : ''}</p>
-              <h3 id="${p.slug}-h">${p.name}: ${p.headline}</h3>
-              <p>${p.summary}</p>
-              <p class="footnote">${p.note}</p>
               ${tags(p.stack)}
               <div class="cta-row">
-                ${p.repo ? ext(p.repo, [icon('github'), 'Repository'], { className: 'btn btn-outline btn-sm' }) : ''}
-                ${p.site ? ext(p.site, 'Project site', { className: 'btn btn-outline btn-sm' }) : ''}
+                <a class="btn btn-primary btn-sm" href="/work/${p.slug}/">Read the case study ${icon('arrow', { size: 16 })}</a>
+                ${p.demo ? ext(p.demo, 'Live demo', { className: 'btn btn-outline btn-sm' }) : ''}
+                ${p.npm ? ext(p.npm, [icon('package', { size: 16 }), 'npm'], { className: 'btn btn-outline btn-sm' }) : ''}
+                ${p.repo ? ext(p.repo, [icon('github', { size: 16 }), 'GitHub'], { className: 'btn btn-ghost btn-sm' }) : ''}
+              </div>
+            </div>
+            <div class="work-flagship-media">${workPreview(p)}</div>
+          </article>`)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="go-tools" aria-labelledby="go-tools-h">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading" id="go-tools-h">Go &amp; Tailscale infrastructure tools</h2>
+          <span class="mono muted ref-meta">single-binary · MIT · live browser demos</span>
+        </div>
+        <div class="stepped-grid stepped-2">
+          ${goTools.map(
+            (p) => html`<article class="stepped-cell experiment-cell" id="${p.slug}" aria-labelledby="${p.slug}-h">
+              <p class="row-meta mono">${p.category} · ${p.status}</p>
+              <h3 id="${p.slug}-h">${p.name}</h3>
+              <p class="cell-sub">${p.headline}</p>
+              <p>${p.summary}</p>
+              <p class="footnote">${p.note}</p>
+              <div class="cell-foot">
+                ${tags(p.stack)}
+                <div class="cta-row">
+                  ${p.demo ? ext(p.demo, 'Live demo', { className: 'btn btn-primary btn-sm' }) : ''}
+                  ${p.repo ? ext(p.repo, [icon('github', { size: 16 }), 'GitHub'], { className: 'btn btn-outline btn-sm' }) : ''}
+                  ${p.release ? ext(p.release, 'Release', { className: 'btn btn-ghost btn-sm' }) : ''}
+                </div>
               </div>
             </article>`,
           )}
         </div>
 
-        <h2 class="tier-title" id="lab-work">${tierLabels[4]}</h2>
-        <p>The homelab, automation and smaller experiments that sit behind the projects above.</p>
-        <p><a class="text-link" href="/lab/">Engineering lab ${icon('arrow', { size: 16 })}</a></p>
+        <div class="section-rail section-rail-spaced" id="experiments">
+          <h2 class="ref-tag ref-heading" id="experiments-h">${tierLabels[3]}</h2>
+        </div>
+        <div class="stepped-grid stepped-3">
+          ${independents.map(
+            (p) => html`<article class="stepped-cell experiment-cell" id="${p.slug}" aria-labelledby="${p.slug}-h">
+              <p class="row-meta mono">${p.category}${p.private ? ' · Private' : ' · Public'}</p>
+              <h3 id="${p.slug}-h">${p.name}</h3>
+              <p class="cell-sub">${p.headline}</p>
+              <p>${p.summary}</p>
+              <p class="footnote">${p.note}</p>
+              <div class="cell-foot">
+                ${tags(p.stack)}
+                ${p.repo || p.site
+                  ? html`<div class="cta-row">
+                      ${p.repo ? ext(p.repo, [icon('github', { size: 16 }), 'Repository'], { className: 'btn btn-outline btn-sm' }) : ''}
+                      ${p.site ? ext(p.site, 'Project site', { className: 'btn btn-outline btn-sm' }) : ''}
+                    </div>`
+                  : ''}
+              </div>
+            </article>`,
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="work-more-h">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading" id="work-more-h">Related engineering records</h2>
+        </div>
+        <div class="stepped-grid stepped-2">
+          <div class="stepped-cell" id="open-source-work">
+            <p class="row-meta mono">${tierLabels[2]}</p>
+            <h3>Open-source contributions</h3>
+            <p>Merged contributions to TwinDesk, Vega and SCIM Gateway, with the problem, my change and a link to each pull request.</p>
+            <p class="cell-action"><a class="text-link" href="/open-source/">Open-source ledger ${icon('arrow', { size: 16 })}</a></p>
+          </div>
+          <div class="stepped-cell" id="lab-work">
+            <p class="row-meta mono">${tierLabels[4]}</p>
+            <h3>Engineering lab</h3>
+            <p>The homelab, automation and smaller experiments that sit behind the projects above.</p>
+            <p class="cell-action"><a class="text-link" href="/lab/">Engineering lab ${icon('arrow', { size: 16 })}</a></p>
+          </div>
+        </div>
       </div>
     </section>`,
   };
@@ -343,55 +516,149 @@ export function caseStudyPage(slug) {
 
 /* ---------- Open source ---------- */
 
-function prArticle(up, pr) {
+function prLedgerRow(up, pr, { open = false } = {}) {
   const url = `${up.url}/pull/${pr.number}`;
-  return html`<article class="pr" id="pr-${up.id}-${pr.number}" aria-labelledby="pr-${up.id}-${pr.number}-h">
-    <header>
-      <p class="row-meta mono"><span class="status status-ok">${pr.status}</span> <time datetime="${pr.date}">${formatDate(pr.date, { month: 'long' })}</time> · ${up.repo}#${pr.number}</p>
-      <h3 id="pr-${up.id}-${pr.number}-h">${pr.title}</h3>
-    </header>
-    <dl class="pr-facts">
-      <div><dt>The problem</dt><dd>${pr.problem}</dd></div>
-      <div><dt>My contribution</dt><dd>${pr.contribution}</dd></div>
-      <div><dt>Outcome</dt><dd>${rich(pr.impact)}</dd></div>
-    </dl>
-    ${tags(pr.areas, { label: 'Areas' })}
-    <p>${ext(url, [`Pull request #${pr.number} `, icon('external', { size: 16 })], { className: 'text-link' })}</p>
-  </article>`;
+  const diff = prDiff(pr);
+  const diffText = fmtDiff(diff.add, diff.del);
+  const fileLabel = diff.files === 1 ? '1 file' : `${diff.files} files`;
+  return html`<details class="pr-row" id="pr-${up.id}-${pr.number}"${open ? raw(' open') : ''}>
+    <summary class="pr-summary">
+      <span class="pr-col-id mono"><span class="status status-ok">${pr.status}</span> <span class="pr-num">#${pr.number}</span></span>
+      <span class="pr-col-date mono"><time datetime="${pr.date}">${formatDate(pr.date)}</time></span>
+      <span class="pr-col-title">
+        <span class="pr-title">${pr.title}</span>
+        <span class="pr-areas mono">${pr.areas.join(' · ')}</span>
+      </span>
+      <span class="pr-col-diff mono"><strong class="metric">${diffText}</strong> <span class="pr-files">${fileLabel}</span></span>
+      <span class="pr-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="pr-body">
+      <dl class="pr-facts pr-facts-grid">
+        <div><dt>The problem</dt><dd>${pr.problem}</dd></div>
+        <div><dt>My contribution</dt><dd>${pr.contribution}</dd></div>
+        <div><dt>Outcome</dt><dd>${rich(pr.impact)}</dd></div>
+      </dl>
+      <div class="pr-foot">
+        ${tags(pr.areas, { label: 'Areas' })}
+        <p>${ext(url, [`View pull request #${pr.number} `, icon('external', { size: 15 })], { className: 'text-link' })}</p>
+      </div>
+    </div>
+  </details>`;
 }
 
 export function openSourcePage() {
+  const totals = totalOssStats();
+  const strip = telemetryStrip([
+    { value: String(totals.prs), label: 'merged pull requests', note: `latest ${formatDate(totals.latest)}` },
+    { value: String(totals.repos), label: 'upstream repositories', note: upstreams.map((u) => u.name).join(' · ') },
+    { value: fmtDiff(totals.add, totals.del), label: 'lines changed', note: 'across merged PRs' },
+    { value: String(totals.files), label: 'files touched', note: 'no unmerged PRs listed' },
+  ], 'Open-source contribution summary');
+
   return {
     path: '/open-source/',
     title: 'Open source',
     description: 'Merged open-source contributions by Hardik Sethi to TwinDesk, Vega and SCIM Gateway, each linked to its pull request with the problem, change and outcome.',
     body: html`${pageHead({
+      sheet: true,
       eyebrow: 'Open source',
       title: 'Merged contributions, with the evidence',
       lede: 'A curated record of substantive upstream work. Every entry links to its pull request. I do not display fork counts, stars or upstream popularity, and I do not claim commits made by others.',
+      action: ext(site.links.github, [icon('github', { size: 16 }), ' GitHub profile'], { className: 'text-link' }),
+      strip,
     })}
-    <section class="section section-flush">
-      <div class="container prose-wide">
-        ${upstreams.map(
-          (up) => html`<section class="upstream" id="${up.id}" aria-labelledby="${up.id}-h">
-            <header class="job-head">
-              <p class="eyebrow">${up.role}</p>
-              <h2 id="${up.id}-h">${up.name}</h2>
-              <p>${up.description}</p>
-              <p class="row-meta mono">${ext(up.url, up.repo)} · ${ext(up.fork, 'my fork')}</p>
-              <p class="footnote">${up.roleNote}</p>
-            </header>
-            ${up.contributions.map((pr) => prArticle(up, pr))}
-            ${up.why ? html`<p class="callout"><strong>Why this matters to me.</strong> ${up.why}</p>` : ''}
-          </section>`,
-        )}
+    <section class="section section-band" aria-labelledby="upstream-directory-h">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading" id="upstream-directory-h">Upstream directory</h2>
+          <span class="mono muted ref-meta">${totals.repos} repositories · ${totals.prs} merged PRs</span>
+        </div>
+        <div class="table-wrap" tabindex="0" role="group" aria-label="Upstream repositories directory">
+          <table class="data-table spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Upstream</th>
+                <th scope="col">Stack</th>
+                <th scope="col">Role</th>
+                <th scope="col">Merged</th>
+                <th scope="col">Diff</th>
+                <th scope="col">Latest</th>
+                <th scope="col">Ledger</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${upstreams.map((up) => {
+                const s = upstreamStats(up);
+                return html`<tr>
+                  <th scope="row">
+                    <span class="spec-name">${up.name}</span>
+                    <span class="spec-repo mono">${up.repo}</span>
+                  </th>
+                  <td class="mono nowrap-md">${up.stack ?? ''}</td>
+                  <td class="nowrap-md">${up.role}</td>
+                  <td class="mono num"><strong class="metric">${s.prs}</strong></td>
+                  <td class="mono num nowrap-md">${fmtDiff(s.add, s.del)} <span class="muted">(${s.files} files)</span></td>
+                  <td class="mono nowrap-md">${formatDate(s.latest)}</td>
+                  <td class="nowrap-md"><a class="text-link" href="#${up.id}">Inspect ${icon('arrow', { size: 14 })}</a></td>
+                </tr>`;
+              })}
+            </tbody>
+          </table>
+        </div>
         <p class="footnote">${ossNote}</p>
-        <h2 class="tier-title">Independent projects</h2>
-        <ul class="rows">
+      </div>
+    </section>
+
+    ${upstreams.map((up, upIdx) => {
+      const s = upstreamStats(up);
+      return html`<section class="section${upIdx % 2 === 1 ? ' section-band' : ''}" id="${up.id}" aria-labelledby="${up.id}-h">
+        <div class="container upstream-layout">
+          <div class="upstream-aside">
+            <p class="row-meta mono">${up.role}</p>
+            <h2 id="${up.id}-h">${up.name}</h2>
+            <p class="upstream-desc">${up.description}</p>
+            <p class="upstream-links mono">${ext(up.url, up.repo)} · ${ext(up.fork, 'my fork')}</p>
+            <dl class="upstream-spec mono">
+              <div><dt>Merged</dt><dd><strong class="metric">${s.prs}</strong> PRs</dd></div>
+              <div><dt>Diff</dt><dd>${fmtDiff(s.add, s.del)}</dd></div>
+              <div><dt>Files</dt><dd>${s.files}</dd></div>
+              <div><dt>Latest</dt><dd>${formatDate(s.latest)}</dd></div>
+            </dl>
+            <p class="footnote">${up.roleNote}</p>
+            ${up.why ? html`<p class="callout upstream-why"><strong>Why this matters to me.</strong> ${up.why}</p>` : ''}
+          </div>
+          <div class="pr-ledger-wrap">
+            <div class="pr-ledger-head mono" aria-hidden="true">
+              <span>PR</span>
+              <span>Date</span>
+              <span>Change &amp; areas</span>
+              <span>Diff</span>
+              <span></span>
+            </div>
+            <div class="pr-ledger">
+              ${up.contributions.map((pr, prIdx) => prLedgerRow(up, pr, { open: upIdx === 0 && prIdx === 0 }))}
+            </div>
+          </div>
+        </div>
+      </section>`;
+    })}
+
+    <section class="section${upstreams.length % 2 === 1 ? ' section-band' : ''}" id="maintained" aria-labelledby="maintained-h">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading" id="maintained-h">Independent projects I maintain</h2>
+          <span class="mono muted ref-meta">${ownRepos.length} repositories</span>
+        </div>
+        <div class="stepped-grid stepped-3">
           ${ownRepos.map(
-            (r) => html`<li class="row"><div class="row-main"><h3>${r.href.startsWith('/') ? link(r.href, r.name) : ext(r.href, r.name)}</h3><p>${r.note}</p></div></li>`,
+            (r) => html`<article class="stepped-cell own-repo-cell">
+              <p class="row-meta mono">${r.kind}</p>
+              <h3>${r.href.startsWith('/') ? link(r.href, r.name) : ext(r.href, r.name)}</h3>
+              <p>${r.note}</p>
+              <p class="cell-action">${r.href.startsWith('/') ? link(r.href, ['Read the case study ', icon('arrow', { size: 15 })], 'text-link') : ext(r.href, ['View repository ', icon('external', { size: 15 })], { className: 'text-link' })}</p>
+            </article>`,
           )}
-        </ul>
+        </div>
       </div>
     </section>`,
   };
@@ -440,12 +707,21 @@ export function labPage() {
     title: 'Engineering lab',
     description: 'An abstracted, accessible view of the homelab where Hardik Sethi experiments with distributed infrastructure, secure networking and observability.',
     modules: ['/assets/js/topology.js'],
-    body: html`${pageHead({ eyebrow: 'Engineering lab', title: lab.headline, lede: lab.intro })}
-    <section class="section section-flush">
-      <div class="container prose-wide">
+    body: html`${pageHead({
+      sheet: true,
+      eyebrow: 'Engineering lab',
+      title: lab.headline,
+      lede: lab.intro,
+      action: link('/work/porchlight/', ['Porchlight case study ', icon('arrow', { size: 16 })], 'text-link'),
+    })}
+    <section class="section">
+      <div class="container">
         <p class="callout callout-privacy"><strong>Privacy by design.</strong> ${lab.privacy}</p>
 
-        <h2 class="tier-title" id="topology">Architecture, abstracted</h2>
+        <div class="section-rail section-rail-spaced">
+          <h2 class="ref-tag ref-heading" id="topology">Architecture, abstracted</h2>
+          <span class="mono muted ref-meta">${topology.nodes.length} nodes · ${topology.links.length} links · ${topology.planes.length} planes</span>
+        </div>
         <p>Select any node, connection or plane to read the design decisions and trade-offs. A full text version follows the diagram.</p>
 
         <div class="topo" role="group" aria-label="Interactive homelab architecture diagram">
@@ -467,16 +743,27 @@ export function labPage() {
             ${topology.planes.map((p) => topoDetail(p, 'Plane'))}
           </div>
         </details>
+      </div>
+    </section>
 
-        <h2 class="tier-title">What I use it to explore</h2>
-        <ul class="bullets">${lab.topics.map((t) => html`<li>${t}</li>`)}</ul>
-
-        <h2 class="tier-title">Where the ideas went</h2>
-        <ul class="rows">
-          ${labExperiments.map((e) => html`<li class="row"><div class="row-main"><h3>${e.title}</h3><p>${e.text}</p><p>${link(e.href, [e.cta, ' ', icon('arrow', { size: 16 })], 'text-link')}</p></div></li>`)}
-        </ul>
-
-        <p class="callout"><strong>An honest note.</strong> ${lab.disclaimer}</p>
+    <section class="section section-band" aria-labelledby="lab-outcomes-h">
+      <div class="container">
+        <div class="section-rail">
+          <h2 class="ref-tag ref-heading" id="lab-outcomes-h">Topics &amp; outcomes</h2>
+        </div>
+        <div class="stepped-grid stepped-2">
+          <div class="stepped-cell">
+            <h3>What I use it to explore</h3>
+            <ul class="bullets">${lab.topics.map((t) => html`<li>${t}</li>`)}</ul>
+          </div>
+          <div class="stepped-cell">
+            <h3>Where the ideas went</h3>
+            <ul class="rows rows-tight">
+              ${labExperiments.map((e) => html`<li class="row"><div class="row-main"><h4>${e.title}</h4><p>${e.text}</p><p>${link(e.href, [e.cta, ' ', icon('arrow', { size: 15 })], 'text-link')}</p></div></li>`)}
+            </ul>
+          </div>
+        </div>
+        <p class="callout lab-disclaimer"><strong>An honest note.</strong> ${lab.disclaimer}</p>
       </div>
     </section>`,
   };

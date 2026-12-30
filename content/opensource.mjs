@@ -9,6 +9,7 @@ export const upstreams = [
     repo: 'InukaAsith/TwinDesk',
     url: 'https://github.com/InukaAsith/TwinDesk',
     fork: 'https://github.com/hardiksethi22/TwinDesk',
+    stack: 'JavaScript · GPLv3',
     description: 'An open-source cross-device workspace app (GPLv3, JavaScript) that shares screens, files, clipboard, audio, input and notifications across desktop, mobile and web.',
     role: 'Open-Source Contributor',
     roleNote: 'I do not hold an official maintainer role. TwinDesk has one maintainer who reviews and merges pull requests.',
@@ -60,6 +61,7 @@ export const upstreams = [
     repo: 'vega-org/vega-app',
     url: 'https://github.com/vega-org/vega-app',
     fork: 'https://github.com/hardiksethi22/vega-app',
+    stack: 'TypeScript · React Native',
     description: 'An open-source media playback application for Android, built with TypeScript and React Native.',
     role: 'Open-Source Contributor',
     roleNote: 'I do not hold an official maintainer role. My access is limited to opening pull requests, and a maintainer reviews and merges each one.',
@@ -131,6 +133,7 @@ export const upstreams = [
     repo: 'jelhub/scimgateway',
     url: 'https://github.com/jelhub/scimgateway',
     fork: 'https://github.com/hardiksethi22/scimgateway',
+    stack: 'TypeScript · MIT',
     description: 'An MIT-licensed SCIM gateway, written in TypeScript, for user provisioning to other endpoints.',
     role: 'Open-Source Contributor',
     roleNote: 'These are small, targeted fixes. Both address the same class of bug in different plugins.',
@@ -166,7 +169,53 @@ export const ossNote =
   'Closed or unmerged pull requests are not listed as contributions. A third pull request to SCIM Gateway (#154) was closed as a duplicate of #153.';
 
 export const ownRepos = [
-  { name: 'Porchlight', href: '/work/porchlight/', note: 'Self-hosted infrastructure operations platform. MIT.' },
-  { name: 'MCP Label', href: '/work/mcp-label/', note: 'MCP permission and install-risk analyzer, published on npm. MIT.' },
-  { name: 'AI Photo Selector', href: 'https://github.com/hardiksethi22/ai-photo-selector', note: 'Google Apps Script photo selection with Gemini. MIT.' },
+  { name: 'Porchlight', href: '/work/porchlight/', kind: 'Self-hosted ops · MIT', note: 'Agentless infrastructure observability console built with TypeScript, Node.js and React.' },
+  { name: 'MCP Label', href: '/work/mcp-label/', kind: 'Security CLI · npm · MIT', note: 'Local-first MCP permission and install-risk analyzer, published as @mcp-label/cli.' },
+  { name: 'tailmesh', href: 'https://github.com/hardiksethi22/tailmesh', kind: 'Go networking · MIT', note: 'Strictly read-only Tailscale topology visualizer, ACL/Grants verifier and offline doctor CLI.' },
+  { name: 'tslinks', href: 'https://github.com/hardiksethi22/tslinks', kind: 'Go · tsnet · MIT', note: 'Multi-namespace golink server with WhoIs policies and pure-Go SQLite (WAL).' },
+  { name: 'TagTrail', href: 'https://github.com/hardiksethi22/tagtrail', kind: 'macOS app · public repo', note: 'Privacy-conscious native macOS 14+ sighting timeline built with Swift, SwiftUI and SQLite.' },
+  { name: 'AI Photo Selector', href: 'https://github.com/hardiksethi22/ai-photo-selector', kind: 'Automation · MIT', note: 'Google Apps Script photo selection with Gemini inside Google Workspace.' },
 ];
+
+export function prDiff(pr) {
+  const diff = pr.impact.match(/\+\s*([\d,]+)\s*\/\s*−\s*([\d,]+)/);
+  const files = pr.impact.match(/across\s+(\d+)\s+files|in\s+one\s+file/);
+  return {
+    add: diff ? Number(diff[1].replace(/,/g, '')) : 0,
+    del: diff ? Number(diff[2].replace(/,/g, '')) : 0,
+    files: files ? (files[1] ? Number(files[1]) : 1) : 0,
+  };
+}
+
+export function upstreamStats(up) {
+  return up.contributions.reduce(
+    (acc, pr) => {
+      const d = prDiff(pr);
+      return {
+        prs: acc.prs + 1,
+        add: acc.add + d.add,
+        del: acc.del + d.del,
+        files: acc.files + d.files,
+        latest: pr.date > acc.latest ? pr.date : acc.latest,
+      };
+    },
+    { prs: 0, add: 0, del: 0, files: 0, latest: '' },
+  );
+}
+
+export function totalOssStats() {
+  return upstreams.reduce(
+    (acc, up) => {
+      const s = upstreamStats(up);
+      return {
+        repos: acc.repos + 1,
+        prs: acc.prs + s.prs,
+        add: acc.add + s.add,
+        del: acc.del + s.del,
+        files: acc.files + s.files,
+        latest: s.latest > acc.latest ? s.latest : acc.latest,
+      };
+    },
+    { repos: 0, prs: 0, add: 0, del: 0, files: 0, latest: '' },
+  );
+}

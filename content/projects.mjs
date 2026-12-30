@@ -373,6 +373,38 @@ mcp-label is a heuristic analyzer. It does not prove safety. High impact ≠ mal
     reportNote: 'Summary table from the Markdown export of the same scan, generated with the export command.',
   },
 
+  tailmesh: {
+    tier: 3,
+    slug: 'tailmesh',
+    name: 'tailmesh',
+    headline: 'Read-only Tailscale topology, ACL/Grants verifier and local doctor CLI',
+    summary:
+      'A single-binary, strictly read-only Go tool that visualizes Tailscale peer topology (direct vs. DERP), cross-checks HuJSON ACL/Grants against PacketFilter and /acl/preview with expectedIsolation assertions, inspects Serve/Funnel exposure, and runs offline-first diagnostics with redaction and CI exit codes.',
+    status: 'v0.1.1 · single maintainer · MIT',
+    stack: ['Go', 'Tailscale', 'HuJSON', 'React', 'TypeScript', 'Docker'],
+    repo: 'https://github.com/hardiksethi22/tailmesh',
+    demo: 'https://hardiksethi22.github.io/tailmesh/',
+    release: 'https://github.com/hardiksethi22/tailmesh/releases/tag/v0.1.1',
+    note: 'Independent project, not affiliated with Tailscale Inc. Static CGO_ENABLED=0 binaries and non-root read-only multi-arch containers with SBOM; CI enforces zero SSH, Docker socket, os/exec or Tailscale mutation calls. Demo runs on synthetic tailnet data.',
+    category: 'Go · Networking',
+  },
+
+  tslinks: {
+    tier: 3,
+    slug: 'tslinks',
+    name: 'tslinks',
+    headline: 'Multi-namespace golink server on tsnet and pure-Go SQLite',
+    summary:
+      'A single-binary Go shortlink server built on tailscale.com/tsnet and pure-Go SQLite (WAL mode) for isolated single-label MagicDNS namespaces. Enforces server-side WhoIs read/edit policies, supports dynamic OAuth namespaces, golink JSON import/export, strict CSP/CSRF checks, and opt-in health probes.',
+    status: 'v0.1.3 · single maintainer · MIT',
+    stack: ['Go', 'tsnet', 'SQLite', 'Tailscale', 'Docker'],
+    repo: 'https://github.com/hardiksethi22/tslinks',
+    demo: 'https://hardiksethi22.github.io/tslinks/',
+    release: 'https://github.com/hardiksethi22/tslinks/releases/tag/v0.1.3',
+    note: 'Independent project, not affiliated with Tailscale Inc. Static CGO_ENABLED=0 binaries and non-root read-only container; health probes block loopback, link-local metadata and disallowed redirect hops. Demo runs locally in the browser.',
+    category: 'Go · Networking',
+  },
+
   tagtrail: {
     tier: 3,
     slug: 'tagtrail',
