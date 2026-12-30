@@ -4,6 +4,57 @@
 
 export const upstreams = [
   {
+    id: 'twindesk',
+    name: 'TwinDesk',
+    repo: 'InukaAsith/TwinDesk',
+    url: 'https://github.com/InukaAsith/TwinDesk',
+    fork: 'https://github.com/hardiksethi22/TwinDesk',
+    description: 'An open-source cross-device workspace app (GPLv3, JavaScript) that shares screens, files, clipboard, audio, input and notifications across desktop, mobile and web.',
+    role: 'Open-Source Contributor',
+    roleNote: 'I do not hold an official maintainer role. TwinDesk has one maintainer who reviews and merges pull requests.',
+    contributions: [
+      {
+        number: 980,
+        title: 'Wire TailTurn WebRTC relay on Mac, Linux and classic Windows',
+        prTitle: 'Wire TailTurn WebRTC relay on Mac, Linux, and classic Windows',
+        status: 'Merged',
+        date: '2026-12-30',
+        areas: ['WebRTC', 'Tailscale', 'Cross-platform'],
+        problem:
+          'A prior change wired the scoped Tailscale WebRTC TURN relay (TailTurn) only into the Windows multi-device server, leaving Mac, Linux and classic Windows apps and host-side media senders without it.',
+        contribution:
+          'Wired TailTurn into the five remaining desktop servers, their app lifecycles (with teardown on quit) and six host-side media and audio senders while preserving USB precedence and existing release and reclaim guards, and added wiring assertions across all six servers, six main entrypoints and seven media senders.',
+        impact: 'Merged by the maintainer. Diff size **+133 / −23** across 17 files.',
+      },
+      {
+        number: 948,
+        title: 'Align sidebar scroll across desktop shells and fix RTL/CSS issues',
+        prTitle: 'Desktop: align #side-scroll across shells, guard #webdevs gap, clean up dead CSS, and fix RTL alignment',
+        status: 'Merged',
+        date: '2026-12-30',
+        areas: ['Desktop UI', 'CSS', 'RTL'],
+        problem:
+          'After the macOS sidebar fix (#924), classic Windows and Linux desktop shells still used different scroll layouts, a sibling spacing rule could misfire when intermediate elements were visible, dead CSS remained and RTL overrides broke padding and divider symmetry.',
+        contribution:
+          'Aligned classic Windows and Linux shells onto the shared #side-scroll layout, guarded the #webdevs gap selector against visible elements between them, removed unused .side-drag CSS, fixed stale RTL padding and divider overrides and switched physical left/right layout rules to CSS logical properties across shared and mesh stylesheets.',
+        impact: 'Merged by the maintainer. Diff size **+93 / −79** across 16 files.',
+      },
+      {
+        number: 924,
+        title: 'Keep scrolled macOS sidebar below traffic lights and prevent clipping',
+        prTitle: 'Mac: keep scrolled sidebar below traffic lights and prevent #side-scroll clipping',
+        status: 'Merged',
+        date: '2026-12-29',
+        areas: ['macOS', 'Desktop UI', 'RTL'],
+        problem:
+          'In the classic macOS app, scrolling the sidebar moved navigation items behind the window traffic lights, and sibling margin rules could clip the first visible device list inside #side-scroll.',
+        contribution:
+          'Mirrored the multi-device sidebar structure so window controls and the identity header stay pinned while device lists and navigation scroll inside #side-scroll, kept #side-scroll flexible on short windows with no peer connected, positioned the RTL intro skip button clear of the traffic lights and guarded sibling margin-top rules.',
+        impact: 'Merged by the maintainer. Diff size **+26 / −21** across 4 files.',
+      },
+    ],
+  },
+  {
     id: 'vega',
     name: 'Vega',
     repo: 'vega-org/vega-app',

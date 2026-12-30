@@ -55,7 +55,7 @@ export function aboutPage() {
         <div class="prose">
           <p>${rich(`I am a backend and distributed-systems engineer. The domain has changed, from real-time payments at ACI Worldwide to enterprise identity at Target, but the problems have not: durable workflows, partial failure and operational visibility. At Target I lead a team of **${leadership.teamSize}** engineers on the identity lifecycle platform and have mentored about **${leadership.mentored}** engineers.`)}</p>
           <p>I also build AI developer tooling at Target: MCP Hub, an internal portal where engineers discover, test and register Model Context Protocol (MCP) servers, and a prototype MCP server in Kotlin and Spring AI that gives AI assistants bounded, auditable access to identity-platform operations. ${link('/work/mcp-hub/', 'Read the MCP Hub case study')}.</p>
-          <p>Outside work I build open-source developer tools such as Porchlight and MCP Label, experiment with self-hosted infrastructure, contribute upstream to Vega and SCIM Gateway, and write about the trade-offs I run into.</p>
+          <p>Outside work I build open-source developer tools such as Porchlight and MCP Label, experiment with self-hosted infrastructure, contribute upstream to TwinDesk, Vega and SCIM Gateway, and write about the trade-offs I run into.</p>
           <p class="muted">Based in ${site.location}. Interested in hard backend and platform problems, in any domain.</p>
           <p class="muted aside">${humour.aboutAside}</p>
         </div>
@@ -163,7 +163,7 @@ export function resumePage() {
             <ul class="bullets">
               <li><strong>${pl.name}</strong> (${pl.repo.replace('https://', '')}): Agentless, YAML-configured ops console streaming SSH/Docker telemetry over SSE, with Tailscale ACL reachability and read-only security audits; benchmarked in demo mode (up to 25 synthetic hosts) at <strong class="metric">p95 ≤ 7 ms</strong> on the overview endpoint and <strong class="metric">80–134 MB</strong> server RSS.</li>
               <li><strong>${ml.name}</strong> (${ml.npm.replace('https://', '')}): Local-first static analyzer turning MCP server configs into permission and install-risk labels for CI and review.</li>
-              ${upstreams.map((up) => html`<li><strong>${up.name}</strong> (${up.repo}): <strong class="metric">${up.contributions.length}</strong> merged pull requests as an ${up.role}${up.id === 'vega' ? ' (Android TV focus & D-pad, downloads, Library search, player seekbar)' : up.id === 'scimgateway' ? ' (async group-membership fixes in SOAP & Loki plugins)' : ''}.</li>`)}
+              ${upstreams.map((up) => html`<li><strong>${up.name}</strong> (${up.repo}): <strong class="metric">${up.contributions.length}</strong> merged pull requests, ${up.role}${up.id === 'twindesk' ? ' (Tailscale WebRTC, sidebar & RTL)' : up.id === 'vega' ? ' (TV focus/D-pad, downloads, search, seekbar)' : up.id === 'scimgateway' ? ' (SOAP & Loki async fixes)' : ''}.</li>`)}
             </ul>
           </section>
 
@@ -249,7 +249,7 @@ export function contactPage() {
         ${bulletList([
           'Backend, distributed systems or platform engineering, in any domain.',
           'AI and MCP developer tooling: MCP servers, agent tool integration and governed AI access to real systems.',
-          'Open-source collaboration, including Vega, SCIM Gateway, Porchlight and MCP Label.',
+          'Open-source collaboration, including TwinDesk, Vega, SCIM Gateway, Porchlight and MCP Label.',
           'Questions about a project, a case study or an article.',
           'Engineering collaboration with teams anywhere in the world.',
         ])}

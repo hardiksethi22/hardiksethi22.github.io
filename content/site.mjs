@@ -54,7 +54,7 @@ export const heroFacts = [
   { label: 'Core stack', value: 'Java · Spring Boot · Kafka · Temporal' },
   { label: 'AI & MCP', value: 'MCP Hub · MCP servers · Spring AI', note: 'Internal AI developer tooling at Target' },
   { label: 'Independent', value: 'Porchlight · MCP Label' },
-  { label: 'Open source', value: 'Vega · SCIM Gateway' },
+  { label: 'Open source', value: 'TwinDesk · Vega · SCIM Gateway' },
 ];
 
 // Metrics are self-reported from the résumé and describe team-operated platforms.
@@ -95,5 +95,5 @@ export const telemetry = [
   { value: '30–45/s', label: 'provisioning workflows', note: 'load-tested · Temporal · Kafka' },
   { value: '99.9%', label: 'uptime (BMO)', note: 'ISO 20022 production' },
   { value: '{mcp}', label: 'MCP projects built', note: 'Hub · server · CLI' },
-  { value: '{prs}', label: 'merged OSS PRs', note: 'Vega · SCIM Gateway' },
+  { value: '{prs}', label: 'merged OSS PRs', note: 'TwinDesk · Vega · SCIM Gateway' },
 ];

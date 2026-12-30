@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open source · Hardik Sethi</title>
-  <meta name="description" content="Merged open-source contributions by Hardik Sethi to Vega and SCIM Gateway, each linked to its pull request with the problem, change and outcome.">
+  <meta name="description" content="Merged open-source contributions by Hardik Sethi to TwinDesk, Vega and SCIM Gateway, each linked to its pull request with the problem, change and outcome.">
   <link rel="canonical" href="https://hardiksethi22.github.io/open-source/">
   
   <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Hardik Sethi">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Open source · Hardik Sethi">
-  <meta property="og:description" content="Merged open-source contributions by Hardik Sethi to Vega and SCIM Gateway, each linked to its pull request with the problem, change and outcome.">
+  <meta property="og:description" content="Merged open-source contributions by Hardik Sethi to TwinDesk, Vega and SCIM Gateway, each linked to its pull request with the problem, change and outcome.">
   <meta property="og:url" content="https://hardiksethi22.github.io/open-source/">
   <meta property="og:image" content="https://hardiksethi22.github.io/assets/og/default.png">
   <meta property="og:image:width" content="1200">
@@ -74,7 +74,53 @@
   </section>
     <section class="section section-flush">
       <div class="container prose-wide">
-        <section class="upstream" id="vega" aria-labelledby="vega-h">
+        <section class="upstream" id="twindesk" aria-labelledby="twindesk-h">
+            <header class="job-head">
+              <p class="eyebrow">Open-Source Contributor</p>
+              <h2 id="twindesk-h">TwinDesk</h2>
+              <p>An open-source cross-device workspace app (GPLv3, JavaScript) that shares screens, files, clipboard, audio, input and notifications across desktop, mobile and web.</p>
+              <p class="row-meta mono"><a href="https://github.com/InukaAsith/TwinDesk" target="_blank" rel="noopener noreferrer">InukaAsith/TwinDesk<span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://github.com/hardiksethi22/TwinDesk" target="_blank" rel="noopener noreferrer">my fork<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="footnote">I do not hold an official maintainer role. TwinDesk has one maintainer who reviews and merges pull requests.</p>
+            </header>
+            <article class="pr" id="pr-twindesk-980" aria-labelledby="pr-twindesk-980-h">
+    <header>
+      <p class="row-meta mono"><span class="status status-ok">Merged</span> <time datetime="2026-12-30">December 30, 2026</time> · InukaAsith/TwinDesk#980</p>
+      <h3 id="pr-twindesk-980-h">Wire TailTurn WebRTC relay on Mac, Linux and classic Windows</h3>
+    </header>
+    <dl class="pr-facts">
+      <div><dt>The problem</dt><dd>A prior change wired the scoped Tailscale WebRTC TURN relay (TailTurn) only into the Windows multi-device server, leaving Mac, Linux and classic Windows apps and host-side media senders without it.</dd></div>
+      <div><dt>My contribution</dt><dd>Wired TailTurn into the five remaining desktop servers, their app lifecycles (with teardown on quit) and six host-side media and audio senders while preserving USB precedence and existing release and reclaim guards, and added wiring assertions across all six servers, six main entrypoints and seven media senders.</dd></div>
+      <div><dt>Outcome</dt><dd>Merged by the maintainer. Diff size <strong class="metric">+133 / −23</strong> across 17 files.</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Areas"><li>WebRTC</li><li>Tailscale</li><li>Cross-platform</li></ul>
+    <p><a class="text-link" href="https://github.com/InukaAsith/TwinDesk/pull/980" target="_blank" rel="noopener noreferrer">Pull request #980 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  </article><article class="pr" id="pr-twindesk-948" aria-labelledby="pr-twindesk-948-h">
+    <header>
+      <p class="row-meta mono"><span class="status status-ok">Merged</span> <time datetime="2026-12-30">December 30, 2026</time> · InukaAsith/TwinDesk#948</p>
+      <h3 id="pr-twindesk-948-h">Align sidebar scroll across desktop shells and fix RTL/CSS issues</h3>
+    </header>
+    <dl class="pr-facts">
+      <div><dt>The problem</dt><dd>After the macOS sidebar fix (#924), classic Windows and Linux desktop shells still used different scroll layouts, a sibling spacing rule could misfire when intermediate elements were visible, dead CSS remained and RTL overrides broke padding and divider symmetry.</dd></div>
+      <div><dt>My contribution</dt><dd>Aligned classic Windows and Linux shells onto the shared #side-scroll layout, guarded the #webdevs gap selector against visible elements between them, removed unused .side-drag CSS, fixed stale RTL padding and divider overrides and switched physical left/right layout rules to CSS logical properties across shared and mesh stylesheets.</dd></div>
+      <div><dt>Outcome</dt><dd>Merged by the maintainer. Diff size <strong class="metric">+93 / −79</strong> across 16 files.</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Areas"><li>Desktop UI</li><li>CSS</li><li>RTL</li></ul>
+    <p><a class="text-link" href="https://github.com/InukaAsith/TwinDesk/pull/948" target="_blank" rel="noopener noreferrer">Pull request #948 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  </article><article class="pr" id="pr-twindesk-924" aria-labelledby="pr-twindesk-924-h">
+    <header>
+      <p class="row-meta mono"><span class="status status-ok">Merged</span> <time datetime="2026-12-29">December 29, 2026</time> · InukaAsith/TwinDesk#924</p>
+      <h3 id="pr-twindesk-924-h">Keep scrolled macOS sidebar below traffic lights and prevent clipping</h3>
+    </header>
+    <dl class="pr-facts">
+      <div><dt>The problem</dt><dd>In the classic macOS app, scrolling the sidebar moved navigation items behind the window traffic lights, and sibling margin rules could clip the first visible device list inside #side-scroll.</dd></div>
+      <div><dt>My contribution</dt><dd>Mirrored the multi-device sidebar structure so window controls and the identity header stay pinned while device lists and navigation scroll inside #side-scroll, kept #side-scroll flexible on short windows with no peer connected, positioned the RTL intro skip button clear of the traffic lights and guarded sibling margin-top rules.</dd></div>
+      <div><dt>Outcome</dt><dd>Merged by the maintainer. Diff size <strong class="metric">+26 / −21</strong> across 4 files.</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Areas"><li>macOS</li><li>Desktop UI</li><li>RTL</li></ul>
+    <p><a class="text-link" href="https://github.com/InukaAsith/TwinDesk/pull/924" target="_blank" rel="noopener noreferrer">Pull request #924 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+  </article>
+            
+          </section><section class="upstream" id="vega" aria-labelledby="vega-h">
             <header class="job-head">
               <p class="eyebrow">Open-Source Contributor</p>
               <h2 id="vega-h">Vega</h2>

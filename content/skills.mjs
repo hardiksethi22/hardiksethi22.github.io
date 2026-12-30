@@ -94,6 +94,7 @@ export const skillGroups = [
     title: 'Product and developer tooling',
     outcome: 'Tools that make complex systems easier to understand.',
     proof: [
+      { label: 'TwinDesk contributions', href: '/open-source/#twindesk' },
       { label: 'Vega contributions', href: '/open-source/#vega' },
       { label: 'MCP Label', href: '/work/mcp-label/' },
       { label: 'TagTrail', href: '/work/#tagtrail' },

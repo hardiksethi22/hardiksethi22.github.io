@@ -117,7 +117,7 @@ export function workPage() {
         </ul>
 
         <h2 class="tier-title" id="open-source-work">${tierLabels[2]}</h2>
-        <p>Merged contributions to Vega and SCIM Gateway, with the problem, my change and a link to each pull request.</p>
+        <p>Merged contributions to TwinDesk, Vega and SCIM Gateway, with the problem, my change and a link to each pull request.</p>
         <p><a class="text-link" href="/open-source/">Open-source ledger ${icon('arrow', { size: 16 })}</a></p>
 
         <h2 class="tier-title" id="experiments">${tierLabels[3]}</h2>
@@ -364,7 +364,7 @@ export function openSourcePage() {
   return {
     path: '/open-source/',
     title: 'Open source',
-    description: 'Merged open-source contributions by Hardik Sethi to Vega and SCIM Gateway, each linked to its pull request with the problem, change and outcome.',
+    description: 'Merged open-source contributions by Hardik Sethi to TwinDesk, Vega and SCIM Gateway, each linked to its pull request with the problem, change and outcome.',
     body: html`${pageHead({
       eyebrow: 'Open source',
       title: 'Merged contributions, with the evidence',

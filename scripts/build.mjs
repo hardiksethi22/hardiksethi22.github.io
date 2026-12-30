@@ -52,7 +52,7 @@ export function searchIndex() {
   add('Pages', 'Home', '/', site.tagline, 'overview start');
   add('Pages', 'Experience', '/experience/', 'Target and ACI Worldwide, with case studies', 'career jobs identity payments');
   add('Pages', 'Selected work', '/work/', 'Independent engineering projects', 'projects portfolio');
-  add('Pages', 'Open source', '/open-source/', 'Merged contributions with pull request links', 'pull requests oss vega scim');
+  add('Pages', 'Open source', '/open-source/', 'Merged contributions with pull request links', 'pull requests oss twindesk vega scim');
   add('Pages', 'Engineering lab', '/lab/', 'Abstracted homelab architecture', 'homelab infrastructure network topology');
   add('Pages', 'Writing', '/writing/', 'Articles on systems, trade-offs and AI tooling', 'articles blog posts');
   add('Pages', 'About', '/about/', 'Background, capabilities, credentials and recognition', 'bio skills certifications');
