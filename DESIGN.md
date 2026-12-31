@@ -31,7 +31,8 @@ Light default (`#f4f4f0`) and dark mode (`#111315`), OS preference + `localStora
 
 ## Images
 
-- `assets/img/porchlight/*.webp`: eight `1440×900` synthetic demo screenshots.
+- `assets/img/porchlight/*.webp`: seven `1440×900` synthetic demo screenshots.
+- `assets/img/tailmesh/graph.webp`, `assets/img/tslinks/links.webp`, `assets/img/tagtrail/preview.webp`: synthetic demo previews (`1440×900` and `1072×467`).
 - `assets/og/default.png`: `1200×630` card via `scripts/og.mjs`.
 
 ## Guardrails

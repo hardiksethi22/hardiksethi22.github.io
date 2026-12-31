@@ -409,14 +409,14 @@ mcp-label is a heuristic analyzer. It does not prove safety. High impact ≠ mal
     tier: 3,
     slug: 'tagtrail',
     name: 'TagTrail',
-    headline: 'A privacy-conscious macOS app for a personal sighting timeline',
+    headline: 'A local-first macOS, Android and self-hosted tracker sighting timeline',
     summary:
-      'A native macOS 14+ app that records sightings reported for your own authorized trackers into a local timeline, built to explore native application development, local persistence and privacy-conscious data handling.',
-    stack: ['Swift', 'SwiftUI', 'MapKit', 'SQLite', 'Keychain', 'Python worker'],
+      'Local-first macOS 14+ (Apple Silicon), Android 8.0+ (API 26) and optional self-hosted apps that record sightings for authorized trackers and devices into encrypted on-device storage, with sound relay and movement alerts.',
+    stack: ['Swift', 'SwiftUI', 'MapKit', 'Kotlin', 'SQLite', 'Python worker'],
     repo: 'https://github.com/hardiksethi22/tagtrail',
     site: 'https://hardiksethi22.github.io/tagtrail/',
-    note: 'Public releases are ad-hoc signed, not notarized. The repository currently has no license file and vendors GPLv3 upstream code. No tracker identifiers or location history are shown here.',
-    category: 'macOS',
+    note: 'v0.3.1 · GPLv3. Public macOS builds are ad-hoc signed, not notarized. No tracker identifiers or location history are shown here; preview uses synthetic data.',
+    category: 'macOS · Android',
   },
 
   'storage-compass': {

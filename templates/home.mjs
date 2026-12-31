@@ -135,7 +135,7 @@ function spotlight() {
         </div>
         <figure class="feature-plate">
           <img src="/assets/img/porchlight/overview.webp" width="1440" height="900" loading="lazy" decoding="async"
-            alt="Porchlight overview showing three hosts with CPU, memory and disk gauges, a service health summary and a cluster attention bar. All data is synthetic.">
+            alt="Porchlight overview showing three hosts with CPU, memory and disk bars, a service health summary and a cluster attention bar. All data is synthetic.">
           <figcaption class="mono">FIG 01 · Porchlight overview (synthetic demo data, zero backend connections).</figcaption>
         </figure>
         <div class="feature-lead-body">

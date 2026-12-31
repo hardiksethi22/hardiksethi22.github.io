@@ -173,7 +173,7 @@ export const ownRepos = [
   { name: 'MCP Label', href: '/work/mcp-label/', kind: 'Security CLI · npm · MIT', note: 'Local-first MCP permission and install-risk analyzer, published as @mcp-label/cli.' },
   { name: 'tailmesh', href: 'https://github.com/hardiksethi22/tailmesh', kind: 'Go networking · MIT', note: 'Strictly read-only Tailscale topology visualizer, ACL/Grants verifier and offline doctor CLI.' },
   { name: 'tslinks', href: 'https://github.com/hardiksethi22/tslinks', kind: 'Go · tsnet · MIT', note: 'Multi-namespace golink server with WhoIs policies and pure-Go SQLite (WAL).' },
-  { name: 'TagTrail', href: 'https://github.com/hardiksethi22/tagtrail', kind: 'macOS app · public repo', note: 'Privacy-conscious native macOS 14+ sighting timeline built with Swift, SwiftUI and SQLite.' },
+  { name: 'TagTrail', href: 'https://github.com/hardiksethi22/tagtrail', kind: 'macOS · Android · GPLv3', note: 'Local-first macOS 14+, Android 8+ and optional self-hosted sighting timeline built with Swift, Kotlin and SQLite.' },
   { name: 'AI Photo Selector', href: 'https://github.com/hardiksethi22/ai-photo-selector', kind: 'Automation · MIT', note: 'Google Apps Script photo selection with Gemini inside Google Workspace.' },
 ];
 

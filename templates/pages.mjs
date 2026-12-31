@@ -168,7 +168,7 @@ function workPreview(p) {
   if (p.slug === 'porchlight') {
     return html`<figure class="work-plate">
       <img src="/assets/img/porchlight/overview.webp" width="1440" height="900" loading="lazy" decoding="async"
-        alt="Porchlight overview showing three hosts with CPU, memory and disk gauges, a service health summary and a cluster attention bar. Synthetic demo data.">
+        alt="Porchlight overview showing three hosts with CPU, memory and disk bars, a service health summary and a cluster attention bar. Synthetic demo data.">
       <figcaption class="mono">FIG · Porchlight overview (synthetic demo data)</figcaption>
     </figure>`;
   }
@@ -189,6 +189,31 @@ function workPreview(p) {
     </ol>
     <figcaption class="mono">No internal screenshots or repository published.</figcaption>
   </figure>`;
+}
+
+function cellPreview(p) {
+  if (p.slug === 'tailmesh') {
+    return html`<figure class="work-plate cell-plate">
+      <img src="/assets/img/tailmesh/graph.webp" width="1440" height="900" loading="lazy" decoding="async"
+        alt="Tailmesh graph view showing five synthetic peers across three zones, direct and DERP paths, PacketFilter drift and exposure summary badges.">
+      <figcaption class="mono">FIG · Tailmesh static demo (synthetic tailnet data)</figcaption>
+    </figure>`;
+  }
+  if (p.slug === 'tslinks') {
+    return html`<figure class="work-plate cell-plate">
+      <img src="/assets/img/tslinks/links.webp" width="1440" height="900" loading="lazy" decoding="async"
+        alt="tslinks interactive demo showing homelab and personal namespace toggles, tag filters, health indicators and six synthetic shortlinks.">
+      <figcaption class="mono">FIG · tslinks interactive demo (mocked local data)</figcaption>
+    </figure>`;
+  }
+  if (p.slug === 'tagtrail') {
+    return html`<figure class="work-plate cell-plate">
+      <img src="/assets/img/tagtrail/preview.webp" width="1072" height="467" loading="lazy" decoding="async"
+        alt="TagTrail workspace preview showing synthetic Demo Keyring and Demo Backpack sightings along Ocean Beach Trail with no real tracker identifiers.">
+      <figcaption class="mono">FIG · TagTrail synthetic workspace preview</figcaption>
+    </figure>`;
+  }
+  return '';
 }
 
 export function workPage() {
@@ -257,6 +282,7 @@ export function workPage() {
               <p>${p.summary}</p>
               <p class="footnote">${p.note}</p>
               <div class="cell-foot">
+                ${cellPreview(p)}
                 ${tags(p.stack)}
                 <div class="cta-row">
                   ${p.demo ? ext(p.demo, 'Live demo', { className: 'btn btn-primary btn-sm' }) : ''}
@@ -280,6 +306,7 @@ export function workPage() {
               <p>${p.summary}</p>
               <p class="footnote">${p.note}</p>
               <div class="cell-foot">
+                ${cellPreview(p)}
                 ${tags(p.stack)}
                 ${p.repo || p.site
                   ? html`<div class="cta-row">
@@ -494,7 +521,7 @@ export function caseStudyPage(slug) {
       </div>
     </section>
     ${slug === 'porchlight'
-      ? html`<div class="container"><figure class="hero-shot"><img src="/assets/img/porchlight/overview.webp" width="1440" height="900" fetchpriority="high" decoding="async" alt="Porchlight overview with three hosts, resource gauges and a health summary. Synthetic demo data."><figcaption>Overview from the public demo. All data is synthetic.</figcaption></figure></div>`
+      ? html`<div class="container"><figure class="hero-shot"><img src="/assets/img/porchlight/overview.webp" width="1440" height="900" fetchpriority="high" decoding="async" alt="Porchlight overview with three hosts, CPU, memory and disk bars and a health summary. Synthetic demo data."><figcaption>Overview from the public demo. All data is synthetic.</figcaption></figure></div>`
       : ''}
     <section class="section section-flush">
       <div class="container cs-layout">

@@ -3289,6 +3289,10 @@ dialog.lightbox {
   font-size: 0.72rem;
 }
 
+.cell-plate {
+  margin-bottom: 0.9rem;
+}
+
 .terminal-compact {
   border: 1.5px solid var(--border-strong);
   background: var(--code-bg);

@@ -134,7 +134,7 @@
             </div>
             <div class="work-flagship-media"><figure class="work-plate">
       <img src="../assets/img/porchlight/overview.webp" width="1440" height="900" loading="lazy" decoding="async"
-        alt="Porchlight overview showing three hosts with CPU, memory and disk gauges, a service health summary and a cluster attention bar. Synthetic demo data.">
+        alt="Porchlight overview showing three hosts with CPU, memory and disk bars, a service health summary and a cluster attention bar. Synthetic demo data.">
       <figcaption class="mono">FIG · Porchlight overview (synthetic demo data)</figcaption>
     </figure></div>
           </article><article class="work-flagship">
@@ -185,6 +185,11 @@ Servers: 4
               <p>A single-binary, strictly read-only Go tool that visualizes Tailscale peer topology (direct vs. DERP), cross-checks HuJSON ACL/Grants against PacketFilter and /acl/preview with expectedIsolation assertions, inspects Serve/Funnel exposure, and runs offline-first diagnostics with redaction and CI exit codes.</p>
               <p class="footnote">Independent project, not affiliated with Tailscale Inc. Static CGO_ENABLED=0 binaries and non-root read-only multi-arch containers with SBOM; CI enforces zero SSH, Docker socket, os/exec or Tailscale mutation calls. Demo runs on synthetic tailnet data.</p>
               <div class="cell-foot">
+                <figure class="work-plate cell-plate">
+      <img src="../assets/img/tailmesh/graph.webp" width="1440" height="900" loading="lazy" decoding="async"
+        alt="Tailmesh graph view showing five synthetic peers across three zones, direct and DERP paths, PacketFilter drift and exposure summary badges.">
+      <figcaption class="mono">FIG · Tailmesh static demo (synthetic tailnet data)</figcaption>
+    </figure>
                 <ul class="tags" aria-label="Technologies"><li>Go</li><li>Tailscale</li><li>HuJSON</li><li>React</li><li>TypeScript</li><li>Docker</li></ul>
                 <div class="cta-row">
                   <a class="btn btn-primary btn-sm" href="https://hardiksethi22.github.io/tailmesh/" target="_blank" rel="noopener noreferrer">Live demo<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -199,6 +204,11 @@ Servers: 4
               <p>A single-binary Go shortlink server built on tailscale.com/tsnet and pure-Go SQLite (WAL mode) for isolated single-label MagicDNS namespaces. Enforces server-side WhoIs read/edit policies, supports dynamic OAuth namespaces, golink JSON import/export, strict CSP/CSRF checks, and opt-in health probes.</p>
               <p class="footnote">Independent project, not affiliated with Tailscale Inc. Static CGO_ENABLED=0 binaries and non-root read-only container; health probes block loopback, link-local metadata and disallowed redirect hops. Demo runs locally in the browser.</p>
               <div class="cell-foot">
+                <figure class="work-plate cell-plate">
+      <img src="../assets/img/tslinks/links.webp" width="1440" height="900" loading="lazy" decoding="async"
+        alt="tslinks interactive demo showing homelab and personal namespace toggles, tag filters, health indicators and six synthetic shortlinks.">
+      <figcaption class="mono">FIG · tslinks interactive demo (mocked local data)</figcaption>
+    </figure>
                 <ul class="tags" aria-label="Technologies"><li>Go</li><li>tsnet</li><li>SQLite</li><li>Tailscale</li><li>Docker</li></ul>
                 <div class="cta-row">
                   <a class="btn btn-primary btn-sm" href="https://hardiksethi22.github.io/tslinks/" target="_blank" rel="noopener noreferrer">Live demo<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -214,13 +224,18 @@ Servers: 4
         </div>
         <div class="stepped-grid stepped-3">
           <article class="stepped-cell experiment-cell" id="tagtrail" aria-labelledby="tagtrail-h">
-              <p class="row-meta mono">macOS · Public</p>
+              <p class="row-meta mono">macOS · Android · Public</p>
               <h3 id="tagtrail-h">TagTrail</h3>
-              <p class="cell-sub">A privacy-conscious macOS app for a personal sighting timeline</p>
-              <p>A native macOS 14+ app that records sightings reported for your own authorized trackers into a local timeline, built to explore native application development, local persistence and privacy-conscious data handling.</p>
-              <p class="footnote">Public releases are ad-hoc signed, not notarized. The repository currently has no license file and vendors GPLv3 upstream code. No tracker identifiers or location history are shown here.</p>
+              <p class="cell-sub">A local-first macOS, Android and self-hosted tracker sighting timeline</p>
+              <p>Local-first macOS 14+ (Apple Silicon), Android 8.0+ (API 26) and optional self-hosted apps that record sightings for authorized trackers and devices into encrypted on-device storage, with sound relay and movement alerts.</p>
+              <p class="footnote">v0.3.1 · GPLv3. Public macOS builds are ad-hoc signed, not notarized. No tracker identifiers or location history are shown here; preview uses synthetic data.</p>
               <div class="cell-foot">
-                <ul class="tags" aria-label="Technologies"><li>Swift</li><li>SwiftUI</li><li>MapKit</li><li>SQLite</li><li>Keychain</li><li>Python worker</li></ul>
+                <figure class="work-plate cell-plate">
+      <img src="../assets/img/tagtrail/preview.webp" width="1072" height="467" loading="lazy" decoding="async"
+        alt="TagTrail workspace preview showing synthetic Demo Keyring and Demo Backpack sightings along Ocean Beach Trail with no real tracker identifiers.">
+      <figcaption class="mono">FIG · TagTrail synthetic workspace preview</figcaption>
+    </figure>
+                <ul class="tags" aria-label="Technologies"><li>Swift</li><li>SwiftUI</li><li>MapKit</li><li>Kotlin</li><li>SQLite</li><li>Python worker</li></ul>
                 <div class="cta-row">
                       <a class="btn btn-outline btn-sm" href="https://github.com/hardiksethi22/tagtrail" target="_blank" rel="noopener noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Repository<span class="visually-hidden"> (opens in a new tab)</span></a>
                       <a class="btn btn-outline btn-sm" href="https://hardiksethi22.github.io/tagtrail/" target="_blank" rel="noopener noreferrer">Project site<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -233,6 +248,7 @@ Servers: 4
               <p>A private macOS storage diagnostics app focused on read-only analysis, storage growth insights and a native experience.</p>
               <p class="footnote">The source code is private and there is no public link. Details are self-reported, including an automated suite of roughly 80 tests.</p>
               <div class="cell-foot">
+                
                 <ul class="tags" aria-label="Technologies"><li>Swift 6</li><li>SwiftUI</li><li>Swift Package Manager</li><li>SQLite</li></ul>
                 
               </div>
@@ -243,6 +259,7 @@ Servers: 4
               <p>A practical automation project that scores large photo collections with Gemini and picks the best images per category, entirely inside Google Workspace.</p>
               <p class="footnote">Public demonstrations should use synthetic or approved photographs.</p>
               <div class="cell-foot">
+                
                 <ul class="tags" aria-label="Technologies"><li>Google Apps Script</li><li>Google Drive</li><li>Google Sheets</li><li>Gemini</li><li>JavaScript</li></ul>
                 <div class="cta-row">
                       <a class="btn btn-outline btn-sm" href="https://github.com/hardiksethi22/ai-photo-selector" target="_blank" rel="noopener noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Repository<span class="visually-hidden"> (opens in a new tab)</span></a>
