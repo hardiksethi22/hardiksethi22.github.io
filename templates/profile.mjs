@@ -5,7 +5,7 @@ import { skillGroups, experienceClasses } from '../content/skills.mjs';
 import { credentialGroups, credentialNote } from '../content/credentials.mjs';
 import { projects } from '../content/projects.mjs';
 import { humour } from '../content/humour.mjs';
-import { upstreams } from '../content/opensource.mjs';
+import { upstreams, adoptedContributions } from '../content/opensource.mjs';
 import { icon, ext, link, sectionHead, basisBadge, copyEmail, yearsSpan } from './components.mjs';
 import { pageHead, bulletList } from './pages.mjs';
 
@@ -156,7 +156,7 @@ export function resumePage() {
   const ossTotal = upstreams.reduce((sum, up) => sum + up.contributions.length, 0);
   const ossSummary = upstreams
     .map((up) => {
-      const scope = up.id === 'twindesk' ? 'WebRTC, RTL' : up.id === 'vega' ? 'TV D-pad, downloads, seekbar' : up.id === 'scimgateway' ? 'async fixes' : '';
+      const scope = up.id === 'twindesk' ? 'WebRTC, RTL' : up.id === 'vega' ? 'CarPlay/Auto, TV, downloads' : up.id === 'scimgateway' ? 'async' : '';
       return html`${up.repo} (${up.contributions.length}${scope ? `: ${scope}` : ''})`;
     })
     .flatMap((item, i) => (i === 0 ? [item] : [', ', item]));
@@ -220,7 +220,7 @@ export function resumePage() {
               <li><strong>${ml.name}</strong> (${ml.npm.replace('https://', '')}): Local-first static analyzer turning MCP server configs into permission and install-risk labels for CI and review.</li>
               <li><strong>${tm.name}</strong> (${tm.repo.replace('https://', '')}): Read-only Go CLI/UI for Tailscale topology, ACL/Grants &amp; PacketFilter drift verification, Serve/Funnel exposure checks and offline doctor; CI enforces zero SSH/exec/mutations.</li>
               <li><strong>${tl.name}</strong> (${tl.repo.replace('https://', '')}): Multi-namespace Go golink server on tailscale.com/tsnet and pure-Go SQLite (WAL) with server-side WhoIs read/edit policies, dynamic OAuth namespaces and SSRF-safe health probes.</li>
-              <li><strong>Open source</strong> (Open-Source Contributor): <strong class="metric">${ossTotal}</strong> merged PRs — ${ossSummary}.</li>
+              <li><strong>Open source</strong>: <strong class="metric">${ossTotal}</strong> merged PRs — ${ossSummary}; +<strong class="metric">${adoptedContributions.length}</strong> TwinDesk 4 credited.</li>
             </ul>
           </section>
 

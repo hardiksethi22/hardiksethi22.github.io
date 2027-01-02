@@ -73,21 +73,21 @@
       <div class="telemetry-wrap sheet-strip">
     <ul class="telemetry telemetry-4" aria-label="Open-source contribution summary">
       <li class="telemetry-cell">
-        <p class="telemetry-value">10</p>
+        <p class="telemetry-value">11</p>
         <p class="telemetry-label">merged pull requests</p>
-        <p class="telemetry-note mono">latest Dec 30, 2026</p>
+        <p class="telemetry-note mono">latest Jan 1, 2027</p>
       </li><li class="telemetry-cell">
         <p class="telemetry-value">3</p>
         <p class="telemetry-label">upstream repositories</p>
         <p class="telemetry-note mono">TwinDesk · Vega · SCIM Gateway</p>
       </li><li class="telemetry-cell">
-        <p class="telemetry-value">+4,983 / −1,469</p>
+        <p class="telemetry-value">+11,995 / −1,514</p>
         <p class="telemetry-label">lines changed</p>
         <p class="telemetry-note mono">across merged PRs</p>
       </li><li class="telemetry-cell">
-        <p class="telemetry-value">101</p>
+        <p class="telemetry-value">132</p>
         <p class="telemetry-label">files touched</p>
-        <p class="telemetry-note mono">no unmerged PRs listed</p>
+        <p class="telemetry-note mono">directly merged PRs only</p>
       </li>
     </ul>
   </div>
@@ -97,7 +97,7 @@
       <div class="container">
         <div class="section-rail">
           <h2 class="ref-tag ref-heading" id="upstream-directory-h">Upstream directory</h2>
-          <span class="mono muted ref-meta">3 repositories · 10 merged PRs</span>
+          <span class="mono muted ref-meta">3 repositories · 11 merged PRs</span>
         </div>
         <div class="table-wrap" tabindex="0" role="group" aria-label="Upstream repositories directory">
           <table class="data-table spec-table">
@@ -131,9 +131,9 @@
                   </th>
                   <td class="mono nowrap-md">TypeScript · React Native</td>
                   <td class="nowrap-md">Open-Source Contributor</td>
-                  <td class="mono num"><strong class="metric">5</strong></td>
-                  <td class="mono num nowrap-md">+4,725 / −1,339 <span class="muted">(62 files)</span></td>
-                  <td class="mono nowrap-md">Dec 18, 2026</td>
+                  <td class="mono num"><strong class="metric">6</strong></td>
+                  <td class="mono num nowrap-md">+11,737 / −1,384 <span class="muted">(93 files)</span></td>
+                  <td class="mono nowrap-md">Jan 1, 2027</td>
                   <td class="nowrap-md"><a class="text-link" href="#vega">Inspect <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></td>
                 </tr><tr>
                   <th scope="row">
@@ -150,7 +150,7 @@
             </tbody>
           </table>
         </div>
-        <p class="footnote">Closed or unmerged pull requests are not listed as contributions. A third pull request to SCIM Gateway (#154) was closed as a duplicate of #153.</p>
+        <p class="footnote">Only directly merged pull requests I authored are counted in the ledger totals above. Work ported or rewritten for an upcoming release by a maintainer with attribution is listed separately under TwinDesk 4 adoptions (not counted in merged totals). Closed or unmerged pull requests such as SCIM Gateway #154 (duplicate of #153) are excluded.</p>
       </div>
     </section>
 
@@ -257,10 +257,10 @@
             <p class="upstream-desc">An open-source media playback application for Android, built with TypeScript and React Native.</p>
             <p class="upstream-links mono"><a href="https://github.com/vega-org/vega-app" target="_blank" rel="noopener noreferrer">vega-org/vega-app<span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://github.com/hardiksethi22/vega-app" target="_blank" rel="noopener noreferrer">my fork<span class="visually-hidden"> (opens in a new tab)</span></a></p>
             <dl class="upstream-spec mono">
-              <div><dt>Merged</dt><dd><strong class="metric">5</strong> PRs</dd></div>
-              <div><dt>Diff</dt><dd>+4,725 / −1,339</dd></div>
-              <div><dt>Files</dt><dd>62</dd></div>
-              <div><dt>Latest</dt><dd>Dec 18, 2026</dd></div>
+              <div><dt>Merged</dt><dd><strong class="metric">6</strong> PRs</dd></div>
+              <div><dt>Diff</dt><dd>+11,737 / −1,384</dd></div>
+              <div><dt>Files</dt><dd>93</dd></div>
+              <div><dt>Latest</dt><dd>Jan 1, 2027</dd></div>
             </dl>
             <p class="footnote">I do not hold an official maintainer role. My access is limited to opening pull requests, and a maintainer reviews and merges each one.</p>
             
@@ -274,7 +274,29 @@
               <span></span>
             </div>
             <div class="pr-ledger">
-              <details class="pr-row" id="pr-vega-748">
+              <details class="pr-row" id="pr-vega-764">
+    <summary class="pr-summary">
+      <span class="pr-col-id mono"><span class="status status-ok">Merged</span> <span class="pr-num">#764</span></span>
+      <span class="pr-col-date mono"><time datetime="2027-01-01">Jan 1, 2027</time></span>
+      <span class="pr-col-title">
+        <span class="pr-title">Android Auto and Apple CarPlay support (audio while driving, parked-only video)</span>
+        <span class="pr-areas mono">Android Auto · Apple CarPlay · Media playback</span>
+      </span>
+      <span class="pr-col-diff mono"><strong class="metric">+7,012 / −45</strong> <span class="pr-files">31 files</span></span>
+      <span class="pr-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="pr-body">
+      <dl class="pr-facts pr-facts-grid">
+        <div><dt>The problem</dt><dd>Vega had no in-car playback integration on Android Auto or Apple CarPlay, nor shared catalog/resume sync or park-to-drive handoff across phone, cast and car surfaces.</dd></div>
+        <div><dt>My contribution</dt><dd>Built Android Auto (Media3 MediaLibraryService, Expo config plugin, trusted-controller checks, atomic JSON store, cross-surface pause coordinator, EXPO_TV=1 opt-out) and Apple CarPlay (CPTemplateApplicationSceneDelegate, audio-only AVPlayer, MPRemoteCommandCenter/MPNowPlayingInfoCenter, entitlement-gated build flags) sharing one carCatalog.ts schema. Enforces audio-only playback while driving and OS-gated parked-only video with no restriction bypasses, plus optional park-to-drive audio handoff and unit tests.</dd></div>
+        <div><dt>Outcome</dt><dd>Merged by the maintainer. Diff size <strong class="metric">+7,012 / −45</strong> across 31 files.</dd></div>
+      </dl>
+      <div class="pr-foot">
+        <ul class="tags" aria-label="Areas"><li>Android Auto</li><li>Apple CarPlay</li><li>Media playback</li></ul>
+        <p><a class="text-link" href="https://github.com/vega-org/vega-app/pull/764" target="_blank" rel="noopener noreferrer">View pull request #764 <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </details><details class="pr-row" id="pr-vega-748">
     <summary class="pr-summary">
       <span class="pr-col-id mono"><span class="status status-ok">Merged</span> <span class="pr-num">#748</span></span>
       <span class="pr-col-date mono"><time datetime="2026-12-18">Dec 18, 2026</time></span>
@@ -463,7 +485,80 @@
         </div>
       </section>
 
-    <section class="section section-band" id="maintained" aria-labelledby="maintained-h">
+    <section class="section section-band" id="twindesk-4-adoptions" aria-labelledby="twindesk-4-adoptions-h">
+      <div class="container upstream-layout">
+        <div class="upstream-aside">
+          <p class="row-meta mono">Not directly merged</p>
+          <h2 id="twindesk-4-adoptions-h">TwinDesk 4 adoptions</h2>
+          <p class="upstream-desc">Changes ported or rewritten by the maintainer for TwinDesk 4’s C++ engine rewrite, with attribution. Kept separate from the directly-merged ledger above.</p>
+          <dl class="upstream-spec mono">
+            <div><dt>Items</dt><dd><strong class="metric">2</strong></dd></div>
+            <div><dt>Status</dt><dd>Credited</dd></div>
+            <div><dt>Target</dt><dd>TwinDesk 4</dd></div>
+            <div><dt>Latest</dt><dd>Jan 2, 2027</dd></div>
+          </dl>
+          <p class="footnote">Neither item is counted in the 11-PR merged total or line-diff tally. TwinDesk 4 itself is not yet released.</p>
+        </div>
+        <div class="pr-ledger-wrap">
+          <div class="pr-ledger-head mono" aria-hidden="true">
+            <span>PR</span>
+            <span>Date</span>
+            <span>Change &amp; areas</span>
+            <span>Outcome</span>
+            <span></span>
+          </div>
+          <div class="pr-ledger">
+            <details class="pr-row" id="twindesk-1011" open>
+    <summary class="pr-summary">
+      <span class="pr-col-id mono"><span class="status">Ported</span> <span class="pr-num">#1011</span></span>
+      <span class="pr-col-date mono"><time datetime="2027-01-02">Jan 2, 2027</time></span>
+      <span class="pr-col-title">
+        <span class="pr-title">Manual Use USB button on desktop Android Overview (TwinDesk 4)</span>
+        <span class="pr-areas mono">InukaAsith/TwinDesk · Desktop UI · USB / ADB · TwinDesk 4</span>
+      </span>
+      <span class="pr-col-diff mono"><strong>Co-authored</strong> <span class="pr-files">TwinDesk 4</span></span>
+      <span class="pr-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="pr-body">
+      <dl class="pr-facts pr-facts-grid">
+        <div><dt>The problem</dt><dd>When a connected Android phone was plugged in over USB but already connected over another transport, desktop Overview had no manual button to switch the session to USB (unlike Wi-Fi Direct and hotspot).</dd></div>
+        <div><dt>My contribution</dt><dd>Opened issue #1010 and PR #1011 adding a manual Use USB button gated on Android, non-USB and cable-present state across all six desktop shells (macOS, Windows and Linux, classic and mesh), wired connectUsb through IPC/preload, emitted change events on USB plug-in in wired.js and added unit tests.</dd></div>
+        <div><dt>Outcome</dt><dd>Not merged as a branch: on Jan 2, 2027 the maintainer noted TwinDesk 4’s engine is rewritten in C++ and ported the change by hand with co-author credit, scheduled for the TwinDesk 4 release. Excluded from merged-PR totals.</dd></div>
+      </dl>
+      <div class="pr-foot">
+        <ul class="tags" aria-label="Areas"><li>Desktop UI</li><li>USB / ADB</li><li>TwinDesk 4</li></ul>
+        <p><a class="text-link" href="https://github.com/InukaAsith/TwinDesk/pull/1011" target="_blank" rel="noopener noreferrer">View PR #1011 <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> · <a class="text-link" href="https://github.com/InukaAsith/TwinDesk/issues/1010" target="_blank" rel="noopener noreferrer">View issue #1010 <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </details><details class="pr-row" id="twindesk-plugins-38">
+    <summary class="pr-summary">
+      <span class="pr-col-id mono"><span class="status">Adopted</span> <span class="pr-num">#38</span></span>
+      <span class="pr-col-date mono"><time datetime="2027-01-02">Jan 2, 2027</time></span>
+      <span class="pr-col-title">
+        <span class="pr-title">Cast to TV plugin (Google Cast and DLNA), rewritten for TwinDesk 4</span>
+        <span class="pr-areas mono">InukaAsith/twindesk-plugins · Google Cast · DLNA / UPnP · TwinDesk 4</span>
+      </span>
+      <span class="pr-col-diff mono"><strong>Merged in #39</strong> <span class="pr-files">TwinDesk 4 only</span></span>
+      <span class="pr-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="pr-body">
+      <dl class="pr-facts pr-facts-grid">
+        <div><dt>The problem</dt><dd>TwinDesk had no plugin to cast local video or audio files or direct media URLs to smart TVs and speakers without installing a TV app.</dd></div>
+        <div><dt>My contribution</dt><dd>Submitted PR #38 implementing the pure-Node Cast to TV plugin (zero npm dependencies) with SSDP/DLNA and Google Cast (mDNS + CastV2) discovery, a token-gated HTTP Range server for seeking, playback and volume controls, stale mediaSessionId recovery, macOS Local Network prompt handling and unit tests.</dd></div>
+        <div><dt>Outcome</dt><dd>Not merged directly: on Jan 2, 2027 the maintainer noted TwinDesk 4 adjustments were needed before adding #38, then rewrote and merged it as Cast to TV 1.0.0 in #39 with attribution (“by @hardiksethi22”). Targets TwinDesk 4 only; excluded from merged-PR totals.</dd></div>
+      </dl>
+      <div class="pr-foot">
+        <ul class="tags" aria-label="Areas"><li>Google Cast</li><li>DLNA / UPnP</li><li>TwinDesk 4</li></ul>
+        <p><a class="text-link" href="https://github.com/InukaAsith/twindesk-plugins/pull/38" target="_blank" rel="noopener noreferrer">View PR #38 <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> · <a class="text-link" href="https://github.com/InukaAsith/twindesk-plugins/pull/39" target="_blank" rel="noopener noreferrer">View merged PR #39 <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="maintained" aria-labelledby="maintained-h">
       <div class="container">
         <div class="section-rail">
           <h2 class="ref-tag ref-heading" id="maintained-h">Independent projects I maintain</h2>

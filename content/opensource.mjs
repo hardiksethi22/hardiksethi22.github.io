@@ -67,6 +67,19 @@ export const upstreams = [
     roleNote: 'I do not hold an official maintainer role. My access is limited to opening pull requests, and a maintainer reviews and merges each one.',
     contributions: [
       {
+        number: 764,
+        title: 'Android Auto and Apple CarPlay support (audio while driving, parked-only video)',
+        prTitle: 'feat(car): add Android Auto and Apple CarPlay support (audio while driving, parked-only video)',
+        status: 'Merged',
+        date: '2027-01-01',
+        areas: ['Android Auto', 'Apple CarPlay', 'Media playback'],
+        problem:
+          'Vega had no in-car playback integration on Android Auto or Apple CarPlay, nor shared catalog/resume sync or park-to-drive handoff across phone, cast and car surfaces.',
+        contribution:
+          'Built Android Auto (Media3 MediaLibraryService, Expo config plugin, trusted-controller checks, atomic JSON store, cross-surface pause coordinator, EXPO_TV=1 opt-out) and Apple CarPlay (CPTemplateApplicationSceneDelegate, audio-only AVPlayer, MPRemoteCommandCenter/MPNowPlayingInfoCenter, entitlement-gated build flags) sharing one carCatalog.ts schema. Enforces audio-only playback while driving and OS-gated parked-only video with no restriction bypasses, plus optional park-to-drive audio handoff and unit tests.',
+        impact: 'Merged by the maintainer. Diff size **+7,012 / −45** across 31 files.',
+      },
+      {
         number: 748,
         title: 'Android TV focus animations, D-pad navigation and remote controls',
         prTitle: 'fix(tv): polish Android TV focus animations, D-pad navigation, and remote controls',
@@ -165,8 +178,53 @@ export const upstreams = [
   },
 ];
 
+export const adoptedContributions = [
+  {
+    id: 'twindesk-1011',
+    repo: 'InukaAsith/TwinDesk',
+    number: 1011,
+    status: 'Ported',
+    date: '2027-01-02',
+    title: 'Manual Use USB button on desktop Android Overview (TwinDesk 4)',
+    areas: ['Desktop UI', 'USB / ADB', 'TwinDesk 4'],
+    refLabel: 'Co-authored',
+    refNote: 'TwinDesk 4',
+    problem:
+      'When a connected Android phone was plugged in over USB but already connected over another transport, desktop Overview had no manual button to switch the session to USB (unlike Wi-Fi Direct and hotspot).',
+    contribution:
+      'Opened issue #1010 and PR #1011 adding a manual Use USB button gated on Android, non-USB and cable-present state across all six desktop shells (macOS, Windows and Linux, classic and mesh), wired connectUsb through IPC/preload, emitted change events on USB plug-in in wired.js and added unit tests.',
+    impact:
+      'Not merged as a branch: on Jan 2, 2027 the maintainer noted TwinDesk 4’s engine is rewritten in C++ and ported the change by hand with co-author credit, scheduled for the TwinDesk 4 release. Excluded from merged-PR totals.',
+    links: [
+      { label: 'View PR #1011', href: 'https://github.com/InukaAsith/TwinDesk/pull/1011' },
+      { label: 'View issue #1010', href: 'https://github.com/InukaAsith/TwinDesk/issues/1010' },
+    ],
+  },
+  {
+    id: 'twindesk-plugins-38',
+    repo: 'InukaAsith/twindesk-plugins',
+    number: 38,
+    status: 'Adopted',
+    date: '2027-01-02',
+    title: 'Cast to TV plugin (Google Cast and DLNA), rewritten for TwinDesk 4',
+    areas: ['Google Cast', 'DLNA / UPnP', 'TwinDesk 4'],
+    refLabel: 'Merged in #39',
+    refNote: 'TwinDesk 4 only',
+    problem:
+      'TwinDesk had no plugin to cast local video or audio files or direct media URLs to smart TVs and speakers without installing a TV app.',
+    contribution:
+      'Submitted PR #38 implementing the pure-Node Cast to TV plugin (zero npm dependencies) with SSDP/DLNA and Google Cast (mDNS + CastV2) discovery, a token-gated HTTP Range server for seeking, playback and volume controls, stale mediaSessionId recovery, macOS Local Network prompt handling and unit tests.',
+    impact:
+      'Not merged directly: on Jan 2, 2027 the maintainer noted TwinDesk 4 adjustments were needed before adding #38, then rewrote and merged it as Cast to TV 1.0.0 in #39 with attribution (“by @hardiksethi22”). Targets TwinDesk 4 only; excluded from merged-PR totals.',
+    links: [
+      { label: 'View PR #38', href: 'https://github.com/InukaAsith/twindesk-plugins/pull/38' },
+      { label: 'View merged PR #39', href: 'https://github.com/InukaAsith/twindesk-plugins/pull/39' },
+    ],
+  },
+];
+
 export const ossNote =
-  'Closed or unmerged pull requests are not listed as contributions. A third pull request to SCIM Gateway (#154) was closed as a duplicate of #153.';
+  'Only directly merged pull requests I authored are counted in the ledger totals above. Work ported or rewritten for an upcoming release by a maintainer with attribution is listed separately under TwinDesk 4 adoptions (not counted in merged totals). Closed or unmerged pull requests such as SCIM Gateway #154 (duplicate of #153) are excluded.';
 
 export const ownRepos = [
   { name: 'Porchlight', href: '/work/porchlight/', kind: 'Self-hosted ops · MIT', note: 'Agentless infrastructure observability console built with TypeScript, Node.js and React.' },

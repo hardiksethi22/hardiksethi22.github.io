@@ -2,7 +2,7 @@ import { html, raw, rich } from '../scripts/lib/html.mjs';
 import { site, yearsOfExperience, leadership } from '../content/site.mjs';
 import { experience, education, caseStudies } from '../content/experience.mjs';
 import { projects, tierLabels } from '../content/projects.mjs';
-import { upstreams, ossNote, ownRepos, prDiff, upstreamStats, totalOssStats } from '../content/opensource.mjs';
+import { upstreams, adoptedContributions, ossNote, ownRepos, prDiff, upstreamStats, totalOssStats } from '../content/opensource.mjs';
 import { lab, topology, labExperiments } from '../content/lab.mjs';
 import { icon, ext, link, sectionHead, tags, basisBadge, flowDiagram, laneDiagram, formatDate, yearsSpan, specMark } from './components.mjs';
 
@@ -573,13 +573,39 @@ function prLedgerRow(up, pr, { open = false } = {}) {
   </details>`;
 }
 
+function adoptedLedgerRow(item, { open = false } = {}) {
+  return html`<details class="pr-row" id="${item.id}"${open ? raw(' open') : ''}>
+    <summary class="pr-summary">
+      <span class="pr-col-id mono"><span class="status">${item.status}</span> <span class="pr-num">#${item.number}</span></span>
+      <span class="pr-col-date mono"><time datetime="${item.date}">${formatDate(item.date)}</time></span>
+      <span class="pr-col-title">
+        <span class="pr-title">${item.title}</span>
+        <span class="pr-areas mono">${item.repo} · ${item.areas.join(' · ')}</span>
+      </span>
+      <span class="pr-col-diff mono"><strong>${item.refLabel}</strong> <span class="pr-files">${item.refNote}</span></span>
+      <span class="pr-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="pr-body">
+      <dl class="pr-facts pr-facts-grid">
+        <div><dt>The problem</dt><dd>${item.problem}</dd></div>
+        <div><dt>My contribution</dt><dd>${item.contribution}</dd></div>
+        <div><dt>Outcome</dt><dd>${rich(item.impact)}</dd></div>
+      </dl>
+      <div class="pr-foot">
+        ${tags(item.areas, { label: 'Areas' })}
+        <p>${item.links.map((l, i) => html`${i ? ' · ' : ''}${ext(l.href, [l.label, ' ', icon('external', { size: 15 })], { className: 'text-link' })}`)}</p>
+      </div>
+    </div>
+  </details>`;
+}
+
 export function openSourcePage() {
   const totals = totalOssStats();
   const strip = telemetryStrip([
     { value: String(totals.prs), label: 'merged pull requests', note: `latest ${formatDate(totals.latest)}` },
     { value: String(totals.repos), label: 'upstream repositories', note: upstreams.map((u) => u.name).join(' · ') },
     { value: fmtDiff(totals.add, totals.del), label: 'lines changed', note: 'across merged PRs' },
-    { value: String(totals.files), label: 'files touched', note: 'no unmerged PRs listed' },
+    { value: String(totals.files), label: 'files touched', note: 'directly merged PRs only' },
   ], 'Open-source contribution summary');
 
   return {
@@ -670,7 +696,36 @@ export function openSourcePage() {
       </section>`;
     })}
 
-    <section class="section${upstreams.length % 2 === 1 ? ' section-band' : ''}" id="maintained" aria-labelledby="maintained-h">
+    <section class="section${upstreams.length % 2 === 1 ? ' section-band' : ''}" id="twindesk-4-adoptions" aria-labelledby="twindesk-4-adoptions-h">
+      <div class="container upstream-layout">
+        <div class="upstream-aside">
+          <p class="row-meta mono">Not directly merged</p>
+          <h2 id="twindesk-4-adoptions-h">TwinDesk 4 adoptions</h2>
+          <p class="upstream-desc">Changes ported or rewritten by the maintainer for TwinDesk 4’s C++ engine rewrite, with attribution. Kept separate from the directly-merged ledger above.</p>
+          <dl class="upstream-spec mono">
+            <div><dt>Items</dt><dd><strong class="metric">${adoptedContributions.length}</strong></dd></div>
+            <div><dt>Status</dt><dd>Credited</dd></div>
+            <div><dt>Target</dt><dd>TwinDesk 4</dd></div>
+            <div><dt>Latest</dt><dd>${formatDate(adoptedContributions[0].date)}</dd></div>
+          </dl>
+          <p class="footnote">Neither item is counted in the ${totals.prs}-PR merged total or line-diff tally. TwinDesk 4 itself is not yet released.</p>
+        </div>
+        <div class="pr-ledger-wrap">
+          <div class="pr-ledger-head mono" aria-hidden="true">
+            <span>PR</span>
+            <span>Date</span>
+            <span>Change &amp; areas</span>
+            <span>Outcome</span>
+            <span></span>
+          </div>
+          <div class="pr-ledger">
+            ${adoptedContributions.map((item, idx) => adoptedLedgerRow(item, { open: idx === 0 }))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section${(upstreams.length + 1) % 2 === 1 ? ' section-band' : ''}" id="maintained" aria-labelledby="maintained-h">
       <div class="container">
         <div class="section-rail">
           <h2 class="ref-tag ref-heading" id="maintained-h">Independent projects I maintain</h2>
